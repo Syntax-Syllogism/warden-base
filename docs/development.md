@@ -20,9 +20,8 @@
 1. `npm ci`, only when `node_modules` is missing.
 2. `npm test` runs Prettier, markdownlint, the metadata and analyzer runner
    tests, `contract:check`, and `npm run test:org` with mocked Salesforce CLI
-   responses. The metadata tests are
-   `scripts/test/object-model.test.mjs` and
-   `scripts/release/test/create-beta.test.mjs`.
+   responses. The metadata test is
+   `scripts/test/object-model.test.mjs`.
 3. `npm run format:apex:check` for Apex formatting.
 4. `npm run analyze` for static analysis. The local gate skips this check if
    the Salesforce CLI or its Code Analyzer plugin is absent.

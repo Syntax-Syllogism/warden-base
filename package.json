@@ -1,6 +1,6 @@
 {
   "name": "warden-base",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "scripts": {
     "prepare": "husky",
     "test": "npm run format:check && npm run lint:md && npm run test:metadata && npm run test:analyzer && npm run contract:check && npm run test:org",
@@ -14,15 +14,15 @@
     "analyze": "node scripts/analyze.mjs",
     "test:analyzer": "node --test scripts/test/analyze.test.mjs",
     "gate": "node scripts/gate.mjs",
-    "test:metadata": "node --test scripts/test/object-model.test.mjs scripts/release/test/create-beta.test.mjs",
+    "test:metadata": "node --test scripts/test/object-model.test.mjs",
     "contract:generate": "node scripts/contract.mjs",
     "contract:check": "node scripts/contract.mjs --check"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.3",
-    "@commitlint/config-conventional": "^20.5.3",
+    "@commitlint/config-conventional": "^21.2.4",
     "husky": "^9.1.7",
-    "lint-staged": "^16.4.0",
+    "lint-staged": "^17.6.2",
     "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.9.9",
     "xml2js": "^0.6.2"

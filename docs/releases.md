@@ -12,47 +12,32 @@ such as `0.1.0.2`. The contract's `version` uses the first three segments. See
 
 ## Create a beta
 
+Cut betas with the `publish` release tool (`sf2gp` adapter, configured in
+`release.config.mjs`), from a clean commit on `origin/master` with the Dev Hub
+authenticated as `devHub` (or set `DEVHUB_ALIAS`):
+
 ```bash
-node scripts/release/create-beta.mjs
+publish sf beta --dry-run   # checks, then prints the sf commands
+publish sf beta
 ```
 
-Before it runs, check these conditions:
+It checks that the version numbers agree, runs `sf package version create`
+for `warden-base` with `--installation-key-bypass` and `--code-coverage`, and
+writes `docs/evidence/releases/<version>/version.json`: the
+`subscriberPackageVersionId` (starts with `04t`), alias, commit, code coverage
+and beta install URL. It commits that record and `sfdx-project.json` on a new
+`release/beta-<version>` branch, and never pushes or promotes. With
+`--no-branch`, the changes stay uncommitted. Commit the record through a pull
+request.
 
-- The working tree is clean.
-- `HEAD` is on `origin/master`. Fetch first. The `--allow-branch` flag skips
-  this check, for testing only.
-- The Dev Hub alias is authenticated. `DEVHUB_ALIAS` selects it and defaults to
-  `devHub`.
-
-The script then:
-
-1. Runs `sf package version create` for `warden-base` with
-   `--installation-key-bypass`, `--code-coverage` and `--tag <commit>`. It waits
-   up to 60 minutes.
-2. Reads the version report and writes
-   `docs/evidence/releases/<version>/version.json`. The record includes
-   `subscriberPackageVersionId` (starts with `04t`), `alias`, `commit`,
-   `codeCoverage`, `hasPassedCodeCoverageCheck`, `released` and `installUrl`.
-3. Lets `sf` add the alias to `packageAliases` in `sfdx-project.json`.
-4. Commits the record and `sfdx-project.json` on a new
-   `release/beta-<version>` branch. It never pushes or promotes.
-
-With `--no-branch`, the changes stay uncommitted. The CI workflow uses that
-flag.
+`publish sf check` checks the version numbers without a Dev Hub login.
 
 ## CI workflow
 
-`.github/workflows/publish.yml` has two jobs.
-
-- `create-beta` runs on a manual dispatch from `master` after the CI push
-  workflow for that exact commit succeeds. It needs the
-  `DEVHUB_SFDX_AUTH_URL` secret, runs `create-beta.mjs --no-branch`, and uploads
-  `sfdx-project.json`, `contract.json` and `docs/evidence/releases/` as the
-  `beta-release-record` artifact. CI doesn't commit the record. Commit it
-  through a pull request.
-- `attach-contract` runs when a GitHub release is published. It checks out the
-  release commit, runs `contract:check`, and uploads `contract.json` to that
-  release. An existing asset with the same name is replaced.
+`.github/workflows/publish.yml` runs when a GitHub release is published. It
+checks out the release commit, runs `contract:check`, and uploads
+`contract.json` to that release. An existing asset with the same name is
+replaced.
 
 ## Promotion
 
@@ -60,7 +45,13 @@ Creating a beta doesn't promote it. A promoted (released) version is a separate,
 manual step that these workflows don't perform.
 
 Promote with `sf package version promote --package <04t> -v <devhub> --json`,
-then set `released` to `true` in that version's record. After a promotion, raise
+then release the source with
+`publish -m "feat: release <version>" --package <04t> --push-public` (run it
+with `--dry-run` first). `publish` confirms the promotion, takes the bump from
+the package version, sets `released` in its record, adds its row to the table
+below, and lists it under the matching changelog heading. If a release fails
+after promotion, `publish sf record <04t>` records it in the working tree;
+commit that before running `publish --package` again. After a promotion, raise
 `versionNumber` in `sfdx-project.json` (for example to `0.1.1.NEXT`) before the
 next build, because Salesforce rejects new builds of a released version number.
 Regenerate `contract.json` in the same change.
