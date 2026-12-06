@@ -33,7 +33,7 @@ jobs:
       - run: node scripts/gate.mjs --skip-apex
 
       - name: Apex tests (AER)
-        uses: octoberswimmer/aer-dist@57e44deadea273ee932367dbaff36a396305a436 # v1.6.23
+        uses: octoberswimmer/aer-dist@79a20b28a25eca07640653f9a1c6067b20f05539 # v1.6.30
         with:
           source: sfdx-source/base
           version: v1.4.44
