@@ -48,6 +48,7 @@ memory/
 deep-dive/
 .kanban/
 docs/smoke-reports/
+/docs/maintainers/release-evidence.md
 
 # === private-only: release configuration and legacy scaffolding files ===
 .gitignore.public

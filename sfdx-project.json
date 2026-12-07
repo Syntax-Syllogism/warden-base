@@ -1,8 +1,8 @@
 {
   "packageDirectories": [
     {
-      "versionName": "ver 0.1.2",
-      "versionNumber": "0.1.2.NEXT",
+      "versionName": "ver 0.1.4",
+      "versionNumber": "0.1.4.NEXT",
       "path": "sfdx-source/base",
       "default": true,
       "package": "warden-base",
@@ -19,6 +19,8 @@
     "warden-base@0.1.0-1": "04tfj000000mpEjAAI",
     "warden-base@0.1.0-2": "04tfj000000mt2DAAQ",
     "warden-base@0.1.1-2": "04tfj000000n2S5AAI",
-    "warden-base@0.1.1-3": "04tfj000000n3O9AAI"
+    "warden-base@0.1.1-3": "04tfj000000n3O9AAI",
+    "warden-base@0.1.3-1": "04tfj000000qETVAA2",
+    "warden-base@0.1.4-1": "04tfj000000qIyXAAU"
   }
 }

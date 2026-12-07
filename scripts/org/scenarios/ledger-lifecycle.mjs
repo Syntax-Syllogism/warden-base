@@ -1,4 +1,3 @@
-import { soqlLiteral } from '../lib/apex.mjs';
 import {
   guardedDml,
   guardedRunDelete,
@@ -7,9 +6,7 @@ import {
   seedLedger,
   testIdentities,
 } from '../lib/fixtures.mjs';
-import { checkVersion, installedVersion, samePackage } from '../lib/install.mjs';
-import { INTEGRATION, MAINTENANCE, withPermissionSet } from '../lib/permsets.mjs';
-import { SfError } from '../lib/sf.mjs';
+import { BASE_PERMISSION_SETS, INTEGRATION, MAINTENANCE } from '../lib/permissions.mjs';
 
 function exerciseGuard(ctx, { grantId, runId, itemId }) {
   const item = `new wdn_Reconciliation_Item__c(Id='${itemId}')`;
@@ -45,23 +42,30 @@ function exerciseGuard(ctx, { grantId, runId, itemId }) {
 }
 
 export function maintenancePurge(ctx, { grantId, runId }) {
-  withPermissionSet(ctx, INTEGRATION_KEY, MAINTENANCE, () => {
-    if (!holdsMaintenance(ctx, INTEGRATION_KEY)) throw new Error(`${INTEGRATION_KEY} does not hold ${MAINTENANCE}`);
-    return ctx.runAnonymous(
-      `
+  return ctx.lib.withPermissionSet(
+    ctx,
+    INTEGRATION_KEY,
+    MAINTENANCE,
+    () => {
+      if (!holdsMaintenance(ctx, INTEGRATION_KEY)) throw new Error(`${INTEGRATION_KEY} does not hold ${MAINTENANCE}`);
+      return ctx.runAnonymous(
+        `
     Database.delete(new wdn_Provisioned_Grant__c(Id='${grantId}'), true, AccessLevel.USER_MODE);
     Database.delete(new wdn_Reconciliation_Run__c(Id='${runId}'), true, AccessLevel.USER_MODE);
   `,
-      { asUser: INTEGRATION_KEY },
-    );
-  });
+        { asUser: INTEGRATION_KEY },
+      );
+    },
+    BASE_PERMISSION_SETS,
+  );
 }
 
 function exists(ctx, object, id) {
-  return ctx.soql(`SELECT Id FROM ${object} WHERE Id = ${soqlLiteral(id)}`).length > 0;
+  return ctx.soql(`SELECT Id FROM ${object} WHERE Id = ${ctx.lib.soqlLiteral(id)}`).length > 0;
 }
 
 function observeUninstall(ctx, records) {
+  const { installedVersion, samePackage, SfError } = ctx.lib;
   const name = 'scenario/uninstall.json';
   const before =
     exists(ctx, 'wdn_Reconciliation_Run__c', records.runId) &&
@@ -76,12 +80,12 @@ function observeUninstall(ctx, records) {
     const refusal = /uninstall.+(?:failed|refus|blocked)|(?:cannot|unable to) uninstall|dependen|referenc/i.test(
       error.message,
     );
-    const retained = samePackage(installedVersion(ctx)?.packageId, ctx.packageId);
+    const retained = samePackage(installedVersion(ctx, { name: 'warden-base' })?.packageId, ctx.packageId);
     ctx.artifact(name, { outcome: refusal && retained ? 'refused' : 'error', message: error.message, detail, records });
     ctx.check('Salesforce refused uninstall and retained the package', refusal && retained, error.message);
     return;
   }
-  const installed = installedVersion(ctx);
+  const installed = installedVersion(ctx, { name: 'warden-base' });
   if (result?.Status?.toUpperCase() !== 'SUCCESS') {
     const refused = /^(?:error|failed)$/i.test(result?.Status) && samePackage(installed?.packageId, ctx.packageId);
     ctx.artifact(name, { outcome: refused ? 'refused' : 'incomplete', result, records });
@@ -98,20 +102,28 @@ function observeUninstall(ctx, records) {
 
 export default {
   name: 'ledger-lifecycle',
-  fresh: true,
+  description: 'Guard, purge and uninstall',
+  requires: { package: true, scratch: true, exclusive: true },
   identities: testIdentities,
   setup(ctx) {
     if (ctx.securityType !== 'AdminsOnly') {
       throw new Error('ledger-lifecycle requires --security-type AdminsOnly');
     }
-    return checkVersion(ctx);
+    return ctx.checkVersion();
   },
   run(ctx) {
-    const primary = withPermissionSet(ctx, INTEGRATION_KEY, INTEGRATION, () => {
-      const rows = seedLedger(ctx, { name: 'ledger-guard' });
-      exerciseGuard(ctx, rows);
-      return rows;
-    });
+    const { withPermissionSet } = ctx.lib;
+    const primary = withPermissionSet(
+      ctx,
+      INTEGRATION_KEY,
+      INTEGRATION,
+      () => {
+        const rows = seedLedger(ctx, { name: 'ledger-guard' });
+        exerciseGuard(ctx, rows);
+        return rows;
+      },
+      BASE_PERMISSION_SETS,
+    );
     ctx.artifact('scenario/ledger.json', primary);
     maintenancePurge(ctx, primary);
     ctx.check(
@@ -123,8 +135,12 @@ export default {
       'Run purge cascaded to its master-detail Item',
       !exists(ctx, 'wdn_Reconciliation_Item__c', primary.itemId),
     );
-    ctx.state.remaining = withPermissionSet(ctx, INTEGRATION_KEY, INTEGRATION, () =>
-      seedLedger(ctx, { name: 'ledger-uninstall' }),
+    ctx.state.remaining = withPermissionSet(
+      ctx,
+      INTEGRATION_KEY,
+      INTEGRATION,
+      () => seedLedger(ctx, { name: 'ledger-uninstall' }),
+      BASE_PERMISSION_SETS,
     );
   },
   verify(ctx) {

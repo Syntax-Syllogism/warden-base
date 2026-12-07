@@ -1,20 +1,19 @@
 import { randomUUID } from 'node:crypto';
-import { soqlLiteral } from './apex.mjs';
-import { usernameFor } from './identities.mjs';
 import {
+  BASE_PERMISSION_SETS,
   INTEGRATION,
   integrationDeletableObjects,
   MAINTENANCE,
   PUBLISHER,
   withDeleteProbe,
-  withPermissionSet,
-} from './permsets.mjs';
+} from './permissions.mjs';
 
 export const INTEGRATION_KEY = 'base-integration';
 const PUBLISHER_KEY = 'base-publisher';
 export const GUARD_MESSAGE = 'Warden operational records can only be changed with the Ledger Maintenance permission.';
 
 export function testIdentities(ctx, includePublisher = false) {
+  const { soqlLiteral } = ctx.lib;
   const keys = includePublisher ? [INTEGRATION_KEY, PUBLISHER_KEY] : [INTEGRATION_KEY];
   const profiles = [
     { profile: 'Standard Platform User', license: 'Salesforce Platform' },
@@ -27,7 +26,7 @@ export function testIdentities(ctx, includePublisher = false) {
     'userLicenses',
     licenses.map(({ Name, TotalLicenses, UsedLicenses }) => ({ Name, TotalLicenses, UsedLicenses })),
   );
-  const usernames = keys.map((key) => usernameFor(key, ctx.orgInfo.id));
+  const usernames = keys.map((key) => ctx.evidenceUsername(key));
   const existing = ctx.soql(
     `SELECT Username, Profile.Name FROM User WHERE Username IN (${usernames.map(soqlLiteral).join(', ')})`,
   );
@@ -56,6 +55,7 @@ function logId(result, key) {
 }
 
 export function identityId(ctx, key) {
+  const { soqlLiteral } = ctx.lib;
   const row = ctx.soql(`SELECT Id FROM User WHERE Username = ${soqlLiteral(ctx.user(key))}`)[0];
   if (!row) throw new Error(`User record missing for ${key}`);
   return row.Id;
@@ -66,6 +66,7 @@ export function identityId(ctx, key) {
 // harness passes user IDs in as literals and checks Ledger Maintenance from
 // the admin connection.
 export function holdsMaintenance(ctx, key) {
+  const { soqlLiteral } = ctx.lib;
   const rows = ctx.soql(
     `SELECT Id FROM SetupEntityAccess WHERE SetupEntityId IN (SELECT Id FROM CustomPermission WHERE DeveloperName = ${soqlLiteral(MAINTENANCE)}) AND ParentId IN (SELECT PermissionSetId FROM PermissionSetAssignment WHERE AssigneeId = ${soqlLiteral(identityId(ctx, key))})`,
   );
@@ -81,6 +82,7 @@ export function assertNoMaintenance(ctx, key) {
 export const targetIdFor = (name) => name.slice(-18);
 
 export function seedLedger(ctx, { name, assignmentId = null, personaId = null }) {
+  const { soqlLiteral } = ctx.lib;
   assertNoMaintenance(ctx, INTEGRATION_KEY);
   const source = ctx.runAnonymous(
     `
@@ -108,6 +110,7 @@ export function seedLedger(ctx, { name, assignmentId = null, personaId = null })
 // deletes run with the org-only delete probe on top of Integration, after
 // checking from the admin connection that Integration itself grants no Delete.
 export function guardedDml(ctx, { label, operation, record, mode, prepare = '', finish = '' }) {
+  const { soqlLiteral } = ctx.lib;
   const resultType = operation === 'delete' ? 'DeleteResult' : 'SaveResult';
   const access = mode ? `, AccessLevel.${mode}` : '';
   assertNoMaintenance(ctx, INTEGRATION_KEY);
@@ -145,11 +148,16 @@ export function guardedRunDelete(ctx, label) {
 }
 
 export function smokeWrites(ctx, file = 'smoke') {
+  const { soqlLiteral, withPermissionSet } = ctx.lib;
   const name = `Evidence_${randomUUID().replaceAll('-', '').slice(0, 20)}`;
   const publisher = ctx.user(PUBLISHER_KEY) ? PUBLISHER_KEY : INTEGRATION_KEY;
-  const personaId = withPermissionSet(ctx, publisher, PUBLISHER, () => {
-    const result = ctx.runAnonymous(
-      `
+  const personaId = withPermissionSet(
+    ctx,
+    publisher,
+    PUBLISHER,
+    () => {
+      const result = ctx.runAnonymous(
+        `
       wdn_Persona__c persona = new wdn_Persona__c(Name='${name}', wdn_Api_Name__c='${name}', wdn_Active__c=true);
       Database.upsert(persona, wdn_Persona__c.Fields.wdn_Api_Name__c, true, AccessLevel.USER_MODE);
       Database.insert(new List<wdn_Persona_Component__c>{
@@ -158,11 +166,11 @@ export function smokeWrites(ctx, file = 'smoke') {
       }, true, AccessLevel.USER_MODE);
       System.debug('PERSONA=' + persona.Id);
     `,
-      { asUser: publisher },
-    );
-    ctx.check(`${file}: publisher upserted persona and inserted two components`, true);
-    ctx.runAnonymous(
-      `
+        { asUser: publisher },
+      );
+      ctx.check(`${file}: publisher upserted persona and inserted two components`, true);
+      ctx.runAnonymous(
+        `
       // The publisher has no Grant access, so the object may be invisible to
       // this user: a static reference would not compile. Resolve it at run time.
       Schema.SObjectType grantType = Schema.getGlobalDescribe().get('wdn_Provisioned_Grant__c');
@@ -184,11 +192,13 @@ export function smokeWrites(ctx, file = 'smoke') {
       System.debug('GRANT_VISIBLE=' + (grantType != null));
       System.assertEquals(false, inserted);
     `,
-      { asUser: publisher },
-    );
-    ctx.check(`${file}: publisher denied Grant create access`, true);
-    return logId(result, 'PERSONA');
-  });
+        { asUser: publisher },
+      );
+      ctx.check(`${file}: publisher denied Grant create access`, true);
+      return logId(result, 'PERSONA');
+    },
+    BASE_PERMISSION_SETS,
+  );
   const userId = identityId(ctx, INTEGRATION_KEY);
   const assignment = ctx.runAnonymous(`
     wdn_Persona_Assignment__c assignment = new wdn_Persona_Assignment__c(
@@ -198,20 +208,26 @@ export function smokeWrites(ctx, file = 'smoke') {
   `);
   const assignmentId = logId(assignment, 'ASSIGNMENT');
 
-  const ledger = withPermissionSet(ctx, INTEGRATION_KEY, INTEGRATION, () => {
-    const rows = seedLedger(ctx, { name, assignmentId, personaId });
-    ctx.runAnonymous(
-      `
+  const ledger = withPermissionSet(
+    ctx,
+    INTEGRATION_KEY,
+    INTEGRATION,
+    () => {
+      const rows = seedLedger(ctx, { name, assignmentId, personaId });
+      ctx.runAnonymous(
+        `
       Database.update(new wdn_Persona_Assignment__c(Id='${assignmentId}', wdn_Status__c='Revoked',
         wdn_Revoked_On__c=System.now(), wdn_Revoked_By_Run__c='${rows.runId}',
         wdn_Revoked_By__c=${soqlLiteral(identityId(ctx, INTEGRATION_KEY))}), true, AccessLevel.USER_MODE);
     `,
-      { asUser: INTEGRATION_KEY },
-    );
-    ctx.check(`${file}: integration inserted Run, Item and Grant and revoked the assignment`, true);
-    guardedRunDelete(ctx, `${file}: integration Run delete blocked by ledger guard`);
-    return rows;
-  });
+        { asUser: INTEGRATION_KEY },
+      );
+      ctx.check(`${file}: integration inserted Run, Item and Grant and revoked the assignment`, true);
+      guardedRunDelete(ctx, `${file}: integration Run delete blocked by ledger guard`);
+      return rows;
+    },
+    BASE_PERMISSION_SETS,
+  );
   const records = { name, personaId, assignmentId, ...ledger };
   ctx.artifact(`scenario/${file}.json`, records);
   return records;

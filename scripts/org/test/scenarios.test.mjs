@@ -5,10 +5,11 @@ import smoke from '../scenarios/install-smoke.mjs';
 import upgrade from '../scenarios/install-upgrade.mjs';
 import ledgerLifecycle, { maintenancePurge } from '../scenarios/ledger-lifecycle.mjs';
 import security from '../scenarios/install-security.mjs';
-import { readContract } from '../lib/install.mjs';
+import { readContract } from '../lib/contract.mjs';
+import extendContext from '../lib/context.mjs';
+import config from '../../../evidence.config.mjs';
 import { testIdentities } from '../lib/fixtures.mjs';
-import { BASE_PERMISSION_SETS, INTEGRATION, MAINTENANCE, PUBLISHER, withPermissionSet } from '../lib/permsets.mjs';
-import { SfError } from '../lib/sf.mjs';
+import { BASE_PERMISSION_SETS, INTEGRATION, MAINTENANCE, PUBLISHER } from '../lib/permissions.mjs';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const contract = readContract(root);
@@ -22,12 +23,33 @@ const grantId = 'a04000000000001AAA';
 const userId = '005000000000001AAA';
 const orgId = '00D000000000001AAA';
 
+class SfError extends Error {
+  constructor(payload) {
+    super(payload.message);
+    this.payload = payload;
+  }
+}
+
 function context(securityType = 'AdminsOnly') {
   const artifacts = new Map();
   const checks = [];
   const metrics = {};
   const ctx = {
     root,
+    lib: {
+      SfError,
+      soqlLiteral: (value) => "'" + value + "'",
+      usernameFor: test.mock.fn((key) => key + '@example.test'),
+      samePackage: (left, right) => left?.slice(0, 15) === right.slice(0, 15),
+      installedVersion(ctx, { name }) {
+        const row = ctx
+          .sfJson(['package', 'installed', 'list'])
+          .result.find((entry) => entry.SubscriberPackageName === name);
+        return row ? { packageId: row.SubscriberPackageVersionId, version: row.SubscriberPackageVersionNumber } : null;
+      },
+      installPackage: test.mock.fn(),
+    },
+    packageVersion: test.mock.fn(),
     packageId,
     upgradeFrom,
     securityType,
@@ -42,6 +64,7 @@ function context(securityType = 'AdminsOnly') {
     },
     user: (key) => (key === 'base-integration' ? 'operator@example.test' : undefined),
   };
+  Object.assign(ctx, extendContext(ctx, { scenario: smoke, options: {}, config }));
   return { artifacts, checks, ctx, metrics };
 }
 
@@ -58,41 +81,21 @@ function installed(id) {
   };
 }
 
-test('withPermissionSet reports action and cleanup errors together when both fail', () => {
+test('only smoke accepts an explicitly supplied scratch org, and all four scenarios are required for releases', () => {
   const { ctx } = context();
-  const actionError = new Error('action failed');
-  const cleanupError = new Error('permission set removal failed');
-  let held = [];
-  ctx.soql = () => held;
-  ctx.sfJson = (args) => {
-    if (args[0] === 'org') {
-      held = [{ Id: assignmentId, PermissionSet: { Name: INTEGRATION } }];
-      return;
-    }
-    assert.deepEqual(args, [
-      'data',
-      'delete',
-      'record',
-      '--sobject',
-      'PermissionSetAssignment',
-      '--record-id',
-      assignmentId,
-    ]);
-    throw cleanupError;
-  };
-
-  assert.throws(
-    () =>
-      withPermissionSet(ctx, 'base-integration', INTEGRATION, () => {
-        throw actionError;
-      }),
-    (error) => {
-      assert.ok(error instanceof AggregateError);
-      assert.equal(error.cause, actionError);
-      assert.deepEqual(error.errors, [actionError, cleanupError]);
-      return true;
-    },
+  const options = { org: 'disposable' };
+  const scenarios = [smoke, upgrade, ledgerLifecycle, security];
+  assert.deepEqual(
+    config.release.requiredScenarios,
+    scenarios.map(({ name }) => name),
   );
+  for (const scenario of scenarios) {
+    assert.equal(scenario.requires.package, true);
+    assert.equal(scenario.requires.scratch, true);
+    const extend = () => extendContext(ctx, { scenario, options, config });
+    if (scenario === smoke) assert.doesNotThrow(extend);
+    else assert.throws(extend, /requires a new scratch org/);
+  }
 });
 
 test('ledger-lifecycle rejects AllUsers before checking the installed version', () => {
@@ -179,6 +182,18 @@ function mockSmokeWrites(ctx) {
   const ran = [];
   let held;
   let probe = false;
+  ctx.lib.withPermissionSet = (actualCtx, key, name, action, scope) => {
+    assert.equal(actualCtx, ctx);
+    assert.ok(ctx.user(key));
+    assert.deepEqual(scope, BASE_PERMISSION_SETS);
+    assert.equal(held, undefined);
+    held = name;
+    try {
+      return action();
+    } finally {
+      held = undefined;
+    }
+  };
   ctx.soql = (query) =>
     query.includes('FROM SetupEntityAccess') || query.includes('FROM ObjectPermissions')
       ? []
@@ -200,13 +215,7 @@ function mockSmokeWrites(ctx) {
       probe = false;
       return;
     }
-    if (args[1] === 'assign') {
-      assert.equal(held, undefined);
-      held = args[args.indexOf('--name') + 1];
-    } else {
-      assert.equal(args[1], 'delete');
-      held = undefined;
-    }
+    assert.fail('Unexpected Salesforce call: ' + args.join(' '));
   };
   ctx.runAnonymous = (source, options) => {
     ran.push({ source, asUser: options?.asUser, held, probe });
@@ -272,26 +281,35 @@ test('identity selection prefers available Platform seats and can reuse one Sale
       testIdentities(ctx, true).map(({ license }) => license),
       seats ? ['Salesforce Platform', 'Salesforce Platform'] : ['Salesforce'],
     );
+    assert.deepEqual(
+      ctx.lib.usernameFor.mock.calls.map(({ arguments: args }) => args),
+      [
+        ['base-integration', orgId, 'warden'],
+        ['base-publisher', orgId, 'warden'],
+      ],
+    );
   }
 });
 
-test('install-upgrade records an explicit beta refusal as blocked and propagates unrelated failures', () => {
+test('install-upgrade records an explicit beta refusal as blocked and propagates unrelated failures', async () => {
   const { artifacts, checks, ctx } = context();
   const message = 'You cannot upgrade a beta package. Uninstall the existing version first.';
-  ctx.sfJson = (args) => {
-    assert.deepEqual(args.slice(0, 4), ['package', 'install', '--package', upgradeFrom]);
+  ctx.lib.installPackage = async (sfJson, id, options) => {
+    assert.equal(sfJson, ctx.sfJson);
+    assert.equal(id, upgradeFrom);
+    assert.deepEqual(options, { securityType: 'AdminsOnly' });
     throw new SfError({ status: 1, message });
   };
-  assert.equal(upgrade.deploy(ctx), false);
+  assert.equal(await upgrade.deploy(ctx), false);
   assert.equal(artifacts.get('scenario/install-predecessor.json').message, message);
   assert.equal(checks[0].outcome, 'blocked');
-  ctx.sfJson = () => {
+  ctx.lib.installPackage = async () => {
     throw new SfError({ status: 1, message: 'Network timeout' });
   };
-  assert.throws(() => upgrade.deploy(ctx), /Network timeout/);
+  await assert.rejects(() => upgrade.deploy(ctx), /Network timeout/);
 });
 
-test('install-upgrade starts from the captured IDs and reports lost rows or a blocked upgrade', () => {
+test('install-upgrade starts from the captured IDs and reports lost rows or a blocked upgrade', async () => {
   const itemObject = 'wdn_Reconciliation_Item__c';
   for (const outcome of ['preserved', 'lost', 'blocked']) {
     const { ctx, artifacts, checks } = context();
@@ -299,14 +317,20 @@ test('install-upgrade starts from the captured IDs and reports lost rows or a bl
     const permissionCall = ctx.sfJson;
     const permissionQuery = ctx.soql;
     let version = upgradeFrom;
-    ctx.sfJson = (args) => {
-      if (args.slice(0, 2).join(' ') === 'package install') {
-        if (outcome === 'blocked') {
-          return { result: { Status: 'ERROR', Errors: ['You cannot upgrade a beta package.'] } };
-        }
-        version = args[3];
-        return { result: { Status: 'SUCCESS' } };
+    ctx.lib.installPackage = async (_sfJson, id) => {
+      if (outcome === 'blocked') {
+        throw new Error(
+          'Package install failed: ' +
+            JSON.stringify({
+              Status: 'ERROR',
+              Errors: ['You cannot upgrade a beta package.'],
+            }),
+        );
       }
+      version = id;
+      return { status: 'SUCCESS' };
+    };
+    ctx.sfJson = (args) => {
       if (args[1] === 'installed') return installed(version);
       if (args[1] === 'describe') return { result: describe(args[3]) };
       return permissionCall(args);
@@ -316,43 +340,43 @@ test('install-upgrade starts from the captured IDs and reports lost rows or a bl
       return query.includes(itemObject) && version === packageId && outcome === 'lost' ? [] : [{ Id: itemId }];
     };
     assert.equal(upgrade.setup(ctx), true);
-    assert.equal(upgrade.run(ctx), outcome !== 'blocked');
+    assert.equal(ctx.packageVersion.mock.callCount(), 0);
+    assert.equal(await upgrade.run(ctx), undefined);
+    upgrade.verify(ctx);
     assert.deepEqual(artifacts.get('scenario/data-before.json')[itemObject], [itemId]);
     if (outcome === 'blocked') {
       assert.equal(checks.at(-1).outcome, 'blocked');
       assert.deepEqual(artifacts.get('scenario/upgrade.json').detail.Errors, ['You cannot upgrade a beta package.']);
+      assert.equal(artifacts.has('scenario/data-after.json'), false);
+      assert.equal(ctx.packageVersion.mock.callCount(), 0);
       continue;
     }
-    upgrade.verify(ctx);
+    assert.deepEqual(ctx.packageVersion.mock.calls[0].arguments, ['0.1.0.2']);
     assert.equal(checks.find(({ name }) => name.startsWith(itemObject)).passed, outcome === 'preserved');
     assert.equal(artifacts.get('scenario/smoke-after.json').grantId, grantId);
   }
 });
 
-test('maintenance permissions are removed and checked after the purge fails', () => {
+test('maintenance purge requests the isolated maintenance permission and propagates purge errors', () => {
   const { ctx } = context();
-  let held = false;
-  const calls = [];
-  ctx.soql = () => (held ? [{ Id: 'maintenance-psa', PermissionSet: { Name: MAINTENANCE } }] : []);
-  ctx.sfJson = (args) => {
-    calls.push(args);
-    held = args[0] === 'org';
+  const failure = new Error('purge failed');
+  ctx.lib.withPermissionSet = (actualCtx, key, name, action, scope) => {
+    assert.equal(actualCtx, ctx);
+    assert.equal(key, 'base-integration');
+    assert.equal(name, MAINTENANCE);
+    assert.deepEqual(scope, BASE_PERMISSION_SETS);
+    return action();
   };
+  ctx.soql = () => [{ Id: userId }];
   ctx.runAnonymous = (source, { asUser }) => {
     assert.equal(asUser, 'base-integration');
-    assert.ok(held);
     assert.match(source, /Database.delete/);
-    throw new Error('purge failed');
+    throw failure;
   };
-  assert.throws(() => maintenancePurge(ctx, { grantId, runId }), /purge failed/);
-  assert.deepEqual(
-    calls.map((args) => args.slice(0, 3)),
-    [
-      ['org', 'assign', 'permset'],
-      ['data', 'delete', 'record'],
-    ],
+  assert.throws(
+    () => maintenancePurge(ctx, { grantId, runId }),
+    (error) => error === failure,
   );
-  assert.ok(!held);
 });
 
 test('install-security records profile and object access and fails a custom-permission grant mismatch', () => {
@@ -366,7 +390,12 @@ test('install-security records profile and object access and fails a custom-perm
     const { ctx, artifacts, checks, metrics } = context(securityType);
     ctx.sfJson = () => installed(packageId);
     ctx.soql = (query) => {
-      if (query.includes('FROM Profile')) return profiles.map((Name) => ({ Name }));
+      if (query.includes('FROM Profile')) {
+        return [...profiles, 'Chatter Free User'].map((Name) => ({
+          Name,
+          UserLicense: { LicenseDefinitionKey: Name === 'Chatter Free User' ? 'CSN_User' : 'SFDC' },
+        }));
+      }
       if (query.includes('FROM SetupEntityAccess')) {
         return [
           ...granted.map((Name) => ({ Parent: { Profile: { Name }, IsOwnedByProfile: true } })),
@@ -385,7 +414,8 @@ test('install-security records profile and object access and fails a custom-perm
     security.run(ctx);
     security.verify(ctx);
     assert.equal(checks.at(-1).passed, passes);
-    assert.equal(metrics.profiles, 2);
+    assert.equal(metrics.profiles, 3);
+    assert.equal(artifacts.get('scenario/profiles.json').length, 3);
     assert.equal(artifacts.get('scenario/custom-permission-grants.json').length, granted.length + 1);
     assert.deepEqual(
       artifacts.get('scenario/object-permissions.json').map(({ profile }) => profile),

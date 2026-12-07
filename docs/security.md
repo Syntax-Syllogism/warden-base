@@ -18,10 +18,12 @@ permission to the System Administrator profile. System Administrators are
 trusted to bypass the ledger guard. The guard protects ledger records from
 non-admin operators and integrations that lack Ledger Maintenance.
 
-An `AllUsers` install grants `wdn_Ledger_Maintenance` to every profile. Every
-user can then bypass the ledger guard if they have access to the operation.
+An `AllUsers` install grants `wdn_Ledger_Maintenance` to every profile whose
+license can hold it: every profile except Chatter Free, Chatter External,
+Force.com - Free and Work.com Only. Every such user can then bypass the
+ledger guard if they have access to the operation.
 Use `AdminsOnly` and assign Warden Base permission sets by job. See the
-[install security evidence catalog](evidence/README.md#0102).
+[install security evidence catalog](evidence/README.md#0113).
 
 The guard blocks grant deletion and protects every stored Grant field, including
 standard fields such as the owner, except the revocation date and revoking run.

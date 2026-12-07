@@ -1,59 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SfError } from './sf.mjs';
-
-export function assertDisposableOrg({ org, orgInfo, env }, scenario) {
-  const targets = [org, orgInfo.alias, orgInfo.username];
-  if (['warden-gate', env.WARDEN_GATE_ORG].some((gate) => gate && targets.includes(gate))) {
-    throw new Error(`${scenario} must not use the gate org`);
-  }
-  if (!orgInfo.scratch) throw new Error(`${scenario} requires a disposable scratch org`);
-}
-
-export function installPackage(sfJson, packageId, securityType) {
-  const started = Date.now();
-  const { result } = sfJson([
-    'package',
-    'install',
-    '--package',
-    packageId,
-    '--wait',
-    '30',
-    '--publish-wait',
-    '10',
-    '--security-type',
-    securityType,
-    '--upgrade-type',
-    'Mixed',
-    '--no-prompt',
-  ]);
-  if (result?.Status?.toUpperCase() !== 'SUCCESS') {
-    throw new SfError({ message: `Package install did not complete: ${result?.Status ?? 'unknown'}`, result });
-  }
-  return { packageId, status: result.Status, elapsedMs: Date.now() - started };
-}
-
-export function installedVersion(ctx) {
-  const { result } = ctx.sfJson(['package', 'installed', 'list']);
-  const row = result.find((entry) => entry.SubscriberPackageName === 'warden-base');
-  return row ? { packageId: row.SubscriberPackageVersionId, version: row.SubscriberPackageVersionNumber } : null;
-}
-
-export function samePackage(left, right) {
-  return Boolean(left && right && left.slice(0, 15) === right.slice(0, 15));
-}
-
-export function checkVersion(ctx, packageId = ctx.packageId, file = 'installed') {
-  const version = installedVersion(ctx);
-  ctx.artifact(`scenario/${file}.json`, version);
-  const matches = samePackage(version?.packageId, packageId);
-  ctx.check(
-    `Installed warden-base version is ${packageId}`,
-    matches,
-    version ? `${version.version} (${version.packageId})` : 'Package missing',
-  );
-  return matches;
-}
 
 export function readContract(root) {
   return JSON.parse(readFileSync(join(root, 'contract.json'), 'utf8'));
@@ -80,7 +26,8 @@ export function contractCheck(ctx) {
       try {
         return [name, ctx.sfJson(['sobject', 'describe', '--sobject', name]).result];
       } catch (error) {
-        if (error instanceof SfError && /^(?:INVALID_TYPE|NOT_FOUND|NotFound)$/i.test(error.name)) return [name, null];
+        if (error instanceof ctx.lib.SfError && /^(?:INVALID_TYPE|NOT_FOUND|NotFound)$/i.test(error.name))
+          return [name, null];
         throw error;
       }
     }),

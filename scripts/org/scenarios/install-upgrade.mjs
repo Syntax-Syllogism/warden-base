@@ -1,17 +1,18 @@
-import { soqlLiteral } from '../lib/apex.mjs';
 import { guardedDml, INTEGRATION_KEY, smokeWrites, testIdentities } from '../lib/fixtures.mjs';
-import { checkVersion, contractCheck, installPackage, readContract } from '../lib/install.mjs';
-import { INTEGRATION, withPermissionSet } from '../lib/permsets.mjs';
-import { SfError } from '../lib/sf.mjs';
+import { BASE_PERMISSION_SETS, INTEGRATION } from '../lib/permissions.mjs';
 
-function install(ctx, packageId, step) {
+async function install(ctx, packageId, step) {
   const file = `scenario/${step}.json`;
   try {
-    ctx.artifact(file, installPackage(ctx.sfJson, packageId, ctx.securityType));
+    ctx.artifact(file, await ctx.lib.installPackage(ctx.sfJson, packageId, { securityType: ctx.securityType }));
     return true;
   } catch (error) {
-    if (!(error instanceof SfError)) throw error;
-    const detail = error.payload?.result ?? error.payload?.data;
+    const reportPrefix = 'Package install failed: ';
+    const reported = error.message.startsWith(reportPrefix);
+    if (!(error instanceof ctx.lib.SfError) && !reported) throw error;
+    const detail = reported
+      ? JSON.parse(error.message.slice(reportPrefix.length))
+      : (error.payload?.result ?? error.payload?.data);
     const failure = [error.name, error.message, JSON.stringify(detail ?? {})].join('\n');
     const betaRefusal =
       /cannotupgradebetapackage|(?:cannot|can't|can not|unable to|not allowed to) upgrade[^.]*?(?:beta|unpromoted)|(?:beta|unpromoted)[^.]*?(?:cannot|can't|can not|not supported|not allowed)[^.]*?upgrad|must [^.]*?uninstall[^.]*?beta/i;
@@ -24,7 +25,7 @@ function install(ctx, packageId, step) {
 
 function snapshot(ctx) {
   return Object.fromEntries(
-    Object.keys(readContract(ctx.root).objects).map((object) => [
+    Object.keys(ctx.readContract().objects).map((object) => [
       object,
       ctx.soql(`SELECT Id FROM ${object} ORDER BY Id`).map((row) => row.Id),
     ]),
@@ -33,25 +34,26 @@ function snapshot(ctx) {
 
 export default {
   name: 'install-upgrade',
-  fresh: true,
+  description: 'Upgrade, record IDs, guard and schema',
+  requires: { package: true, scratch: true, exclusive: true },
   identities: (ctx) => testIdentities(ctx, true),
   deploy(ctx) {
     ctx.metric('upgradeFrom', ctx.upgradeFrom);
     return install(ctx, ctx.upgradeFrom, 'install-predecessor');
   },
   setup(ctx) {
-    return checkVersion(ctx, ctx.upgradeFrom, 'installed-before');
+    return ctx.checkVersion(ctx.upgradeFrom, 'installed-before');
   },
-  run(ctx) {
+  async run(ctx) {
     const before = smokeWrites(ctx, 'smoke-before');
     ctx.state.seeded = snapshot(ctx);
     ctx.artifact('scenario/data-before.json', ctx.state.seeded);
-    if (!install(ctx, ctx.packageId, 'upgrade')) return false;
-    ctx.state.preUpgradeGrantId = before.grantId;
-    return true;
+    if (await install(ctx, ctx.packageId, 'upgrade')) ctx.state.preUpgradeGrantId = before.grantId;
   },
   verify(ctx) {
-    if (!checkVersion(ctx, ctx.packageId, 'installed-after')) return;
+    const { soqlLiteral, withPermissionSet } = ctx.lib;
+    if (!ctx.state.preUpgradeGrantId) return;
+    if (!ctx.checkVersion(ctx.packageId, 'installed-after')) return;
     const kept = snapshot(ctx);
     ctx.artifact('scenario/data-after.json', kept);
     for (const [object, ids] of Object.entries(ctx.state.seeded)) {
@@ -62,14 +64,19 @@ export default {
         `${ids.length} before, ${missing.length} missing`,
       );
     }
-    contractCheck(ctx);
-    withPermissionSet(ctx, INTEGRATION_KEY, INTEGRATION, () =>
-      guardedDml(ctx, {
-        label: 'Upgraded guard blocks edits to the existing Grant',
-        operation: 'update',
-        record: `new wdn_Provisioned_Grant__c(Id=${soqlLiteral(ctx.state.preUpgradeGrantId)}, wdn_Target_Label__c='Unexpected edit')`,
-        mode: 'USER_MODE',
-      }),
+    ctx.contractCheck();
+    withPermissionSet(
+      ctx,
+      INTEGRATION_KEY,
+      INTEGRATION,
+      () =>
+        guardedDml(ctx, {
+          label: 'Upgraded guard blocks edits to the existing Grant',
+          operation: 'update',
+          record: `new wdn_Provisioned_Grant__c(Id=${soqlLiteral(ctx.state.preUpgradeGrantId)}, wdn_Target_Label__c='Unexpected edit')`,
+          mode: 'USER_MODE',
+        }),
+      BASE_PERMISSION_SETS,
     );
     smokeWrites(ctx, 'smoke-after');
   },

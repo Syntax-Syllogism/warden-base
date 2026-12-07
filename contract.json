@@ -1,6 +1,6 @@
 {
   "package": "warden-base",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "objects": {
     "wdn_Persona_Assignment__c": {
       "fields": {

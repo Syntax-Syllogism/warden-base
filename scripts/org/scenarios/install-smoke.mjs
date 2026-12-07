@@ -1,13 +1,14 @@
-import { checkVersion, contractCheck } from '../lib/install.mjs';
 import { smokeWrites, testIdentities } from '../lib/fixtures.mjs';
-import { BASE_PERMISSION_SETS, MAINTENANCE } from '../lib/permsets.mjs';
-import { soqlLiteral } from '../lib/apex.mjs';
+import { BASE_PERMISSION_SETS, MAINTENANCE } from '../lib/permissions.mjs';
 
 export default {
   name: 'install-smoke',
+  description: 'Package version, schema and CLI writes',
+  requires: { package: true, scratch: true },
   identities: (ctx) => testIdentities(ctx, true),
   setup(ctx) {
-    if (!checkVersion(ctx)) return false;
+    const { soqlLiteral } = ctx.lib;
+    if (!ctx.checkVersion()) return false;
     const names = BASE_PERMISSION_SETS.map(soqlLiteral).join(', ');
     const permissionSets = ctx.soql(
       `SELECT Name FROM PermissionSet WHERE IsOwnedByProfile = false AND Name IN (${names})`,
@@ -23,5 +24,5 @@ export default {
   run(ctx) {
     smokeWrites(ctx);
   },
-  verify: contractCheck,
+  verify: (ctx) => ctx.contractCheck(),
 };

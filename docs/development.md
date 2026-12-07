@@ -12,6 +12,8 @@
   Prettier and markdownlint. `npm ci` installs the hook (husky).
 - The Salesforce CLI (`sf`) for scratch-org tests. CI pins it to 2.158.7.
   Static analysis also uses the CLI, Code Analyzer v5.13.0, and Java 11 or newer.
+- Maintainers use a globally installed CLI to run `npm run org:evidence`.
+  See the [org evidence catalog](evidence/README.md).
 
 ## Local gate
 
@@ -27,8 +29,9 @@
    the Salesforce CLI or its Code Analyzer plugin is absent.
 5. `npm run test:apex` to run `aer test sfdx-source/base`.
 
-Pass `--skip-apex` to skip step 5. CI's `fast-gate` job does so because the AER
-action runs the Apex suite in a separate step.
+Pass `--skip-apex` to skip step 5. CI's `fast-gate` job does so because AER is
+licensed for local development only, so the Apex suite runs only on your machine.
+Run `npm run gate` locally before merging.
 
 The gate never needs an org or Dev Hub secrets. Keep it that way so that it
 runs on any machine without credentials.
@@ -100,8 +103,8 @@ Any new override needs a comment that gives its reason, beside the entry in
 `.github/workflows/ci.yml` runs on pushes and pull requests to `master`.
 
 - `fast-gate` verifies the `afmt` download and runs `scripts/gate.mjs`.
-  The pinned AER action provisions its runtime and runs the Apex suite
-  in a separate step.
+  It passes `--skip-apex`: AER is licensed for local development only, so
+  CI doesn't run the Apex suite.
 - `code-analyzer` installs Java, the Salesforce CLI, and Code Analyzer and
   requires `npm run analyze` to pass.
 - `scratch-org` runs after `fast-gate` on pushes and on pull requests from this

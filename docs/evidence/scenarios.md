@@ -23,16 +23,15 @@ in `scenario/smoke.json`.
 ## Install upgrade
 
 ```bash
-npm run org:evidence -- --scenario install-upgrade --package 04tfj000000mt2DAAQ --upgrade-from 04tfj000000mpEjAAI
+npm run org:evidence -- --scenario install-upgrade --package 04tfj000000n3O9AAI --upgrade-from 04tfj000000mt2DAAQ
 ```
 
-Install the 0.1.0.1 predecessor, exercise the smoke writes, and capture record
-IDs for all six objects. Install 0.1.0.2 in the same org. Verify the target
-version, that every captured record remains, and that its schema matches the
+Install the predecessor from `--upgrade-from`, exercise the smoke writes, and
+capture record IDs for all six objects. Install the target from `--package`
+in the same org. Verify the target version, record IDs, and schema against the
 contract. Attempt a protected edit to a pre-upgrade Grant and repeat the smoke
-writes. An explicit refusal to use the beta predecessor is recorded as
-**blocked** with the Salesforce response. A future promoted predecessor can
-be supplied with `--upgrade-from`.
+writes. Use a promoted predecessor, such as 0.1.0.2 in the example above. An
+explicit Salesforce refusal to upgrade a beta is recorded as **blocked**.
 
 ## Ledger lifecycle
 
@@ -55,13 +54,16 @@ object or refused the uninstall. It includes the Salesforce response.
 ## Install security
 
 ```bash
-npm run org:evidence -- --scenario install-security --package 04tfj000000mt2DAAQ
-npm run org:evidence -- --scenario install-security --package 04tfj000000mt2DAAQ --security-type AllUsers
+npm run org:evidence -- --scenario install-security --package 04tfj000000n3O9AAI
+npm run org:evidence -- --scenario install-security --package 04tfj000000n3O9AAI --security-type AllUsers
 ```
 
 Each command uses a fresh org. The scenario records the profile-owned and
 permission-set grants for the Ledger Maintenance custom permission and the
 profile-level object permissions for all six packaged objects. The check
-expects only System Administrator under `AdminsOnly` and every profile in
-the scratch org under `AllUsers`. The summary includes observed profile
+expects only System Administrator under `AdminsOnly`. Under `AllUsers` it
+expects every profile except those on Chatter Free, Chatter External,
+Force.com - Free and Work.com Only licenses. Salesforce doesn't apply the
+package grant to those (33 of 38 scratch-org profiles on 0.1.1.3). The
+scenario saves the profile and license inventory in `scenario/profiles.json`. The summary includes observed profile
 counts and identifies missing or unexpected grants.

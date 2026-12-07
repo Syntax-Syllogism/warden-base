@@ -26,3 +26,6 @@ contract.json
 
 # Release prompt template, which keeps its exact layout
 bin/changelog-prompt.txt
+
+# Preserve saved org evidence verbatim.
+docs/evidence/**

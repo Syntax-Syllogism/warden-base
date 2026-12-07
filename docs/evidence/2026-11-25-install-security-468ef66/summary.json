@@ -1,0 +1,38 @@
+{
+  "scenario": "install-security",
+  "startedAt": "2026-11-25T06:47:42.926Z",
+  "finishedAt": "2026-11-25T06:49:45.376Z",
+  "commit": "468ef6642c7750e76ce5ce7f69ae058374b080cf",
+  "dirty": false,
+  "packageVersion": "04tfj000000n3O9AAI",
+  "securityType": "AllUsers",
+  "org": {
+    "edition": "Developer Edition",
+    "instanceUrl": "https://nosoftware-business-4359-dev-ed.scratch.my.salesforce.com",
+    "apiVersion": "67.0",
+    "scratch": true
+  },
+  "identities": [],
+  "outcome": "passed",
+  "checks": [
+    {
+      "name": "Installed warden-base version is 04tfj000000n3O9AAI",
+      "outcome": "passed",
+      "detail": "0.1.1.3 (04tfj000000n3O9AAI)"
+    },
+    {
+      "name": "Scratch org profile inventory is available",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "AllUsers Ledger Maintenance profile grants match",
+      "outcome": "passed",
+      "detail": "{\"missing\":[],\"unexpected\":[]}"
+    }
+  ],
+  "metrics": {
+    "profiles": 38,
+    "profilesWithLedgerMaintenance": 33
+  }
+}

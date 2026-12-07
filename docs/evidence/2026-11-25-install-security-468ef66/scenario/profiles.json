@@ -1,0 +1,154 @@
+[
+  {
+    "name": "Analytics Cloud Integration User",
+    "license": "INSIGHTS_INTEGRATION_USER"
+  },
+  {
+    "name": "Analytics Cloud Security User",
+    "license": "INSIGHTS_INTEGRATION_USER"
+  },
+  {
+    "name": "Authenticated Website",
+    "license": "PLATFORM_PORTAL"
+  },
+  {
+    "name": "Authenticated Website",
+    "license": "Platform_Portal_User"
+  },
+  {
+    "name": "B2B Reordering Portal Buyer Profile",
+    "license": "PID_External_Apps_Login"
+  },
+  {
+    "name": "Chatter External User",
+    "license": "CSN_External_User"
+  },
+  {
+    "name": "Chatter Free User",
+    "license": "CSN_User"
+  },
+  {
+    "name": "Chatter Moderator User",
+    "license": "CSN_User"
+  },
+  {
+    "name": "Company Communities User",
+    "license": "PID_COMPANY_COMMUNITIES"
+  },
+  {
+    "name": "Contract Manager",
+    "license": "SFDC"
+  },
+  {
+    "name": "CPQ Integration User",
+    "license": "PID_CpqIntegration"
+  },
+  {
+    "name": "Cross Org Data Proxy User",
+    "license": "PID_XOrg_Proxy_User"
+  },
+  {
+    "name": "Customer Community Login User",
+    "license": "PID_Customer_Community_Login"
+  },
+  {
+    "name": "Customer Community Plus Login User",
+    "license": "PID_Customer_Community_Plus_Login"
+  },
+  {
+    "name": "Customer Community Plus User",
+    "license": "PID_Customer_Community_Plus"
+  },
+  {
+    "name": "Customer Community User",
+    "license": "PID_Customer_Community"
+  },
+  {
+    "name": "Customer Portal Manager Custom",
+    "license": "PID_Customer_Portal_Standard"
+  },
+  {
+    "name": "Customer Portal Manager Standard",
+    "license": "PID_Customer_Portal_Basic"
+  },
+  {
+    "name": "External Apps Login User",
+    "license": "PID_External_Apps_Login"
+  },
+  {
+    "name": "External Identity User",
+    "license": "PID_External_Identity"
+  },
+  {
+    "name": "Force.com - App Subscription User",
+    "license": "FDC_SUB"
+  },
+  {
+    "name": "Force.com - Free User",
+    "license": "PID_FDC_FREE"
+  },
+  {
+    "name": "Gold Partner User",
+    "license": "PID_STRATEGIC_PRM"
+  },
+  {
+    "name": "High Volume Customer Portal",
+    "license": "HIGH_VOLUME_PORTAL"
+  },
+  {
+    "name": "High Volume Customer Portal User",
+    "license": "High_Volume_Customer_Portal_User"
+  },
+  {
+    "name": "Identity User",
+    "license": "PID_Identity_User"
+  },
+  {
+    "name": "Marketing User",
+    "license": "SFDC"
+  },
+  {
+    "name": "Minimum Access - API Only Integrations",
+    "license": "SALESFORCE_INTEGRATION_USER"
+  },
+  {
+    "name": "Minimum Access - Salesforce",
+    "license": "SFDC"
+  },
+  {
+    "name": "Partner App Subscription User",
+    "license": "FDC_ISV_SUB"
+  },
+  {
+    "name": "Partner Community Login User",
+    "license": "PID_Partner_Community_Login"
+  },
+  {
+    "name": "Partner Community User",
+    "license": "PID_Partner_Community"
+  },
+  {
+    "name": "Silver Partner User",
+    "license": "PID_STANDARD_PRM"
+  },
+  {
+    "name": "Solution Manager",
+    "license": "SFDC"
+  },
+  {
+    "name": "Standard Platform User",
+    "license": "AUL"
+  },
+  {
+    "name": "Standard User",
+    "license": "SFDC"
+  },
+  {
+    "name": "System Administrator",
+    "license": "SFDC"
+  },
+  {
+    "name": "Work.com Only User",
+    "license": "PID_WCUSER"
+  }
+]

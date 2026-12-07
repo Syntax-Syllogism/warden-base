@@ -1,0 +1,1770 @@
+[
+  {
+    "command": ["org", "create", "scratch"],
+    "status": 0,
+    "result": {
+      "username": "[REDACTED]",
+      "scratchOrgInfo": {
+        "attributes": {
+          "type": "ScratchOrgInfo",
+          "url": "/services/data/v68.0/sobjects/ScratchOrgInfo/2SRfj000005Tn8vGAC"
+        },
+        "Id": "2SRfj000005Tn8vGAC",
+        "OwnerId": "00561000000K5URAA0",
+        "IsDeleted": false,
+        "Name": "00000248",
+        "CreatedDate": "2026-11-25T06:47:47.000+0000",
+        "CreatedById": "00561000000K5URAA0",
+        "LastModifiedDate": "2026-11-25T06:47:57.000+0000",
+        "LastModifiedById": "00561000000zL78AAE",
+        "SystemModstamp": "2026-11-25T06:47:57.000+0000",
+        "LastViewedDate": "2026-11-25T06:47:47.000+0000",
+        "LastReferencedDate": "2026-11-25T06:47:47.000+0000",
+        "Edition": "Developer",
+        "Username": "[REDACTED]",
+        "AdminEmail": null,
+        "OrgName": "warden-base scratch",
+        "DurationDays": 1,
+        "ConnectedAppConsumerKey": "PlatformCLI",
+        "ConnectedAppCallbackUrl": "http://localhost:1717/OauthRedirect",
+        "Namespace": null,
+        "Features": "API",
+        "Snapshot": null,
+        "Country": null,
+        "Language": null,
+        "Package2AncestorIds": null,
+        "SourceOrg": null,
+        "HasSampleData": false,
+        "Release": "Current",
+        "SignupUsername": "[REDACTED]",
+        "Status": "Active",
+        "ErrorCode": null,
+        "ScratchOrg": "00Dhv000003lxMH",
+        "SignupInstance": "USA1202S",
+        "SignupCountry": "US",
+        "SignupLanguage": "en_US",
+        "SignupEmail": "[REDACTED]",
+        "SignupTrialDays": 1,
+        "LoginUrl": "https://nosoftware-business-4359-dev-ed.scratch.my.salesforce.com",
+        "Description": null,
+        "ExpirationDate": "2026-11-26",
+        "LastLoginDate": null,
+        "DeletedBy": null,
+        "DeletedDate": null
+      },
+      "authFields": {
+        "accessToken": "[REDACTED]",
+        "instanceUrl": "https://nosoftware-business-4359-dev-ed.scratch.my.salesforce.com",
+        "orgId": "00Dhv000003lxMHEAY",
+        "username": "[REDACTED]",
+        "loginUrl": "https://nosoftware-business-4359-dev-ed.scratch.my.salesforce.com",
+        "clientId": "PlatformCLI",
+        "isDevHub": false,
+        "instanceApiVersion": "68.0",
+        "instanceApiVersionLastRetrieved": "11/25/2026, 1:47:59 AM",
+        "name": "warden-base scratch",
+        "instanceName": "USA1202S",
+        "namespacePrefix": null,
+        "isSandbox": false,
+        "isScratch": true,
+        "trailExpirationDate": "2026-11-27T06:47:56.000+0000",
+        "orgEdition": "Developer Edition",
+        "devHubUsername": "[REDACTED]",
+        "created": "1795589267000",
+        "expirationDate": "2026-11-26",
+        "createdOrgInstance": "USA1202S",
+        "tracksSource": true
+      },
+      "warnings": [],
+      "orgId": "00Dhv000003lxMHEAY"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org create scratch --json' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release.",
+      "Record types defined in the scratch org definition file will stop being capitalized by default in a future release.\nSet the `org-capitalize-record-types` config var to `true` to enforce capitalization."
+    ]
+  },
+  {
+    "command": ["org", "display", "--target-org"],
+    "status": 0,
+    "result": {
+      "id": "00Dhv000003lxMHEAY",
+      "devHubId": "[REDACTED]",
+      "apiVersion": "68.0",
+      "accessToken": "[REDACTED]",
+      "instanceUrl": "https://nosoftware-business-4359-dev-ed.scratch.my.salesforce.com",
+      "username": "[REDACTED]",
+      "clientId": "PlatformCLI",
+      "status": "Active",
+      "expirationDate": "2026-11-26",
+      "createdBy": "[REDACTED]",
+      "edition": "Developer",
+      "orgName": "warden-base scratch",
+      "createdDate": "2026-11-25T06:47:47.000+0000",
+      "signupUsername": "[REDACTED]",
+      "alias": "warden-evidence-1795589262926"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org display' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release."
+    ]
+  },
+  {
+    "command": ["data", "query", "--target-org"],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Organization",
+            "url": "/services/data/v68.0/sobjects/Organization/00Dhv000003lxMHEAY"
+          },
+          "Id": "00Dhv000003lxMHEAY",
+          "OrganizationType": "Developer Edition"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": ["package", "install", "--package"],
+    "status": 0,
+    "result": {
+      "attributes": {
+        "type": "PackageInstallRequest",
+        "url": "/services/data/v68.0/tooling/sobjects/PackageInstallRequest/0Hfhv000000S7ZdCAK"
+      },
+      "Id": "0Hfhv000000S7ZdCAK",
+      "IsDeleted": false,
+      "CreatedDate": "2026-11-25T06:48:29.000+0000",
+      "CreatedById": "005hv000003wqhdAAA",
+      "LastModifiedDate": "2026-11-25T06:48:29.000+0000",
+      "LastModifiedById": "005hv000003wqhdAAA",
+      "SystemModstamp": "2026-11-25T06:48:29.000+0000",
+      "SubscriberPackageVersionKey": "04tfj000000n3O9AAI",
+      "NameConflictResolution": "Block",
+      "SecurityType": "Full",
+      "PackageInstallSource": "U",
+      "ProfileMappings": null,
+      "Password": "[REDACTED]",
+      "EnableRss": false,
+      "UpgradeType": "mixed-mode",
+      "ApexCompileType": "all",
+      "SkipHandlers": null,
+      "Status": "SUCCESS",
+      "Errors": null
+    },
+    "warnings": []
+  },
+  {
+    "command": ["package", "installed", "list"],
+    "status": 0,
+    "result": [
+      {
+        "Id": "0A3hv000000QxvuCAC",
+        "SubscriberPackageId": "033fj000000tu81AAA",
+        "SubscriberPackageName": "warden-base",
+        "SubscriberPackageNamespace": null,
+        "SubscriberPackageVersionId": "04tfj000000n3O9AAI",
+        "SubscriberPackageVersionName": "ver 0.1.1",
+        "SubscriberPackageVersionNumber": "0.1.1.3",
+        "VersionSettings": ""
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "command": ["data", "query", "--target-org"],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTykAAG"
+          },
+          "Name": "Analytics Cloud Integration User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVp8AAE"
+            },
+            "LicenseDefinitionKey": "INSIGHTS_INTEGRATION_USER"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTynAAG"
+          },
+          "Name": "Analytics Cloud Security User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVp8AAE"
+            },
+            "LicenseDefinitionKey": "INSIGHTS_INTEGRATION_USER"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyvAAG"
+          },
+          "Name": "Authenticated Website",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpIAAU"
+            },
+            "LicenseDefinitionKey": "PLATFORM_PORTAL"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyqAAG"
+          },
+          "Name": "Authenticated Website",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpDAAU"
+            },
+            "LicenseDefinitionKey": "Platform_Portal_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XUErAAO"
+          },
+          "Name": "B2B Reordering Portal Buyer Profile",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpcAAE"
+            },
+            "LicenseDefinitionKey": "PID_External_Apps_Login"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzDAAW"
+          },
+          "Name": "Chatter External User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpZAAU"
+            },
+            "LicenseDefinitionKey": "CSN_External_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyoAAG"
+          },
+          "Name": "Chatter Free User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpBAAU"
+            },
+            "LicenseDefinitionKey": "CSN_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzCAAW"
+          },
+          "Name": "Chatter Moderator User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpBAAU"
+            },
+            "LicenseDefinitionKey": "CSN_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyrAAG"
+          },
+          "Name": "Company Communities User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpEAAU"
+            },
+            "LicenseDefinitionKey": "PID_COMPANY_COMMUNITIES"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzHAAW"
+          },
+          "Name": "Contract Manager",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVp7AAE"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzJAAW"
+          },
+          "Name": "CPQ Integration User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpbAAE"
+            },
+            "LicenseDefinitionKey": "PID_CpqIntegration"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyuAAG"
+          },
+          "Name": "Cross Org Data Proxy User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpHAAU"
+            },
+            "LicenseDefinitionKey": "PID_XOrg_Proxy_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTytAAG"
+          },
+          "Name": "Customer Community Login User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpGAAU"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Community_Login"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz5AAG"
+          },
+          "Name": "Customer Community Plus Login User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpSAAU"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Community_Plus_Login"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyzAAG"
+          },
+          "Name": "Customer Community Plus User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpMAAU"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Community_Plus"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzAAAW"
+          },
+          "Name": "Customer Community User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpXAAU"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Community"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyxAAG"
+          },
+          "Name": "Customer Portal Manager Custom",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpKAAU"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Portal_Standard"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz3AAG"
+          },
+          "Name": "Customer Portal Manager Standard",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpQAAU"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Portal_Basic"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzLAAW"
+          },
+          "Name": "External Apps Login User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpcAAE"
+            },
+            "LicenseDefinitionKey": "PID_External_Apps_Login"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz7AAG"
+          },
+          "Name": "External Identity User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpUAAU"
+            },
+            "LicenseDefinitionKey": "PID_External_Identity"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz4AAG"
+          },
+          "Name": "Force.com - App Subscription User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpRAAU"
+            },
+            "LicenseDefinitionKey": "FDC_SUB"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzBAAW"
+          },
+          "Name": "Force.com - Free User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpYAAU"
+            },
+            "LicenseDefinitionKey": "PID_FDC_FREE"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz2AAG"
+          },
+          "Name": "Gold Partner User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpPAAU"
+            },
+            "LicenseDefinitionKey": "PID_STRATEGIC_PRM"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz1AAG"
+          },
+          "Name": "High Volume Customer Portal",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpOAAU"
+            },
+            "LicenseDefinitionKey": "HIGH_VOLUME_PORTAL"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzEAAW"
+          },
+          "Name": "High Volume Customer Portal User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpaAAE"
+            },
+            "LicenseDefinitionKey": "High_Volume_Customer_Portal_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyyAAG"
+          },
+          "Name": "Identity User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpLAAU"
+            },
+            "LicenseDefinitionKey": "PID_Identity_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzGAAW"
+          },
+          "Name": "Marketing User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVp7AAE"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XUDGAA4"
+          },
+          "Name": "Minimum Access - API Only Integrations",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jUa1AAE"
+            },
+            "LicenseDefinitionKey": "SALESFORCE_INTEGRATION_USER"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzKAAW"
+          },
+          "Name": "Minimum Access - Salesforce",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVp7AAE"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz6AAG"
+          },
+          "Name": "Partner App Subscription User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpTAAU"
+            },
+            "LicenseDefinitionKey": "FDC_ISV_SUB"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz9AAG"
+          },
+          "Name": "Partner Community Login User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpWAAU"
+            },
+            "LicenseDefinitionKey": "PID_Partner_Community_Login"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz8AAG"
+          },
+          "Name": "Partner Community User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpVAAU"
+            },
+            "LicenseDefinitionKey": "PID_Partner_Community"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz0AAG"
+          },
+          "Name": "Silver Partner User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpNAAU"
+            },
+            "LicenseDefinitionKey": "PID_STANDARD_PRM"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzFAAW"
+          },
+          "Name": "Solution Manager",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVp7AAE"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTysAAG"
+          },
+          "Name": "Standard Platform User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpFAAU"
+            },
+            "LicenseDefinitionKey": "AUL"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzIAAW"
+          },
+          "Name": "Standard User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVp7AAE"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyjAAG"
+          },
+          "Name": "System Administrator",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVp7AAE"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTywAAG"
+          },
+          "Name": "Work.com Only User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100hv000003jVpJAAU"
+            },
+            "LicenseDefinitionKey": "PID_WCUSER"
+          }
+        }
+      ],
+      "totalSize": 38,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": ["data", "query", "--target-org"],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBcVHCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kZxYGAU"
+            },
+            "Profile": null,
+            "Name": "wdn_Ledger_Maintenance",
+            "IsOwnedByProfile": false
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBcVICA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmwGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyjAAG"
+              },
+              "Name": "System Administrator"
+            },
+            "Name": "X00ex00000018ozh_128_09_04_12_1",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBcVKCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnMGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTykAAG"
+              },
+              "Name": "Analytics Cloud Integration User"
+            },
+            "Name": "X00e1a000000N1wLAAS",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBcVVCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnLGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTynAAG"
+              },
+              "Name": "Analytics Cloud Security User"
+            },
+            "Name": "X00e1a000000N1wKAAS",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBcVrCAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmsGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyqAAG"
+              },
+              "Name": "Authenticated Website"
+            },
+            "Name": "X00e1a000000N1LSAA0",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBcW2CAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmqGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyrAAG"
+              },
+              "Name": "Company Communities User"
+            },
+            "Name": "X00eB0000000Qlc9IAC",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiBpCAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmtGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTysAAG"
+              },
+              "Name": "Standard Platform User"
+            },
+            "Name": "X00e1a000000MWa8AAG",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiC0CAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmzGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTytAAG"
+              },
+              "Name": "Customer Community Login User"
+            },
+            "Name": "X00e1a000000MWa9AAG",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiCBCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnSGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyuAAG"
+              },
+              "Name": "Cross Org Data Proxy User"
+            },
+            "Name": "X00e1a000000MWaAAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiCMCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOn0GAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyvAAG"
+              },
+              "Name": "Authenticated Website"
+            },
+            "Name": "X00e1a000000MWaBAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiCXCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOn2GAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyxAAG"
+              },
+              "Name": "Customer Portal Manager Custom"
+            },
+            "Name": "X00e1a000000MWaDAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiCiCAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOn3GAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyyAAG"
+              },
+              "Name": "Identity User"
+            },
+            "Name": "X00e1a000000MWaEAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiCtCAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOn4GAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyzAAG"
+              },
+              "Name": "Customer Community Plus User"
+            },
+            "Name": "X00e1a000000MWaFAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiD4CAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOn5GAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz0AAG"
+              },
+              "Name": "Silver Partner User"
+            },
+            "Name": "X00e1a000000MWaGAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiDFCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOn6GAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz1AAG"
+              },
+              "Name": "High Volume Customer Portal"
+            },
+            "Name": "X00e1a000000MWaHAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiF2CAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOn7GAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz2AAG"
+              },
+              "Name": "Gold Partner User"
+            },
+            "Name": "X00e1a000000MWaIAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiFDCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOn8GAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz3AAG"
+              },
+              "Name": "Customer Portal Manager Standard"
+            },
+            "Name": "X00e1a000000MWaJAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiFOCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOn9GAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz4AAG"
+              },
+              "Name": "Force.com - App Subscription User"
+            },
+            "Name": "X00e1a000000MWaKAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiFZCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnAGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz5AAG"
+              },
+              "Name": "Customer Community Plus Login User"
+            },
+            "Name": "X00e1a000000MWaLAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiFkCAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnBGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz6AAG"
+              },
+              "Name": "Partner App Subscription User"
+            },
+            "Name": "X00e1a000000MWaMAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiFvCAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnCGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz7AAG"
+              },
+              "Name": "External Identity User"
+            },
+            "Name": "X00e1a000000MWaNAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiG6CAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnDGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz8AAG"
+              },
+              "Name": "Partner Community User"
+            },
+            "Name": "X00e1a000000MWaOAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiGHCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnEGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTz9AAG"
+              },
+              "Name": "Partner Community Login User"
+            },
+            "Name": "X00e1a000000MWaPAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiGSCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnFGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzAAAW"
+              },
+              "Name": "Customer Community User"
+            },
+            "Name": "X00e1a000000MWaQAAW",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiIFCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmrGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzEAAW"
+              },
+              "Name": "High Volume Customer Portal User"
+            },
+            "Name": "X00e1a000000N1LRAA0",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiIQCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmuGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzFAAW"
+              },
+              "Name": "Solution Manager"
+            },
+            "Name": "X00ex00000018ozj_128_09_04_12_3",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiIbCAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmvGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzGAAW"
+              },
+              "Name": "Marketing User"
+            },
+            "Name": "X00ex00000018ozo_128_09_04_12_8",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiImCAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmyGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzHAAW"
+              },
+              "Name": "Contract Manager"
+            },
+            "Name": "X00ex00000018ozp_128_09_04_12_9",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiIxCAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmxGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzIAAW"
+              },
+              "Name": "Standard User"
+            },
+            "Name": "X00ex00000018ozq_128_09_04_12_10",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiJ8CAK"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnNGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzJAAW"
+              },
+              "Name": "CPQ Integration User"
+            },
+            "Name": "X00eB0000000cSXXIA2",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiJJCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnPGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzKAAW"
+              },
+              "Name": "Minimum Access - Salesforce"
+            },
+            "Name": "X00eB0000000yeByIAI",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiJUCA0"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnQGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTzLAAW"
+              },
+              "Name": "External Apps Login User"
+            },
+            "Name": "X00eB0000000zHKTIA2",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiuwCAC"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kPmDGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XUDGAA4"
+              },
+              "Name": "Minimum Access - API Only Integrations"
+            },
+            "Name": "X00ehv000001XUDGAA4",
+            "IsOwnedByProfile": true
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0hv00001oBiv7CAC"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kIiwGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XUErAAO"
+              },
+              "Name": "B2B Reordering Portal Buyer Profile"
+            },
+            "Name": "X00ehv000001XUErAAO",
+            "IsOwnedByProfile": true
+          }
+        }
+      ],
+      "totalSize": 34,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": ["data", "query", "--target-org"],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110hv0000109WMPAA2"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnMGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTykAAG"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Persona_Assignment__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110hv0000109WMQAA2"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnMGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTykAAG"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Persona_Component__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110hv0000109WMRAA2"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnMGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTykAAG"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Persona__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110hv0000109WMSAA2"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnMGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTykAAG"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Provisioned_Grant__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110hv0000109WMTAA2"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnMGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTykAAG"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Reconciliation_Item__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110hv0000109WMUAA2"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOnMGAU"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTykAAG"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Reconciliation_Run__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/00000001kOmwa00AQA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmwGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyjAAG"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Persona_Assignment__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/00000001kOmwa01AQA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmwGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyjAAG"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Persona_Component__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/00000001kOmwa02AQA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmwGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyjAAG"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Persona__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/00000001kOmwa03AQA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmwGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyjAAG"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Provisioned_Grant__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/00000001kOmwa04AQA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmwGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyjAAG"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Reconciliation_Item__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/00000001kOmwa05AQA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PShv000001kOmwGAE"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00ehv000001XTyjAAG"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Reconciliation_Run__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        }
+      ],
+      "totalSize": 12,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": ["org", "delete", "scratch"],
+    "status": 0,
+    "result": {
+      "username": "[REDACTED]",
+      "orgId": "00Dhv000003lxMHEAY"
+    },
+    "warnings": []
+  }
+]

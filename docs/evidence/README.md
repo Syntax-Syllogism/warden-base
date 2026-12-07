@@ -1,7 +1,9 @@
 # Org evidence
 
-Use the harness to verify a Warden Base package version in a Developer scratch
-org. Authenticate the Salesforce CLI to a Dev Hub before running. The harness
+Maintainers use the evidence harness to verify Warden Base package versions in
+Developer scratch orgs.
+
+Authenticate the Salesforce CLI to a Dev Hub before running. The harness
 uses `DEVHUB_ALIAS` (default `devHub`) and `SCRATCH_DURATION` (default one day).
 Every run needs a subscriber package version ID beginning with `04t`.
 
@@ -18,20 +20,80 @@ upgrade. The smoke scenario accepts `--org <alias>` for a disposable scratch org
 you already authenticated. The harness retains an explicitly supplied org.
 It deletes orgs it creates unless you pass `--keep`.
 
-## Scenario catalog
+## Latest by scenario
+
+<!-- sf-evidence:latest:start -->
+
+| Scenario         | Coverage                               | Latest run                                                     | Outcome | Commit  | Clean or dirty | Target  |
+| ---------------- | -------------------------------------- | -------------------------------------------------------------- | ------- | ------- | -------------- | ------- |
+| install-security | Profile grants and object access       | [Run](2026-11-25-install-security-468ef66/summary.md) (legacy) | passed  | 468ef66 | clean          | 0.1.1.3 |
+| install-smoke    | Package version, schema and CLI writes | [Run](2026-11-23-install-smoke-ae7f2f6/summary.md) (legacy)    | passed  | ae7f2f6 | dirty          | 0.1.1.3 |
+| install-upgrade  | Upgrade, record IDs, guard and schema  | [Run](2026-11-23-install-upgrade-ae7f2f6/summary.md) (legacy)  | passed  | ae7f2f6 | clean          | 0.1.1.3 |
+| ledger-lifecycle | Guard, purge and uninstall             | [Run](2026-11-23-ledger-lifecycle-ae7f2f6/summary.md) (legacy) | passed  | ae7f2f6 | clean          | 0.1.1.3 |
+
+<!-- sf-evidence:latest:end -->
+
+## Releases
+
+<!-- sf-evidence:releases:start -->
 
 ### 0.1.1.3
 
-Build `04tfj000000n3O9AAI` from commit `d638260`. The evidence folders carry
-`ae7f2f6`, the beta record commit the harness ran from.
+Package: `04tfj000000n3O9AAI` · Commit: d638260b628f381fbc9ed33cfafed4df1c65f64d · Status: promoted
 
-| Scenario                                          | Checks                              | Needs                                      | Latest result                                                         |
-| ------------------------------------------------- | ----------------------------------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| [Install smoke](scenarios.md#install-smoke)       | Package version, schema, CLI writes | `AdminsOnly`, disposable scratch org       | [Passed](2026-11-23-install-smoke-ae7f2f6/summary.md)                 |
-| [Install upgrade](scenarios.md#install-upgrade)   | Upgrade, record IDs, guard, schema  | `AdminsOnly`, fresh org, predecessor `04t` | [Passed](2026-11-23-install-upgrade-ae7f2f6/summary.md), from 0.1.0.2 |
-| [Ledger lifecycle](scenarios.md#ledger-lifecycle) | Guard, purge, uninstall             | `AdminsOnly`, fresh org                    | [Passed](2026-11-23-ledger-lifecycle-ae7f2f6/summary.md)              |
-| [Install security](scenarios.md#install-security) | Profile grants and object access    | `AdminsOnly`, fresh org                    | [Passed](2026-11-23-install-security-ae7f2f6/summary.md)              |
-| [Install security](scenarios.md#install-security) | Profile grants and object access    | `AllUsers`, fresh org                      | Not run. The release plan covered three scratch orgs.                 |
+| Scenario         | Evidence                                                           |
+| ---------------- | ------------------------------------------------------------------ |
+| install-smoke    | [dirty only](2026-11-23-install-smoke-ae7f2f6/summary.md) (legacy) |
+| install-upgrade  | [Run](2026-11-23-install-upgrade-ae7f2f6/summary.md) (legacy)      |
+| ledger-lifecycle | [Run](2026-11-23-ledger-lifecycle-ae7f2f6/summary.md) (legacy)     |
+| install-security | [Run](2026-11-25-install-security-468ef66/summary.md) (legacy)     |
+
+### 0.1.1.2
+
+Package: `04tfj000000n2S5AAI` · Commit: aa45d96973fdd5003a81265681b3c5650ad7e7c1 · Status: unreleased
+
+| Scenario         | Evidence                                                              |
+| ---------------- | --------------------------------------------------------------------- |
+| install-smoke    | [dirty only](2026-11-23-install-smoke-93d0659/summary.md) (legacy)    |
+| install-upgrade  | [Run](2026-11-23-install-upgrade-93d0659/summary.md) (legacy)         |
+| ledger-lifecycle | [Run](2026-11-23-ledger-lifecycle-93d0659/summary.md) (legacy)        |
+| install-security | [dirty only](2026-11-23-install-security-9b388ac/summary.md) (legacy) |
+
+### 0.1.0.2
+
+Package: `04tfj000000mt2DAAQ` · Commit: 15d01e38b55e216c9a3dd24ce93ddc7e2a146cdb · Status: promoted
+
+| Scenario         | Evidence |
+| ---------------- | -------- |
+| install-smoke    | missing  |
+| install-upgrade  | missing  |
+| ledger-lifecycle | missing  |
+| install-security | missing  |
+
+### 0.1.0.1
+
+Package: `04tfj000000mpEjAAI` · Commit: bf9a9537bfbb5c7c70d48815c289b47cdc7d188a · Status: unreleased
+
+| Scenario         | Evidence |
+| ---------------- | -------- |
+| install-smoke    | missing  |
+| install-upgrade  | missing  |
+| ledger-lifecycle | missing  |
+| install-security | missing  |
+
+<!-- sf-evidence:releases:end -->
+
+## Findings
+
+Build 0.1.1.3 (`04tfj000000n3O9AAI`) came from commit `d638260`. The evidence
+folders carry `ae7f2f6`, the beta record commit the harness ran from. The
+[upgrade run](2026-11-23-install-upgrade-ae7f2f6/summary.md) (legacy) used
+0.1.0.2 as its predecessor. The
+[AdminsOnly security run](2026-11-23-install-security-ae7f2f6/summary.md) (legacy)
+used the same commit. The optional
+[AllUsers run](2026-11-25-install-security-468ef66/summary.md) (legacy) observed
+grants on 33 of 38 profiles. It carries `468ef66`, the harness fix for
+licenses Salesforce skips when granting the custom permission.
 
 Install smoke ran on the org that the upgrade kept. On that same org, the
 source of a dependent extension package (commit `88dff6e`) was deployed and RunLocalTests ran
@@ -44,21 +106,11 @@ scenario, so it has no evidence folder.
 The 0.1.1.2 beta (`04tfj000000n2S5AAI`) passed the same base scenarios but
 failed that extension check. Its component lock test counted queries that the
 extension's component trigger adds. 0.1.1.3 fixes the test (#23). 0.1.1.2 won't
-be promoted. Its passing scenario runs:
+be promoted. Its passing legacy scenario runs:
 [install-security](2026-11-23-install-security-9b388ac/summary.md),
 [install-smoke](2026-11-23-install-smoke-93d0659/summary.md),
 [install-upgrade](2026-11-23-install-upgrade-93d0659/summary.md) and
 [ledger-lifecycle](2026-11-23-ledger-lifecycle-93d0659/summary.md).
-
-### 0.1.0.2
-
-| Scenario                                          | Checks                              | Needs                                      | Latest result |
-| ------------------------------------------------- | ----------------------------------- | ------------------------------------------ | ------------- |
-| [Install smoke](scenarios.md#install-smoke)       | Package version, schema, CLI writes | `AdminsOnly`, disposable scratch org       | —             |
-| [Install upgrade](scenarios.md#install-upgrade)   | Upgrade, record IDs, guard, schema  | `AdminsOnly`, fresh org, predecessor `04t` | —             |
-| [Ledger lifecycle](scenarios.md#ledger-lifecycle) | Guard, purge, uninstall             | `AdminsOnly`, fresh org                    | —             |
-| [Install security](scenarios.md#install-security) | Profile grants and object access    | `AdminsOnly`, fresh org                    | —             |
-| [Install security](scenarios.md#install-security) | Profile grants and object access    | `AllUsers`, fresh org                      | —             |
 
 ## Evidence files
 
@@ -66,21 +118,23 @@ Each scenario writes `docs/evidence/YYYY-MM-DD-<scenario>-<short-commit>/`.
 Repeated runs for the same date, scenario and commit get `-2`, `-3` and later
 suffixes.
 
-- `summary.md` lists the outcome, checks and metrics.
-- `summary.json` includes those results, the source commit, the target package
-  version, the security type and the identities used.
+- `README.md` lists the outcome, checks and metrics. Legacy runs use `summary.md`.
+- `summary.json` uses `schemaVersion: 1` for new runs and includes the results,
+  source commit, target package version, security type and identities used.
 - `scenario/` contains observations such as contract diffs, install or uninstall
   responses and Salesforce CLI results. Large artifacts are truncated and
   structured artifacts remain valid JSON.
+- `releases/<version>/` holds the build's `version.json` record.
 
-The harness warns when the working tree has uncommitted changes, and
-`summary.md` then shows the commit as `(dirty)`. Run from a clean checkout so
-the recorded commit reproduces the evidence.
+The harness exits with code 2 before org work if the working tree is dirty.
+Untracked files under `docs/evidence/` are exempt. Use `--allow-dirty` for
+local troubleshooting. Those receipts record `dirty: true` and show
+`(dirty)` next to the commit in the README.
 
-A failed, blocked, or errored scenario returns a nonzero exit code and records
-any evidence collected. The harness redacts usernames, credential fields,
-session tokens and auth URLs from the files. Review the files before committing
-them to the public evidence catalog.
+A failed or blocked scenario returns a nonzero exit code and records any
+evidence collected. Harness exceptions appear as failed checks. The harness
+redacts usernames, credential fields, session tokens and auth URLs from the
+files. Review the files before committing them to the public evidence catalog.
 
 ## Test identities
 

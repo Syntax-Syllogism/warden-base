@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-07
+
+### Added
+
+- Migrated warden-base org evidence capture to the `sf-evidence` CLI
+- Promote package version 0.1.4 (`warden-base@0.1.4-1`)
+  Subscriber package version: `04tfj000000qIyXAAU` with 97% code coverage
+  Install link: <https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000qIyXAAU> (use `test.salesforce.com` for a sandbox)
+
+### Fixed
+
+- Corrected the AllUsers install-security expectation and the 0.1.1.3 evidence record
+
 ## [0.1.3] - 2026-11-29
 
 ### Changed
