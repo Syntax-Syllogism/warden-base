@@ -5,16 +5,18 @@ import {
   integrationDeletableObjects,
   MAINTENANCE,
   PUBLISHER,
+  withAssignmentCreateProbe,
   withDeleteProbe,
 } from './permissions.mjs';
+import { waitForShares } from './sharing.mjs';
 
 export const INTEGRATION_KEY = 'base-integration';
-const PUBLISHER_KEY = 'base-publisher';
+export const PUBLISHER_KEY = 'base-publisher';
 export const GUARD_MESSAGE = 'Warden operational records can only be changed with the Ledger Maintenance permission.';
 
-export function testIdentities(ctx, includePublisher = false) {
+export function testIdentities(ctx, includePublisher = false, required = []) {
   const { soqlLiteral } = ctx.lib;
-  const keys = includePublisher ? [INTEGRATION_KEY, PUBLISHER_KEY] : [INTEGRATION_KEY];
+  const keys = [INTEGRATION_KEY, ...required, ...(includePublisher ? [PUBLISHER_KEY] : [])];
   const profiles = [
     { profile: 'Standard Platform User', license: 'Salesforce Platform' },
     { profile: 'Standard User', license: 'Salesforce' },
@@ -38,7 +40,7 @@ export function testIdentities(ctx, includePublisher = false) {
       ? profiles.find((entry) => entry.profile === user.Profile.Name)
       : profiles.find((entry) => available.get(entry.license) > 0);
     if (!profile) {
-      if (user || index === 0) throw new Error(`No supported profile or available license for ${key}`);
+      if (user || key !== PUBLISHER_KEY) throw new Error(`No supported profile or available license for ${key}`);
       continue;
     }
     if (!user) available.set(profile.license, available.get(profile.license) - 1);
@@ -48,7 +50,7 @@ export function testIdentities(ctx, includePublisher = false) {
   return specs;
 }
 
-function logId(result, key) {
+export function logId(result, key) {
   const id = result.logs?.match(new RegExp(`\\|DEBUG\\|${key}=([a-zA-Z0-9]{15,18})\\b`))?.[1];
   if (!id) throw new Error(`Anonymous Apex did not log ${key}`);
   return id;
@@ -81,9 +83,9 @@ export function assertNoMaintenance(ctx, key) {
 // tail of the evidence name.
 export const targetIdFor = (name) => name.slice(-18);
 
-export function seedLedger(ctx, { name, assignmentId = null, personaId = null }) {
+export function seedLedger(ctx, { name, assignmentId = null, personaId = null, asUser = INTEGRATION_KEY }) {
   const { soqlLiteral } = ctx.lib;
-  assertNoMaintenance(ctx, INTEGRATION_KEY);
+  if (asUser) assertNoMaintenance(ctx, asUser);
   const source = ctx.runAnonymous(
     `
     wdn_Reconciliation_Run__c run = new wdn_Reconciliation_Run__c(wdn_Mode__c='Apply', wdn_Source_System__c='CLI');
@@ -100,7 +102,7 @@ export function seedLedger(ctx, { name, assignmentId = null, personaId = null })
     System.debug('ITEM=' + item.Id);
     System.debug('GRANT=' + grant.Id);
   `,
-    { asUser: INTEGRATION_KEY },
+    { asUser },
   );
   return { runId: logId(source, 'RUN'), itemId: logId(source, 'ITEM'), grantId: logId(source, 'GRANT') };
 }
@@ -147,7 +149,49 @@ export function guardedRunDelete(ctx, label) {
   });
 }
 
-export function smokeWrites(ctx, file = 'smoke') {
+function duplicateInsert(record) {
+  return `
+    Database.SaveResult duplicate = Database.insert(${record}, false, AccessLevel.USER_MODE);
+    System.assertEquals(false, duplicate.isSuccess());
+    System.assertEquals(StatusCode.DUPLICATE_VALUE, duplicate.getErrors()[0].getStatusCode());
+  `;
+}
+
+function exerciseAssignmentKey(ctx, { userId, personaId, assignmentId }) {
+  const { soqlLiteral } = ctx.lib;
+  // Integration updates assignments. The org-only probe adds Create and writable User FLS for this one insert.
+  withAssignmentCreateProbe(ctx, userId, () =>
+    ctx.runAnonymous(
+      duplicateInsert(
+        `new wdn_Persona_Assignment__c(wdn_Persona__c=${soqlLiteral(personaId)}, wdn_User__c=${soqlLiteral(userId)}, wdn_Status__c='Active')`,
+      ),
+      { asUser: INTEGRATION_KEY },
+    ),
+  );
+  ctx.check('Integration duplicate assignment insert blocked', true);
+  ctx.runAnonymous(
+    `
+    Id assignmentId = ${soqlLiteral(assignmentId)};
+    wdn_Persona_Assignment__c revoked = [
+      SELECT wdn_Assignment_Key__c, wdn_Status__c FROM wdn_Persona_Assignment__c WHERE Id=:assignmentId WITH USER_MODE
+    ];
+    System.assertEquals('Revoked', revoked.wdn_Status__c);
+    System.assert(String.isNotBlank(revoked.wdn_Assignment_Key__c));
+    Database.update(new wdn_Persona_Assignment__c(Id=assignmentId, wdn_Status__c='Active'), true, AccessLevel.USER_MODE);
+    wdn_Persona_Assignment__c active = [
+      SELECT wdn_Assignment_Key__c, wdn_Status__c, wdn_Revoked_On__c FROM wdn_Persona_Assignment__c WHERE Id=:assignmentId WITH USER_MODE
+    ];
+    System.assertEquals(revoked.Id, active.Id);
+    System.assertEquals(revoked.wdn_Assignment_Key__c, active.wdn_Assignment_Key__c);
+    System.assertEquals('Active', active.wdn_Status__c);
+    System.assertEquals(null, active.wdn_Revoked_On__c);
+  `,
+    { asUser: INTEGRATION_KEY },
+  );
+  ctx.check('Integration reactivated the revoked assignment with the same ID and key', true);
+}
+
+export async function smokeWrites(ctx, file = 'smoke', { checkBusinessKeys = false, shared = false } = {}) {
   const { soqlLiteral, withPermissionSet } = ctx.lib;
   const name = `Evidence_${randomUUID().replaceAll('-', '').slice(0, 20)}`;
   const publisher = ctx.user(PUBLISHER_KEY) ? PUBLISHER_KEY : INTEGRATION_KEY;
@@ -169,6 +213,16 @@ export function smokeWrites(ctx, file = 'smoke') {
         { asUser: publisher },
       );
       ctx.check(`${file}: publisher upserted persona and inserted two components`, true);
+      const id = logId(result, 'PERSONA');
+      if (checkBusinessKeys) {
+        ctx.runAnonymous(
+          duplicateInsert(
+            `new wdn_Persona_Component__c(wdn_Persona__c=${soqlLiteral(id)}, wdn_Type__c='Permission Set', wdn_Reference__c='evidencepermissionset')`,
+          ),
+          { asUser: publisher },
+        );
+        ctx.check('Publisher duplicate component insert blocked', true);
+      }
       ctx.runAnonymous(
         `
       // The publisher has no Grant access, so the object may be invisible to
@@ -195,7 +249,7 @@ export function smokeWrites(ctx, file = 'smoke') {
         { asUser: publisher },
       );
       ctx.check(`${file}: publisher denied Grant create access`, true);
-      return logId(result, 'PERSONA');
+      return id;
     },
     BASE_PERMISSION_SETS,
   );
@@ -207,6 +261,12 @@ export function smokeWrites(ctx, file = 'smoke') {
     System.debug('ASSIGNMENT=' + assignment.Id);
   `);
   const assignmentId = logId(assignment, 'ASSIGNMENT');
+  if (shared) {
+    await waitForShares(ctx, [
+      ['wdn_Persona__c', personaId],
+      ['wdn_Persona_Assignment__c', assignmentId],
+    ]);
+  }
 
   const ledger = withPermissionSet(
     ctx,
@@ -223,6 +283,7 @@ export function smokeWrites(ctx, file = 'smoke') {
         { asUser: INTEGRATION_KEY },
       );
       ctx.check(`${file}: integration inserted Run, Item and Grant and revoked the assignment`, true);
+      if (checkBusinessKeys) exerciseAssignmentKey(ctx, { userId, personaId, assignmentId });
       guardedRunDelete(ctx, `${file}: integration Run delete blocked by ledger guard`);
       return rows;
     },

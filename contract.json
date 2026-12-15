@@ -1,11 +1,15 @@
 {
   "package": "warden-base",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "objects": {
     "wdn_Persona_Assignment__c": {
       "fields": {
         "Name": {
           "type": "AutoNumber"
+        },
+        "wdn_Assignment_Key__c": {
+          "type": "Text",
+          "readOnly": true
         },
         "wdn_Persona__c": {
           "type": "Lookup",
@@ -49,6 +53,10 @@
         "Name": {
           "type": "AutoNumber"
         },
+        "wdn_Component_Key__c": {
+          "type": "Text",
+          "readOnly": true
+        },
         "wdn_Persona__c": {
           "type": "MasterDetail",
           "required": true,
@@ -66,8 +74,7 @@
             "Permission Set",
             "Permission Set Group",
             "Public Group",
-            "Queue",
-            "Persona"
+            "Queue"
           ]
         }
       },
@@ -137,8 +144,7 @@
             "Permission Set",
             "Permission Set Group",
             "Public Group",
-            "Queue",
-            "Persona"
+            "Queue"
           ]
         },
         "wdn_User__c": {
@@ -155,10 +161,57 @@
           "type": "AutoNumber"
         },
         "wdn_Action__c": {
-          "type": "Text"
+          "type": "Picklist",
+          "values": [
+            "activated",
+            "addedPublicGroupMember",
+            "addedQueueMember",
+            "alreadyAbsent",
+            "assignedPermissionSet",
+            "assignedPermissionSetGroup",
+            "backfillLedger",
+            "created",
+            "Deactivate",
+            "Freeze",
+            "keptByOtherPersona",
+            "related",
+            "removedPermissionSet",
+            "removedPermissionSetGroup",
+            "removedPublicGroupMember",
+            "removedQueueMember",
+            "revokeAssignment",
+            "unfrozen",
+            "unmanaged",
+            "unresolved",
+            "updated",
+            "wouldActivate",
+            "wouldAddPublicGroupMember",
+            "wouldAddQueueMember",
+            "wouldAssign",
+            "wouldAssignPermissionSet",
+            "wouldAssignPermissionSetGroup",
+            "wouldCreate",
+            "wouldRemove",
+            "wouldRemovePermissionSet",
+            "wouldRemovePermissionSetGroup",
+            "wouldRemovePublicGroupMember",
+            "wouldRemoveQueueMember",
+            "wouldUnfreeze",
+            "wouldUpdate"
+          ]
         },
         "wdn_Category__c": {
-          "type": "Text"
+          "type": "Picklist",
+          "values": [
+            "Permission Set",
+            "Permission Set Group",
+            "Public Group",
+            "Queue",
+            "User",
+            "Related",
+            "Persona Assignment",
+            "Permission Set License"
+          ]
         },
         "wdn_Detail__c": {
           "type": "LongTextArea"

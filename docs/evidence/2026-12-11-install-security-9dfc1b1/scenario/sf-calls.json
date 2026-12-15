@@ -1,0 +1,1899 @@
+[
+  {
+    "command": [
+      "org",
+      "create",
+      "scratch"
+    ],
+    "status": 0,
+    "result": {
+      "username": "[REDACTED]",
+      "scratchOrgInfo": {
+        "attributes": {
+          "type": "ScratchOrgInfo",
+          "url": "/services/data/v68.0/sobjects/ScratchOrgInfo/2SRfj000005rbGHGAY"
+        },
+        "Id": "2SRfj000005rbGHGAY",
+        "OwnerId": "00561000000K5URAA0",
+        "IsDeleted": false,
+        "Name": "00000311",
+        "CreatedDate": "2026-12-11T05:28:24.000+0000",
+        "CreatedById": "00561000000K5URAA0",
+        "LastModifiedDate": "2026-12-11T05:28:38.000+0000",
+        "LastModifiedById": "00561000000zL78AAE",
+        "SystemModstamp": "2026-12-11T05:28:38.000+0000",
+        "LastViewedDate": "2026-12-11T05:28:38.000+0000",
+        "LastReferencedDate": "2026-12-11T05:28:38.000+0000",
+        "Edition": "Developer",
+        "Username": "[REDACTED]",
+        "AdminEmail": null,
+        "OrgName": "warden-base scratch",
+        "DurationDays": 1,
+        "ConnectedAppConsumerKey": "PlatformCLI",
+        "ConnectedAppCallbackUrl": "http://localhost:1717/OauthRedirect",
+        "Namespace": null,
+        "Features": "API",
+        "Snapshot": null,
+        "Country": null,
+        "Language": null,
+        "Package2AncestorIds": null,
+        "SourceOrg": null,
+        "HasSampleData": false,
+        "Release": "Current",
+        "SignupUsername": "[REDACTED]",
+        "Status": "Active",
+        "ErrorCode": null,
+        "ScratchOrg": "00DO800000dxUWf",
+        "SignupInstance": "USA268S",
+        "SignupCountry": "US",
+        "SignupLanguage": "en_US",
+        "SignupEmail": "[REDACTED]",
+        "SignupTrialDays": 1,
+        "LoginUrl": "https://nosoftware-computing-5860-dev-ed.scratch.my.salesforce.com",
+        "Description": null,
+        "ExpirationDate": "2026-12-12",
+        "LastLoginDate": null,
+        "DeletedBy": null,
+        "DeletedDate": null
+      },
+      "authFields": {
+        "accessToken": "[REDACTED]",
+        "instanceUrl": "https://nosoftware-computing-5860-dev-ed.scratch.my.salesforce.com",
+        "orgId": "00DO800000dxUWfMAM",
+        "username": "[REDACTED]",
+        "loginUrl": "https://nosoftware-computing-5860-dev-ed.scratch.my.salesforce.com",
+        "clientId": "PlatformCLI",
+        "isDevHub": false,
+        "instanceApiVersion": "68.0",
+        "instanceApiVersionLastRetrieved": "12/11/2026, 12:28:42 AM",
+        "name": "warden-base scratch",
+        "instanceName": "USA268S",
+        "namespacePrefix": null,
+        "isSandbox": false,
+        "isScratch": true,
+        "trailExpirationDate": "2026-12-13T05:28:37.000+0000",
+        "orgEdition": "Developer Edition",
+        "devHubUsername": "[REDACTED]",
+        "created": "1796966904000",
+        "expirationDate": "2026-12-12",
+        "createdOrgInstance": "USA268S",
+        "tracksSource": true
+      },
+      "warnings": [],
+      "orgId": "00DO800000dxUWfMAM"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org create scratch --json' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release.",
+      "Record types defined in the scratch org definition file will stop being capitalized by default in a future release.\nSet the `org-capitalize-record-types` config var to `true` to enforce capitalization."
+    ]
+  },
+  {
+    "command": [
+      "org",
+      "display",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "id": "00DO800000dxUWfMAM",
+      "devHubId": "[REDACTED]",
+      "apiVersion": "68.0",
+      "accessToken": "[REDACTED]",
+      "instanceUrl": "https://nosoftware-computing-5860-dev-ed.scratch.my.salesforce.com",
+      "username": "[REDACTED]",
+      "clientId": "PlatformCLI",
+      "status": "Active",
+      "expirationDate": "2026-12-12",
+      "createdBy": "[REDACTED]",
+      "edition": "Developer",
+      "orgName": "warden-base scratch",
+      "createdDate": "2026-12-11T05:28:24.000+0000",
+      "signupUsername": "[REDACTED]",
+      "alias": "warden-base-evidence-c860a450"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org display' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release."
+    ]
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Organization",
+            "url": "/services/data/v68.0/sobjects/Organization/00DO800000dxUWfMAM"
+          },
+          "Id": "00DO800000dxUWfMAM",
+          "OrganizationType": "Developer Edition",
+          "IsSandbox": true
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "package",
+      "install",
+      "--package"
+    ],
+    "status": 0,
+    "result": {
+      "attributes": {
+        "type": "PackageInstallRequest",
+        "url": "/services/data/v68.0/tooling/sobjects/PackageInstallRequest/0HfO8000004iUuYKAU"
+      },
+      "Id": "0HfO8000004iUuYKAU",
+      "IsDeleted": false,
+      "CreatedDate": "2026-12-11T05:29:09.000+0000",
+      "CreatedById": "005O800000pKyubIAC",
+      "LastModifiedDate": "2026-12-11T05:29:09.000+0000",
+      "LastModifiedById": "005O800000pKyubIAC",
+      "SystemModstamp": "2026-12-11T05:29:09.000+0000",
+      "SubscriberPackageVersionKey": "04tfj000000rPebAAE",
+      "NameConflictResolution": "Block",
+      "SecurityType": "None",
+      "PackageInstallSource": "U",
+      "ProfileMappings": null,
+      "Password": "[REDACTED]",
+      "EnableRss": false,
+      "UpgradeType": "mixed-mode",
+      "ApexCompileType": "all",
+      "SkipHandlers": null,
+      "Status": "SUCCESS",
+      "Errors": null
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "package",
+      "installed",
+      "list"
+    ],
+    "status": 0,
+    "result": [
+      {
+        "Id": "0A3O8000007DY9WKAW",
+        "SubscriberPackageId": "033fj000000tu81AAA",
+        "SubscriberPackageName": "warden-base",
+        "SubscriberPackageNamespace": null,
+        "SubscriberPackageVersionId": "04tfj000000rPebAAE",
+        "SubscriberPackageVersionName": "ver 0.1.5",
+        "SubscriberPackageVersionNumber": "0.1.5.2",
+        "VersionSettings": ""
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "command": [
+      "project",
+      "deploy",
+      "start"
+    ],
+    "status": 0,
+    "result": {
+      "checkOnly": false,
+      "completedDate": "2026-12-11T05:30:11.000Z",
+      "createdBy": "005O800000pKyub",
+      "createdByName": "User User",
+      "createdDate": "2026-12-11T05:30:09.000Z",
+      "details": {
+        "componentSuccesses": [
+          {
+            "changed": true,
+            "componentType": "SharingRules",
+            "created": false,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona_Assignment__c.sharingRules",
+            "fullName": "wdn_Persona_Assignment__c",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingRules",
+            "created": false,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona__c.sharingRules",
+            "fullName": "wdn_Persona__c",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingRules",
+            "created": false,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Provisioned_Grant__c.sharingRules",
+            "fullName": "wdn_Provisioned_Grant__c",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingRules",
+            "created": false,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Reconciliation_Run__c.sharingRules",
+            "fullName": "wdn_Reconciliation_Run__c",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona_Assignment__c.sharingRules",
+            "fullName": "wdn_Persona_Assignment__c.wdn_ReadWrite_To_ReadOnly",
+            "id": "02eO80000057OXNIA2",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona_Assignment__c.sharingRules",
+            "fullName": "wdn_Persona_Assignment__c.wdn_ReadWrite_To_ReadWrite",
+            "id": "02eO80000057OXOIA2",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona__c.sharingRules",
+            "fullName": "wdn_Persona__c.wdn_ReadWrite_To_ReadOnly",
+            "id": "02eO80000057OXPIA2",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona__c.sharingRules",
+            "fullName": "wdn_Persona__c.wdn_ReadWrite_To_ReadWrite",
+            "id": "02eO80000057OXQIA2",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Provisioned_Grant__c.sharingRules",
+            "fullName": "wdn_Provisioned_Grant__c.wdn_ReadWrite_To_ReadOnly",
+            "id": "02eO80000057OXRIA2",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Provisioned_Grant__c.sharingRules",
+            "fullName": "wdn_Provisioned_Grant__c.wdn_ReadWrite_To_ReadWrite",
+            "id": "02eO80000057OXSIA2",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Reconciliation_Run__c.sharingRules",
+            "fullName": "wdn_Reconciliation_Run__c.wdn_ReadWrite_To_ReadOnly",
+            "id": "02eO80000057OXTIA2",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Reconciliation_Run__c.sharingRules",
+            "fullName": "wdn_Reconciliation_Run__c.wdn_ReadWrite_To_ReadWrite",
+            "id": "02eO80000057OXUIA2",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "",
+            "created": false,
+            "createdDate": "2026-12-11T05:30:10.000Z",
+            "deleted": false,
+            "fileName": "package.xml",
+            "fullName": "package.xml",
+            "success": true
+          }
+        ],
+        "runTestResult": {
+          "numFailures": 0,
+          "numTestsRun": 0,
+          "totalTime": 0,
+          "codeCoverage": [],
+          "codeCoverageWarnings": [],
+          "failures": [],
+          "flowCoverage": [],
+          "flowCoverageWarnings": [],
+          "successes": []
+        },
+        "componentFailures": []
+      },
+      "done": true,
+      "id": "0AfO800000cwpKPKAY",
+      "ignoreWarnings": false,
+      "lastModifiedDate": "2026-12-11T05:30:11.000Z",
+      "numberComponentErrors": 0,
+      "numberComponentsDeployed": 12,
+      "numberComponentsTotal": 12,
+      "numberFiles": "6",
+      "numberTestErrors": 0,
+      "numberTestsCompleted": 0,
+      "numberTestsTotal": 0,
+      "rollbackOnError": true,
+      "runTestsEnabled": false,
+      "startDate": "2026-12-11T05:30:09.000Z",
+      "status": "Succeeded",
+      "success": true,
+      "zipSize": 2249,
+      "files": [
+        {
+          "fullName": "wdn_Persona_Assignment__c.wdn_ReadWrite_To_ReadOnly",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona_Assignment__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Persona_Assignment__c.wdn_ReadWrite_To_ReadWrite",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona_Assignment__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Persona__c.wdn_ReadWrite_To_ReadOnly",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Persona__c.wdn_ReadWrite_To_ReadWrite",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Provisioned_Grant__c.wdn_ReadWrite_To_ReadOnly",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Provisioned_Grant__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Provisioned_Grant__c.wdn_ReadWrite_To_ReadWrite",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Provisioned_Grant__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Reconciliation_Run__c.wdn_ReadWrite_To_ReadOnly",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Reconciliation_Run__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Reconciliation_Run__c.wdn_ReadWrite_To_ReadWrite",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Reconciliation_Run__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Persona_Assignment__c",
+          "type": "SharingRules",
+          "state": "Changed",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona_Assignment__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Persona__c",
+          "type": "SharingRules",
+          "state": "Changed",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Provisioned_Grant__c",
+          "type": "SharingRules",
+          "state": "Changed",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Provisioned_Grant__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Reconciliation_Run__c",
+          "type": "SharingRules",
+          "state": "Changed",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Reconciliation_Run__c.sharingRules-meta.xml"
+        }
+      ],
+      "zipFileCount": 5,
+      "deployUrl": "[REDACTED URL]"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--use-tooling-api"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "EntityDefinition",
+            "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/01IO800000FoIXN"
+          },
+          "QualifiedApiName": "wdn_Persona_Assignment__c",
+          "InternalSharingModel": "Private"
+        },
+        {
+          "attributes": {
+            "type": "EntityDefinition",
+            "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/01IO800000FoIXP"
+          },
+          "QualifiedApiName": "wdn_Persona__c",
+          "InternalSharingModel": "Private"
+        },
+        {
+          "attributes": {
+            "type": "EntityDefinition",
+            "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/01IO800000FoIXQ"
+          },
+          "QualifiedApiName": "wdn_Provisioned_Grant__c",
+          "InternalSharingModel": "Private"
+        },
+        {
+          "attributes": {
+            "type": "EntityDefinition",
+            "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/01IO800000FoIXS"
+          },
+          "QualifiedApiName": "wdn_Reconciliation_Run__c",
+          "InternalSharingModel": "Private"
+        }
+      ],
+      "totalSize": 4,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Group",
+            "url": "/services/data/v68.0/sobjects/Group/00GO800000oz0HdMAI"
+          },
+          "DeveloperName": "wdn_ReadOnly",
+          "DoesIncludeBosses": false
+        },
+        {
+          "attributes": {
+            "type": "Group",
+            "url": "/services/data/v68.0/sobjects/Group/00GO800000oz0HeMAI"
+          },
+          "DeveloperName": "wdn_ReadWrite",
+          "DoesIncludeBosses": false
+        }
+      ],
+      "totalSize": 2,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "project",
+      "retrieve",
+      "start"
+    ],
+    "status": 0,
+    "result": {
+      "done": true,
+      "fileProperties": [
+        {
+          "createdById": "005O800000pKyubIAC",
+          "createdByName": "User User",
+          "createdDate": "2026-12-11T05:29:19.000Z",
+          "fileName": "unpackaged/sharingRules/wdn_Persona_Assignment__c.sharingRules",
+          "fullName": "wdn_Persona_Assignment__c",
+          "id": "01IO800000FoIXNMA3",
+          "lastModifiedById": "005O800000pKyubIAC",
+          "lastModifiedByName": "User User",
+          "lastModifiedDate": "2026-12-11T05:29:40.000Z",
+          "manageableState": "installedEditable",
+          "type": "SharingRules"
+        },
+        {
+          "createdById": "005O800000pKyubIAC",
+          "createdByName": "User User",
+          "createdDate": "2026-12-11T05:29:19.000Z",
+          "fileName": "unpackaged/sharingRules/wdn_Persona__c.sharingRules",
+          "fullName": "wdn_Persona__c",
+          "id": "01IO800000FoIXPMA3",
+          "lastModifiedById": "005O800000pKyubIAC",
+          "lastModifiedByName": "User User",
+          "lastModifiedDate": "2026-12-11T05:29:40.000Z",
+          "manageableState": "installedEditable",
+          "type": "SharingRules"
+        },
+        {
+          "createdById": "005O800000pKyubIAC",
+          "createdByName": "User User",
+          "createdDate": "2026-12-11T05:29:19.000Z",
+          "fileName": "unpackaged/sharingRules/wdn_Provisioned_Grant__c.sharingRules",
+          "fullName": "wdn_Provisioned_Grant__c",
+          "id": "01IO800000FoIXQMA3",
+          "lastModifiedById": "005O800000pKyubIAC",
+          "lastModifiedByName": "User User",
+          "lastModifiedDate": "2026-12-11T05:29:40.000Z",
+          "manageableState": "installedEditable",
+          "type": "SharingRules"
+        },
+        {
+          "createdById": "005O800000pKyubIAC",
+          "createdByName": "User User",
+          "createdDate": "2026-12-11T05:29:19.000Z",
+          "fileName": "unpackaged/sharingRules/wdn_Reconciliation_Run__c.sharingRules",
+          "fullName": "wdn_Reconciliation_Run__c",
+          "id": "01IO800000FoIXSMA3",
+          "lastModifiedById": "005O800000pKyubIAC",
+          "lastModifiedByName": "User User",
+          "lastModifiedDate": "2026-12-11T05:29:41.000Z",
+          "manageableState": "installedEditable",
+          "type": "SharingRules"
+        },
+        {
+          "createdById": "005O800000pKyubIAC",
+          "createdByName": "User User",
+          "createdDate": "2026-12-11T05:30:28.282Z",
+          "fileName": "unpackaged/package.xml",
+          "fullName": "unpackaged/package.xml",
+          "id": "",
+          "lastModifiedById": "005O800000pKyubIAC",
+          "lastModifiedByName": "User User",
+          "lastModifiedDate": "2026-12-11T05:30:28.282Z",
+          "manageableState": "unmanaged",
+          "type": "Package"
+        }
+      ],
+      "id": "09SO800000ieR3NMAU",
+      "status": "Succeeded",
+      "success": true,
+      "messages": [],
+      "zipFilePath": "/tmp/warden-sharing-rules-EoVeDZ/unpackaged.zip",
+      "files": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlLIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+            },
+            "Name": "wdn_Base_Viewer"
+          },
+          "SobjectType": "wdn_Persona_Assignment__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlMIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+            },
+            "Name": "wdn_Base_Viewer"
+          },
+          "SobjectType": "wdn_Persona_Component__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlNIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+            },
+            "Name": "wdn_Base_Viewer"
+          },
+          "SobjectType": "wdn_Persona__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlOIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+            },
+            "Name": "wdn_Base_Viewer"
+          },
+          "SobjectType": "wdn_Provisioned_Grant__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlPIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+            },
+            "Name": "wdn_Base_Viewer"
+          },
+          "SobjectType": "wdn_Reconciliation_Item__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlQIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+            },
+            "Name": "wdn_Base_Viewer"
+          },
+          "SobjectType": "wdn_Reconciliation_Run__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlRIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+            },
+            "Name": "wdn_Integration"
+          },
+          "SobjectType": "wdn_Persona_Assignment__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlSIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+            },
+            "Name": "wdn_Integration"
+          },
+          "SobjectType": "wdn_Persona_Component__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlTIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+            },
+            "Name": "wdn_Integration"
+          },
+          "SobjectType": "wdn_Persona__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlUIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+            },
+            "Name": "wdn_Integration"
+          },
+          "SobjectType": "wdn_Provisioned_Grant__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlVIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+            },
+            "Name": "wdn_Integration"
+          },
+          "SobjectType": "wdn_Reconciliation_Item__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlWIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+            },
+            "Name": "wdn_Integration"
+          },
+          "SobjectType": "wdn_Reconciliation_Run__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlXIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF1OAJ"
+            },
+            "Name": "wdn_Ledger_Maintenance"
+          },
+          "SobjectType": "wdn_Provisioned_Grant__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlYIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF1OAJ"
+            },
+            "Name": "wdn_Ledger_Maintenance"
+          },
+          "SobjectType": "wdn_Reconciliation_Item__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlZIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF1OAJ"
+            },
+            "Name": "wdn_Ledger_Maintenance"
+          },
+          "SobjectType": "wdn_Reconciliation_Run__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlaIAG"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF2OAJ"
+            },
+            "Name": "wdn_Persona_Publisher"
+          },
+          "SobjectType": "wdn_Persona_Component__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlbIAG"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF2OAJ"
+            },
+            "Name": "wdn_Persona_Publisher"
+          },
+          "SobjectType": "wdn_Persona__c",
+          "PermissionsRead": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": false,
+          "PermissionsModifyAllRecords": false
+        }
+      ],
+      "totalSize": 17,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uIIAT"
+          },
+          "Name": "Analytics Cloud Integration User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVdIAK"
+            },
+            "LicenseDefinitionKey": "INSIGHTS_INTEGRATION_USER"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uLIAT"
+          },
+          "Name": "Analytics Cloud Security User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVdIAK"
+            },
+            "LicenseDefinitionKey": "INSIGHTS_INTEGRATION_USER"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uTIAT"
+          },
+          "Name": "Authenticated Website",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVnIAK"
+            },
+            "LicenseDefinitionKey": "PLATFORM_PORTAL"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uOIAT"
+          },
+          "Name": "Authenticated Website",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrViIAK"
+            },
+            "LicenseDefinitionKey": "Platform_Portal_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID15ZIAT"
+          },
+          "Name": "B2B Reordering Portal Buyer Profile",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrW7IAK"
+            },
+            "LicenseDefinitionKey": "PID_External_Apps_Login"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0ulIAD"
+          },
+          "Name": "Chatter External User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrW4IAK"
+            },
+            "LicenseDefinitionKey": "CSN_External_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uMIAT"
+          },
+          "Name": "Chatter Free User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVgIAK"
+            },
+            "LicenseDefinitionKey": "CSN_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0ukIAD"
+          },
+          "Name": "Chatter Moderator User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVgIAK"
+            },
+            "LicenseDefinitionKey": "CSN_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uPIAT"
+          },
+          "Name": "Company Communities User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVjIAK"
+            },
+            "LicenseDefinitionKey": "PID_COMPANY_COMMUNITIES"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0upIAD"
+          },
+          "Name": "Contract Manager",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVcIAK"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0urIAD"
+          },
+          "Name": "CPQ Integration User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrW6IAK"
+            },
+            "LicenseDefinitionKey": "PID_CpqIntegration"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uSIAT"
+          },
+          "Name": "Cross Org Data Proxy User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVmIAK"
+            },
+            "LicenseDefinitionKey": "PID_XOrg_Proxy_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uRIAT"
+          },
+          "Name": "Customer Community Login User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVlIAK"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Community_Login"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0udIAD"
+          },
+          "Name": "Customer Community Plus Login User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVxIAK"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Community_Plus_Login"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uXIAT"
+          },
+          "Name": "Customer Community Plus User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVrIAK"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Community_Plus"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uiIAD"
+          },
+          "Name": "Customer Community User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrW2IAK"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Community"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uVIAT"
+          },
+          "Name": "Customer Portal Manager Custom",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVpIAK"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Portal_Standard"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0ubIAD"
+          },
+          "Name": "Customer Portal Manager Standard",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVvIAK"
+            },
+            "LicenseDefinitionKey": "PID_Customer_Portal_Basic"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0utIAD"
+          },
+          "Name": "External Apps Login User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrW7IAK"
+            },
+            "LicenseDefinitionKey": "PID_External_Apps_Login"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0ufIAD"
+          },
+          "Name": "External Identity User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVzIAK"
+            },
+            "LicenseDefinitionKey": "PID_External_Identity"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0ucIAD"
+          },
+          "Name": "Force.com - App Subscription User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVwIAK"
+            },
+            "LicenseDefinitionKey": "FDC_SUB"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0ujIAD"
+          },
+          "Name": "Force.com - Free User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrW3IAK"
+            },
+            "LicenseDefinitionKey": "PID_FDC_FREE"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uaIAD"
+          },
+          "Name": "Gold Partner User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVuIAK"
+            },
+            "LicenseDefinitionKey": "PID_STRATEGIC_PRM"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uZIAT"
+          },
+          "Name": "High Volume Customer Portal",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVtIAK"
+            },
+            "LicenseDefinitionKey": "HIGH_VOLUME_PORTAL"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0umIAD"
+          },
+          "Name": "High Volume Customer Portal User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrW5IAK"
+            },
+            "LicenseDefinitionKey": "High_Volume_Customer_Portal_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uWIAT"
+          },
+          "Name": "Identity User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVqIAK"
+            },
+            "LicenseDefinitionKey": "PID_Identity_User"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uoIAD"
+          },
+          "Name": "Marketing User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVcIAK"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ICrVKIA1"
+          },
+          "Name": "Minimum Access - API Only Integrations",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMVseIAG"
+            },
+            "LicenseDefinitionKey": "SALESFORCE_INTEGRATION_USER"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0usIAD"
+          },
+          "Name": "Minimum Access - Salesforce",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVcIAK"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0ueIAD"
+          },
+          "Name": "Partner App Subscription User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVyIAK"
+            },
+            "LicenseDefinitionKey": "FDC_ISV_SUB"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uhIAD"
+          },
+          "Name": "Partner Community Login User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrW1IAK"
+            },
+            "LicenseDefinitionKey": "PID_Partner_Community_Login"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0ugIAD"
+          },
+          "Name": "Partner Community User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrW0IAK"
+            },
+            "LicenseDefinitionKey": "PID_Partner_Community"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uYIAT"
+          },
+          "Name": "Silver Partner User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVsIAK"
+            },
+            "LicenseDefinitionKey": "PID_STANDARD_PRM"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0unIAD"
+          },
+          "Name": "Solution Manager",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVcIAK"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uQIAT"
+          },
+          "Name": "Standard Platform User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVkIAK"
+            },
+            "LicenseDefinitionKey": "AUL"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uqIAD"
+          },
+          "Name": "Standard User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVcIAK"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uHIAT"
+          },
+          "Name": "System Administrator",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVcIAK"
+            },
+            "LicenseDefinitionKey": "SFDC"
+          }
+        },
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uUIAT"
+          },
+          "Name": "Work.com Only User",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zMrVoIAK"
+            },
+            "LicenseDefinitionKey": "PID_WCUSER"
+          }
+        }
+      ],
+      "totalSize": 38,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0O80000CwsuDxKQI"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF1OAJ"
+            },
+            "Profile": null,
+            "Name": "wdn_Ledger_Maintenance",
+            "IsOwnedByProfile": false
+          }
+        },
+        {
+          "attributes": {
+            "type": "SetupEntityAccess",
+            "url": "/services/data/v68.0/sobjects/SetupEntityAccess/0J0O80000CwsuDyKQI"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE7oOAF"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uHIAT"
+              },
+              "Name": "System Administrator"
+            },
+            "Name": "X00ex00000018ozh_128_09_04_12_1",
+            "IsOwnedByProfile": true
+          }
+        }
+      ],
+      "totalSize": 2,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlFIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE8EOAV"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uIIAT"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Persona_Assignment__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlGIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE8EOAV"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uIIAT"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Persona_Component__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlHIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE8EOAV"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uIIAT"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Persona__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlIIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE8EOAV"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uIIAT"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Provisioned_Grant__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlJIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE8EOAV"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uIIAT"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Reconciliation_Item__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlKIAW"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE8EOAV"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uIIAT"
+              },
+              "Name": "Analytics Cloud Integration User"
+            }
+          },
+          "SobjectType": "wdn_Reconciliation_Run__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": false,
+          "PermissionsEdit": false,
+          "PermissionsDelete": false,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": false
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/0000000FkE7oa00AUA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE7oOAF"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uHIAT"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Persona_Assignment__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/0000000FkE7oa01AUA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE7oOAF"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uHIAT"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Persona_Component__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/0000000FkE7oa02AUA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE7oOAF"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uHIAT"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Persona__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/0000000FkE7oa03AUA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE7oOAF"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uHIAT"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Provisioned_Grant__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/0000000FkE7oa04AUA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE7oOAF"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uHIAT"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Reconciliation_Item__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        },
+        {
+          "attributes": {
+            "type": "ObjectPermissions",
+            "url": "/services/data/v68.0/sobjects/ObjectPermissions/0000000FkE7oa05AUA"
+          },
+          "Parent": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkE7oOAF"
+            },
+            "Profile": {
+              "attributes": {
+                "type": "Profile",
+                "url": "/services/data/v68.0/sobjects/Profile/00eO800000ID0uHIAT"
+              },
+              "Name": "System Administrator"
+            }
+          },
+          "SobjectType": "wdn_Reconciliation_Run__c",
+          "PermissionsRead": true,
+          "PermissionsCreate": true,
+          "PermissionsEdit": true,
+          "PermissionsDelete": true,
+          "PermissionsViewAllRecords": true,
+          "PermissionsModifyAllRecords": true
+        }
+      ],
+      "totalSize": 12,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "delete",
+      "scratch"
+    ],
+    "status": 0,
+    "result": {
+      "username": "[REDACTED]",
+      "orgId": "00DO800000dxUWfMAM"
+    },
+    "warnings": []
+  }
+]

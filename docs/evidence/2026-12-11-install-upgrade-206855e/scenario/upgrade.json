@@ -1,0 +1,5 @@
+{
+  "packageId": "04tfj000000rPebAAE",
+  "outcome": "blocked",
+  "message": "Encountered errors installing the package! Installation errors: \n1) CustomField(wdn_Reconciliation_Item__c.wdn_Category__c) Unsupported custom field type conversion attempted., Details: wdn_Reconciliation_Item__c.wdn_Category__c: Unsupported custom field type conversion attempted."
+}

@@ -36,6 +36,8 @@ private class wdn_BasePermissionSetsTest {
         new wdn_Reconciliation_Item__c(
           wdn_Reconciliation_Run__c = run.Id,
           wdn_User_Key__c = user.Username,
+          wdn_Category__c = 'Permission Set',
+          wdn_Action__c = 'futureAction',
           wdn_Status__c = 'Applied'
         );
       Database.insert(item, AccessLevel.USER_MODE);
@@ -50,12 +52,14 @@ private class wdn_BasePermissionSetsTest {
         );
       Database.insert(grant, AccessLevel.USER_MODE);
       wdn_Reconciliation_Item__c savedItem = [
-        SELECT wdn_User_Key__c
+        SELECT wdn_User_Key__c, wdn_Category__c, wdn_Action__c
         FROM wdn_Reconciliation_Item__c
         WHERE Id = :item.Id
         WITH USER_MODE
       ];
       System.assertEquals(user.Username, savedItem.wdn_User_Key__c);
+      System.assertEquals('Permission Set', savedItem.wdn_Category__c);
+      System.assertEquals('futureAction', savedItem.wdn_Action__c);
       wdn_Provisioned_Grant__c savedGrant = [
         SELECT wdn_Target_Id__c
         FROM wdn_Provisioned_Grant__c
@@ -101,6 +105,91 @@ private class wdn_BasePermissionSetsTest {
         ]
           .wdn_Status__c
       );
+    }
+  }
+
+  @IsTest
+  static void integrationWritesSupportedItemCategories() {
+    User user = operator('wdbcat', 'wdn_Integration');
+    System.runAs(user) {
+      wdn_Reconciliation_Run__c run =
+        new wdn_Reconciliation_Run__c(
+          wdn_Mode__c = 'Apply',
+          wdn_Source_System__c = 'CLI'
+        );
+      Database.insert(run, AccessLevel.USER_MODE);
+
+      List<String> categories =
+        new List<String>{
+          'Permission Set',
+          'Permission Set Group',
+          'Public Group',
+          'Queue',
+          'User',
+          'Related',
+          'Persona Assignment',
+          'Permission Set License'
+        };
+      List<wdn_Reconciliation_Item__c> items =
+        new List<wdn_Reconciliation_Item__c>();
+      for (String category : categories) {
+        items.add(
+          new wdn_Reconciliation_Item__c(
+            wdn_Reconciliation_Run__c = run.Id,
+            wdn_User_Key__c = user.Username,
+            wdn_Category__c = category,
+            wdn_Status__c = 'Applied'
+          )
+        );
+      }
+      Database.insert(items, AccessLevel.USER_MODE);
+
+      wdn_Reconciliation_Item__c legacyItem = items[0].clone(false);
+      legacyItem.wdn_Category__c = 'PermissionSet';
+      Database.SaveResult result =
+        Database.insert(legacyItem, false, AccessLevel.USER_MODE);
+      System.assertEquals(
+        false,
+        result.isSuccess(),
+        'Legacy Category was accepted'
+      );
+      System.assertEquals(
+        StatusCode.INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST,
+        result.getErrors()[0].getStatusCode()
+      );
+    }
+  }
+
+  @IsTest
+  static void integrationCannotWriteNegativeRunCounts() {
+    User user = operator('wdbcount', 'wdn_Integration');
+    System.runAs(user) {
+      List<wdn_Reconciliation_Run__c> runs =
+        new List<wdn_Reconciliation_Run__c>{
+          new wdn_Reconciliation_Run__c(wdn_Planned_Count__c = -1),
+          new wdn_Reconciliation_Run__c(wdn_Applied_Count__c = -1),
+          new wdn_Reconciliation_Run__c(wdn_Error_Count__c = -1),
+          new wdn_Reconciliation_Run__c(wdn_Unmanaged_Count__c = -1)
+        };
+      for (wdn_Reconciliation_Run__c run : runs) {
+        run.wdn_Mode__c = 'Apply';
+        run.wdn_Source_System__c = 'CLI';
+      }
+      for (Database.SaveResult result : Database.insert(
+        runs,
+        false,
+        AccessLevel.USER_MODE
+      )) {
+        System.assertEquals(false, result.isSuccess());
+        System.assertEquals(
+          StatusCode.FIELD_CUSTOM_VALIDATION_EXCEPTION,
+          result.getErrors()[0].getStatusCode()
+        );
+        System.assertEquals(
+          'Run counts must be blank or non-negative.',
+          result.getErrors()[0].getMessage()
+        );
+      }
     }
   }
 

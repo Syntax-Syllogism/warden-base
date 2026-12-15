@@ -1,0 +1,1175 @@
+[
+  {
+    "command": [
+      "org",
+      "create",
+      "scratch"
+    ],
+    "status": 0,
+    "result": {
+      "username": "[REDACTED]",
+      "scratchOrgInfo": {
+        "attributes": {
+          "type": "ScratchOrgInfo",
+          "url": "/services/data/v68.0/sobjects/ScratchOrgInfo/2SRfj000005r7YLGAY"
+        },
+        "Id": "2SRfj000005r7YLGAY",
+        "OwnerId": "00561000000K5URAA0",
+        "IsDeleted": false,
+        "Name": "00000296",
+        "CreatedDate": "2026-12-10T17:48:38.000+0000",
+        "CreatedById": "00561000000K5URAA0",
+        "LastModifiedDate": "2026-12-10T17:48:59.000+0000",
+        "LastModifiedById": "00561000000zL78AAE",
+        "SystemModstamp": "2026-12-10T17:48:59.000+0000",
+        "LastViewedDate": "2026-12-10T17:48:59.000+0000",
+        "LastReferencedDate": "2026-12-10T17:48:59.000+0000",
+        "Edition": "Developer",
+        "Username": "[REDACTED]",
+        "AdminEmail": null,
+        "OrgName": "warden-base scratch",
+        "DurationDays": 1,
+        "ConnectedAppConsumerKey": "PlatformCLI",
+        "ConnectedAppCallbackUrl": "http://localhost:1717/OauthRedirect",
+        "Namespace": null,
+        "Features": "API",
+        "Snapshot": null,
+        "Country": null,
+        "Language": null,
+        "Package2AncestorIds": null,
+        "SourceOrg": null,
+        "HasSampleData": false,
+        "Release": "Current",
+        "SignupUsername": "[REDACTED]",
+        "Status": "Active",
+        "ErrorCode": null,
+        "ScratchOrg": "00DO800000duqYY",
+        "SignupInstance": "USA268S",
+        "SignupCountry": "US",
+        "SignupLanguage": "en_US",
+        "SignupEmail": "[REDACTED]",
+        "SignupTrialDays": 1,
+        "LoginUrl": "https://computing-drive-3512-dev-ed.scratch.my.salesforce.com",
+        "Description": null,
+        "ExpirationDate": "2026-12-11",
+        "LastLoginDate": null,
+        "DeletedBy": null,
+        "DeletedDate": null
+      },
+      "authFields": {
+        "accessToken": "[REDACTED]",
+        "instanceUrl": "https://computing-drive-3512-dev-ed.scratch.my.salesforce.com",
+        "orgId": "00DO800000duqYYMAY",
+        "username": "[REDACTED]",
+        "loginUrl": "https://computing-drive-3512-dev-ed.scratch.my.salesforce.com",
+        "clientId": "PlatformCLI",
+        "isDevHub": false,
+        "instanceApiVersion": "68.0",
+        "instanceApiVersionLastRetrieved": "12/10/2026, 12:49:01 PM",
+        "name": "warden-base scratch",
+        "instanceName": "USA268S",
+        "namespacePrefix": null,
+        "isSandbox": false,
+        "isScratch": true,
+        "trailExpirationDate": "2026-12-12T17:48:58.000+0000",
+        "orgEdition": "Developer Edition",
+        "devHubUsername": "[REDACTED]",
+        "created": "1796924918000",
+        "expirationDate": "2026-12-11",
+        "createdOrgInstance": "USA268S",
+        "tracksSource": true
+      },
+      "warnings": [],
+      "orgId": "00DO800000duqYYMAY"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org create scratch --json' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release.",
+      "Record types defined in the scratch org definition file will stop being capitalized by default in a future release.\nSet the `org-capitalize-record-types` config var to `true` to enforce capitalization."
+    ]
+  },
+  {
+    "command": [
+      "org",
+      "display",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "id": "00DO800000duqYYMAY",
+      "devHubId": "[REDACTED]",
+      "apiVersion": "68.0",
+      "accessToken": "[REDACTED]",
+      "instanceUrl": "https://computing-drive-3512-dev-ed.scratch.my.salesforce.com",
+      "username": "[REDACTED]",
+      "clientId": "PlatformCLI",
+      "status": "Active",
+      "expirationDate": "2026-12-11",
+      "createdBy": "[REDACTED]",
+      "edition": "Developer",
+      "orgName": "warden-base scratch",
+      "createdDate": "2026-12-10T17:48:38.000+0000",
+      "signupUsername": "[REDACTED]",
+      "alias": "warden-base-evidence-f1f7329e"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org display' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release."
+    ]
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Organization",
+            "url": "/services/data/v68.0/sobjects/Organization/00DO800000duqYYMAY"
+          },
+          "Id": "00DO800000duqYYMAY",
+          "OrganizationType": "Developer Edition",
+          "IsSandbox": true
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "package",
+      "install",
+      "--package"
+    ],
+    "status": 0,
+    "result": {
+      "attributes": {
+        "type": "PackageInstallRequest",
+        "url": "/services/data/v68.0/tooling/sobjects/PackageInstallRequest/0HfO8000004i7Y9KAI"
+      },
+      "Id": "0HfO8000004i7Y9KAI",
+      "IsDeleted": false,
+      "CreatedDate": "2026-12-10T17:49:24.000+0000",
+      "CreatedById": "005O800000pIOLoIAO",
+      "LastModifiedDate": "2026-12-10T17:49:24.000+0000",
+      "LastModifiedById": "005O800000pIOLoIAO",
+      "SystemModstamp": "2026-12-10T17:49:24.000+0000",
+      "SubscriberPackageVersionKey": "04tfj000000qIyXAAU",
+      "NameConflictResolution": "Block",
+      "SecurityType": "None",
+      "PackageInstallSource": "U",
+      "ProfileMappings": null,
+      "Password": "[REDACTED]",
+      "EnableRss": false,
+      "UpgradeType": "mixed-mode",
+      "ApexCompileType": "all",
+      "SkipHandlers": null,
+      "Status": "SUCCESS",
+      "Errors": null
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "UserLicense",
+            "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zJuGLIA0"
+          },
+          "Name": "Salesforce",
+          "TotalLicenses": 2,
+          "UsedLicenses": 1
+        },
+        {
+          "attributes": {
+            "type": "UserLicense",
+            "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zJuGTIA0"
+          },
+          "Name": "Salesforce Platform",
+          "TotalLicenses": 3,
+          "UsedLicenses": 0
+        }
+      ],
+      "totalSize": 2,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000IBKlyIAH"
+          },
+          "Id": "00eO800000IBKlyIAH",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zJuGTIA0"
+            },
+            "Name": "Salesforce Platform"
+          }
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "create",
+      "user"
+    ],
+    "status": 0,
+    "result": {
+      "orgId": "00DO800000duqYYMAY",
+      "permissionSetAssignments": [],
+      "fields": {
+        "id": "005O800000pJ4qfIAC",
+        "username": "[REDACTED]",
+        "alias": "UUser",
+        "email": "[REDACTED]",
+        "emailencodingkey": "UTF-8",
+        "languagelocalekey": "en_US",
+        "localesidkey": "en_US",
+        "profileid": "00eO800000IBKlyIAH",
+        "lastname": "User",
+        "timezonesidkey": "America/Los_Angeles"
+      }
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "display",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "id": "00DO800000duqYYMAY",
+      "apiVersion": "68.0",
+      "accessToken": "[REDACTED]",
+      "instanceUrl": "https://computing-drive-3512-dev-ed.scratch.my.salesforce.com",
+      "username": "[REDACTED]",
+      "clientId": "PlatformCLI",
+      "connectedStatus": "Connected"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org display' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release."
+    ]
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eO800000IBKlyIAH"
+          },
+          "Id": "00eO800000IBKlyIAH",
+          "UserLicense": {
+            "attributes": {
+              "type": "UserLicense",
+              "url": "/services/data/v68.0/sobjects/UserLicense/100O800000zJuGTIA0"
+            },
+            "Name": "Salesforce Platform"
+          }
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "create",
+      "user"
+    ],
+    "status": 0,
+    "result": {
+      "orgId": "00DO800000duqYYMAY",
+      "permissionSetAssignments": [],
+      "fields": {
+        "id": "005O800000pISBvIAO",
+        "username": "[REDACTED]",
+        "alias": "UUser",
+        "email": "[REDACTED]",
+        "emailencodingkey": "UTF-8",
+        "languagelocalekey": "en_US",
+        "localesidkey": "en_US",
+        "profileid": "00eO800000IBKlyIAH",
+        "lastname": "User",
+        "timezonesidkey": "America/Los_Angeles"
+      }
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "display",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "id": "00DO800000duqYYMAY",
+      "apiVersion": "68.0",
+      "accessToken": "[REDACTED]",
+      "instanceUrl": "https://computing-drive-3512-dev-ed.scratch.my.salesforce.com",
+      "username": "[REDACTED]",
+      "clientId": "PlatformCLI",
+      "connectedStatus": "Connected"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org display' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release."
+    ]
+  },
+  {
+    "command": [
+      "package",
+      "installed",
+      "list"
+    ],
+    "status": 0,
+    "result": [
+      {
+        "Id": "0A3O8000007CYUxKAO",
+        "SubscriberPackageId": "033fj000000tu81AAA",
+        "SubscriberPackageName": "warden-base",
+        "SubscriberPackageNamespace": null,
+        "SubscriberPackageVersionId": "04tfj000000qIyXAAU",
+        "SubscriberPackageVersionName": "ver 0.1.4",
+        "SubscriberPackageVersionNumber": "0.1.4.1",
+        "VersionSettings": ""
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "assign",
+      "permset"
+    ],
+    "status": 0,
+    "result": {
+      "successes": [
+        {
+          "name": "[REDACTED]",
+          "value": "wdn_Persona_Publisher"
+        }
+      ],
+      "failures": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "PermissionSetAssignment",
+            "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaO800000ki3niKAA"
+          },
+          "Id": "0PaO800000ki3niKAA",
+          "PermissionSet": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FjNb2OAF"
+            },
+            "Name": "wdn_Persona_Publisher"
+          }
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "apex",
+      "run",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "success": true,
+      "compiled": true,
+      "compileProblem": "",
+      "exceptionMessage": "",
+      "exceptionStackTrace": "",
+      "line": -1,
+      "column": -1,
+      "logs": "68.0 APEX_CODE,DEBUG;APEX_PROFILING,INFO\nExecute Anonymous: \nExecute Anonymous:       wdn_Persona__c persona = new wdn_Persona__c(Name='Evidence_f43ef96dd33c49f98195', wdn_Api_Name__c='Evidence_f43ef96dd33c49f98195', wdn_Active__c=true);\nExecute Anonymous:       Database.upsert(persona, wdn_Persona__c.Fields.wdn_Api_Name__c, true, AccessLevel.USER_MODE);\nExecute Anonymous:       Database.insert(new List<wdn_Persona_Component__c>{\nExecute Anonymous:         new wdn_Persona_Component__c(wdn_Persona__c=persona.Id, wdn_Type__c='Permission Set', wdn_Reference__c='EvidencePermissionSet'),\nExecute Anonymous:         new wdn_Persona_Component__c(wdn_Persona__c=persona.Id, wdn_Type__c='Public Group', wdn_Reference__c='EvidenceGroup')\nExecute Anonymous:       }, true, AccessLevel.USER_MODE);\nExecute Anonymous:       System.debug('PERSONA=' + persona.Id);\nExecute Anonymous:     \n09:51:22.60 (60311257)|USER_INFO|[EXTERNAL]|005O800000pISBv|[REDACTED]|(GMT-08:00) Pacific Standard Time (America/Los_Angeles)|GMT-08:00\n09:51:22.60 (60331297)|EXECUTION_STARTED\n09:51:22.60 (60342567)|CODE_UNIT_STARTED|[EXTERNAL]|execute_anonymous_apex\n09:51:22.60 (286623331)|CODE_UNIT_STARTED|[EXTERNAL]|01qO800000DAtJy|wdn_PersonaComponentTrigger on wdn_Persona_Component trigger event BeforeInsert|__sfdc_trigger/wdn_PersonaComponentTrigger\n09:51:22.322 (322884600)|CUMULATIVE_LIMIT_USAGE\n09:51:22.322 (322884600)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 1 out of 100\n  Number of query rows: 1 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 2 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 3 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n09:51:22.322 (322884600)|CUMULATIVE_LIMIT_USAGE_END\n\n09:51:22.60 (323027462)|CODE_UNIT_FINISHED|wdn_PersonaComponentTrigger on wdn_Persona_Component trigger event BeforeInsert|__sfdc_trigger/wdn_PersonaComponentTrigger\n09:51:22.60 (366971215)|USER_DEBUG|[8]|DEBUG|PERSONA=a02O800000inoUHIAY\n09:51:22.455 (455259128)|CUMULATIVE_LIMIT_USAGE\n09:51:22.455 (455259128)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 1 out of 100\n  Number of query rows: 1 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 2 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 3 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n09:51:22.455 (455259128)|CUMULATIVE_LIMIT_USAGE_END\n\n09:51:22.60 (455320439)|CODE_UNIT_FINISHED|execute_anonymous_apex\n09:51:22.60 (455333019)|EXECUTION_FINISHED\n"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "User",
+            "url": "/services/data/v68.0/sobjects/User/005O800000pISBvIAO"
+          },
+          "Id": "005O800000pISBvIAO"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "apex",
+      "run",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "success": true,
+      "compiled": true,
+      "compileProblem": "",
+      "exceptionMessage": "",
+      "exceptionStackTrace": "",
+      "line": -1,
+      "column": -1,
+      "logs": "68.0 APEX_CODE,DEBUG;APEX_PROFILING,INFO\nExecute Anonymous: \nExecute Anonymous:       // The publisher has no Grant access, so the object may be invisible to\nExecute Anonymous:       // this user: a static reference would not compile. Resolve it at run time.\nExecute Anonymous:       Schema.SObjectType grantType = Schema.getGlobalDescribe().get('wdn_Provisioned_Grant__c');\nExecute Anonymous:       Boolean inserted = false;\nExecute Anonymous:       if (grantType != null) {\nExecute Anonymous:         System.assertEquals(false, grantType.getDescribe().isCreateable());\nExecute Anonymous:         try {\nExecute Anonymous:           SObject grant = grantType.newSObject();\nExecute Anonymous:           grant.put('wdn_User__c', '005O800000pISBvIAO');\nExecute Anonymous:           grant.put('wdn_Type__c', 'Permission Set');\nExecute Anonymous:           grant.put('wdn_Target_Id__c', '3ef96dd33c49f98195');\nExecute Anonymous:           inserted = Database.insert(grant, false, AccessLevel.USER_MODE).isSuccess();\nExecute Anonymous:         } catch (DmlException error) {\nExecute Anonymous:           System.assert(error.getDmlType(0) == StatusCode.INSUFFICIENT_ACCESS_OR_READONLY || error.getDmlType(0) == StatusCode.INVALID_FIELD_FOR_INSERT_UPDATE, error.getMessage());\nExecute Anonymous:         } catch (SObjectException error) {\nExecute Anonymous:           inserted = false;\nExecute Anonymous:         }\nExecute Anonymous:       }\nExecute Anonymous:       System.debug('GRANT_VISIBLE=' + (grantType != null));\nExecute Anonymous:       System.assertEquals(false, inserted);\nExecute Anonymous:     \n09:51:32.31 (31081000)|USER_INFO|[EXTERNAL]|005O800000pISBv|[REDACTED]|(GMT-08:00) Pacific Standard Time (America/Los_Angeles)|GMT-08:00\n09:51:32.31 (31098110)|EXECUTION_STARTED\n09:51:32.31 (31110170)|CODE_UNIT_STARTED|[EXTERNAL]|execute_anonymous_apex\n09:51:32.31 (88070130)|USER_DEBUG|[20]|DEBUG|GRANT_VISIBLE=false\n09:51:32.88 (88181191)|CUMULATIVE_LIMIT_USAGE\n09:51:32.88 (88181191)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 0 out of 100\n  Number of query rows: 0 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 0 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 0 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n09:51:32.88 (88181191)|CUMULATIVE_LIMIT_USAGE_END\n\n09:51:32.31 (88231852)|CODE_UNIT_FINISHED|execute_anonymous_apex\n09:51:32.31 (88238872)|EXECUTION_FINISHED\n"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "0PaO800000ki3niKAA",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "User",
+            "url": "/services/data/v68.0/sobjects/User/005O800000pJ4qfIAC"
+          },
+          "Id": "005O800000pJ4qfIAC"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "apex",
+      "run",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "success": true,
+      "compiled": true,
+      "compileProblem": "",
+      "exceptionMessage": "",
+      "exceptionStackTrace": "",
+      "line": -1,
+      "column": -1,
+      "logs": "68.0 APEX_CODE,DEBUG;APEX_PROFILING,INFO\nExecute Anonymous: \nExecute Anonymous:     wdn_Persona_Assignment__c assignment = new wdn_Persona_Assignment__c(\nExecute Anonymous:       wdn_Persona__c='a02O800000inoUHIAY', wdn_User__c='005O800000pJ4qfIAC', wdn_Status__c='Active');\nExecute Anonymous:     insert assignment;\nExecute Anonymous:     System.debug('ASSIGNMENT=' + assignment.Id);\nExecute Anonymous:   \n09:51:52.76 (76944172)|USER_INFO|[EXTERNAL]|005O800000pIOLo|[REDACTED]|(GMT-08:00) Pacific Standard Time (America/Los_Angeles)|GMT-08:00\n09:51:52.76 (76958932)|EXECUTION_STARTED\n09:51:52.76 (76970323)|CODE_UNIT_STARTED|[EXTERNAL]|execute_anonymous_apex\n09:51:52.76 (217556647)|CODE_UNIT_STARTED|[EXTERNAL]|01qO800000DAtJw|wdn_AssignmentRegrant on wdn_Persona_Assignment trigger event BeforeInsert|__sfdc_trigger/wdn_AssignmentRegrant\n09:51:52.235 (235628140)|CUMULATIVE_LIMIT_USAGE\n09:51:52.235 (235628140)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 0 out of 100\n  Number of query rows: 0 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 1 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 1 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n09:51:52.235 (235628140)|CUMULATIVE_LIMIT_USAGE_END\n\n09:51:52.76 (235917703)|CODE_UNIT_FINISHED|wdn_AssignmentRegrant on wdn_Persona_Assignment trigger event BeforeInsert|__sfdc_trigger/wdn_AssignmentRegrant\n09:51:52.76 (245702068)|CODE_UNIT_STARTED|[EXTERNAL]|Validation:wdn_Persona_Assignment:new\n09:51:52.76 (245757798)|CODE_UNIT_FINISHED|Validation:wdn_Persona_Assignment:new\n09:51:52.76 (288963409)|USER_DEBUG|[5]|DEBUG|ASSIGNMENT=a00O800000zJd9CIAS\n09:51:52.336 (336794171)|CUMULATIVE_LIMIT_USAGE\n09:51:52.336 (336794171)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 0 out of 100\n  Number of query rows: 0 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 1 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 1 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n09:51:52.336 (336794171)|CUMULATIVE_LIMIT_USAGE_END\n\n09:51:52.76 (336859562)|CODE_UNIT_FINISHED|execute_anonymous_apex\n09:51:52.76 (336873752)|EXECUTION_FINISHED\n"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "assign",
+      "permset"
+    ],
+    "status": 0,
+    "result": {
+      "successes": [
+        {
+          "name": "[REDACTED]",
+          "value": "wdn_Integration"
+        }
+      ],
+      "failures": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "PermissionSetAssignment",
+            "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaO800000ki65jKAA"
+          },
+          "Id": "0PaO800000ki65jKAA",
+          "PermissionSet": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FjNb0OAF"
+            },
+            "Name": "wdn_Integration"
+          }
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "User",
+            "url": "/services/data/v68.0/sobjects/User/005O800000pJ4qfIAC"
+          },
+          "Id": "005O800000pJ4qfIAC"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "User",
+            "url": "/services/data/v68.0/sobjects/User/005O800000pJ4qfIAC"
+          },
+          "Id": "005O800000pJ4qfIAC"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "apex",
+      "run",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "success": true,
+      "compiled": true,
+      "compileProblem": "",
+      "exceptionMessage": "",
+      "exceptionStackTrace": "",
+      "line": -1,
+      "column": -1,
+      "logs": "68.0 APEX_CODE,DEBUG;APEX_PROFILING,INFO\nExecute Anonymous: \nExecute Anonymous:     wdn_Reconciliation_Run__c run = new wdn_Reconciliation_Run__c(wdn_Mode__c='Apply', wdn_Source_System__c='CLI');\nExecute Anonymous:     Database.insert(run, true, AccessLevel.USER_MODE);\nExecute Anonymous:     wdn_Reconciliation_Item__c item = new wdn_Reconciliation_Item__c(wdn_Reconciliation_Run__c=run.Id, wdn_User_Key__c='Evidence_f43ef96dd33c49f98195', wdn_Status__c='Planned');\nExecute Anonymous:     Database.insert(item, true, AccessLevel.USER_MODE);\nExecute Anonymous:     wdn_Provisioned_Grant__c grant = new wdn_Provisioned_Grant__c(\nExecute Anonymous:       wdn_Target_Id__c='3ef96dd33c49f98195', wdn_Target_Label__c='Org evidence', wdn_Type__c='Permission Set',\nExecute Anonymous:       wdn_User__c='005O800000pJ4qfIAC', wdn_Granted_By_Run__c=run.Id, wdn_Granted_On__c=System.now(),\nExecute Anonymous:       wdn_Persona_Assignment__c='a00O800000zJd9CIAS',\nExecute Anonymous:       wdn_Persona__c='a02O800000inoUHIAY');\nExecute Anonymous:     Database.insert(grant, true, AccessLevel.USER_MODE);\nExecute Anonymous:     System.debug('RUN=' + run.Id);\nExecute Anonymous:     System.debug('ITEM=' + item.Id);\nExecute Anonymous:     System.debug('GRANT=' + grant.Id);\nExecute Anonymous:   \n09:52:37.56 (56633968)|USER_INFO|[EXTERNAL]|005O800000pJ4qf|[REDACTED]|(GMT-08:00) Pacific Standard Time (America/Los_Angeles)|GMT-08:00\n09:52:37.56 (56649288)|EXECUTION_STARTED\n09:52:37.56 (56654978)|CODE_UNIT_STARTED|[EXTERNAL]|execute_anonymous_apex\n09:52:37.56 (241683958)|CODE_UNIT_STARTED|[EXTERNAL]|Validation:wdn_Provisioned_Grant:new\n09:52:37.56 (241733809)|CODE_UNIT_FINISHED|Validation:wdn_Provisioned_Grant:new\n09:52:37.56 (267388208)|USER_DEBUG|[12]|DEBUG|RUN=a05O800000pImumIAC\n09:52:37.56 (267449049)|USER_DEBUG|[13]|DEBUG|ITEM=a04O800000Hz5kAIAR\n09:52:37.56 (267463289)|USER_DEBUG|[14]|DEBUG|GRANT=a03O800004L8r5tIAB\n09:52:37.343 (343379785)|CUMULATIVE_LIMIT_USAGE\n09:52:37.343 (343379785)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 0 out of 100\n  Number of query rows: 0 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 3 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 3 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n09:52:37.343 (343379785)|CUMULATIVE_LIMIT_USAGE_END\n\n09:52:37.56 (343433585)|CODE_UNIT_FINISHED|execute_anonymous_apex\n09:52:37.56 (343450175)|EXECUTION_FINISHED\n"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "User",
+            "url": "/services/data/v68.0/sobjects/User/005O800000pJ4qfIAC"
+          },
+          "Id": "005O800000pJ4qfIAC"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "apex",
+      "run",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "success": true,
+      "compiled": true,
+      "compileProblem": "",
+      "exceptionMessage": "",
+      "exceptionStackTrace": "",
+      "line": -1,
+      "column": -1,
+      "logs": "68.0 APEX_CODE,DEBUG;APEX_PROFILING,INFO\nExecute Anonymous: \nExecute Anonymous:       Database.update(new wdn_Persona_Assignment__c(Id='a00O800000zJd9CIAS', wdn_Status__c='Revoked',\nExecute Anonymous:         wdn_Revoked_On__c=System.now(), wdn_Revoked_By_Run__c='a05O800000pImumIAC',\nExecute Anonymous:         wdn_Revoked_By__c='005O800000pJ4qfIAC'), true, AccessLevel.USER_MODE);\nExecute Anonymous:     \n09:52:49.42 (42422031)|USER_INFO|[EXTERNAL]|005O800000pJ4qf|[REDACTED]|(GMT-08:00) Pacific Standard Time (America/Los_Angeles)|GMT-08:00\n09:52:49.42 (42439761)|EXECUTION_STARTED\n09:52:49.42 (42445341)|CODE_UNIT_STARTED|[EXTERNAL]|execute_anonymous_apex\n09:52:49.42 (89486311)|CODE_UNIT_STARTED|[EXTERNAL]|01qO800000DAtJw|wdn_AssignmentRegrant on wdn_Persona_Assignment trigger event BeforeUpdate|__sfdc_trigger/wdn_AssignmentRegrant\n09:52:49.99 (99313618)|CUMULATIVE_LIMIT_USAGE\n09:52:49.99 (99313618)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 0 out of 100\n  Number of query rows: 0 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 1 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 1 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n09:52:49.99 (99313618)|CUMULATIVE_LIMIT_USAGE_END\n\n09:52:49.42 (99479620)|CODE_UNIT_FINISHED|wdn_AssignmentRegrant on wdn_Persona_Assignment trigger event BeforeUpdate|__sfdc_trigger/wdn_AssignmentRegrant\n09:52:49.42 (111924105)|CODE_UNIT_STARTED|[EXTERNAL]|Validation:wdn_Persona_Assignment:a00O800000zJd9C\n09:52:49.42 (111983405)|CODE_UNIT_FINISHED|Validation:wdn_Persona_Assignment:a00O800000zJd9C\n09:52:49.144 (144529770)|CUMULATIVE_LIMIT_USAGE\n09:52:49.144 (144529770)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 0 out of 100\n  Number of query rows: 0 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 1 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 1 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n09:52:49.144 (144529770)|CUMULATIVE_LIMIT_USAGE_END\n\n09:52:49.42 (144582181)|CODE_UNIT_FINISHED|execute_anonymous_apex\n09:52:49.42 (144594071)|EXECUTION_FINISHED\n"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "User",
+            "url": "/services/data/v68.0/sobjects/User/005O800000pJ4qfIAC"
+          },
+          "Id": "005O800000pJ4qfIAC"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "User",
+            "url": "/services/data/v68.0/sobjects/User/005O800000pJ4qfIAC"
+          },
+          "Id": "005O800000pJ4qfIAC"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "create",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "0PSO800000FjQgrOAF",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "create",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "110O800005pf7s1IAA",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "create",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "110O800005pewHpIAI",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "create",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "110O800005pcoqzIAA",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "create",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "0PaO800000khcpMKAQ",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "apex",
+      "run",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "success": true,
+      "compiled": true,
+      "compileProblem": "",
+      "exceptionMessage": "",
+      "exceptionStackTrace": "",
+      "line": -1,
+      "column": -1,
+      "logs": "68.0 APEX_CODE,DEBUG;APEX_PROFILING,INFO\nExecute Anonymous: \nExecute Anonymous:     Savepoint probe = Database.setSavepoint();\nExecute Anonymous:       wdn_Reconciliation_Run__c guardProbe = new wdn_Reconciliation_Run__c(wdn_Mode__c='Preview');\nExecute Anonymous:       Database.insert(guardProbe, true, AccessLevel.USER_MODE);\nExecute Anonymous:     Database.DeleteResult result = Database.delete(guardProbe, false);\nExecute Anonymous:     System.assertEquals(false, result.isSuccess());\nExecute Anonymous:     System.assertEquals('Warden operational records can only be changed with the Ledger Maintenance permission.', result.getErrors()[0].getMessage());\nExecute Anonymous:     Database.rollback(probe);\nExecute Anonymous:   \n09:53:58.25 (25548422)|USER_INFO|[EXTERNAL]|005O800000pJ4qf|[REDACTED]|(GMT-08:00) Pacific Standard Time (America/Los_Angeles)|GMT-08:00\n09:53:58.25 (25573572)|EXECUTION_STARTED\n09:53:58.25 (25591292)|CODE_UNIT_STARTED|[EXTERNAL]|execute_anonymous_apex\n09:53:58.25 (191887632)|CODE_UNIT_STARTED|[EXTERNAL]|01qO800000DAtK0|wdn_ReconciliationRunTrigger on wdn_Reconciliation_Run trigger event BeforeDelete|__sfdc_trigger/wdn_ReconciliationRunTrigger\n09:53:58.213 (213873548)|CUMULATIVE_LIMIT_USAGE\n09:53:58.213 (213873548)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 0 out of 100\n  Number of query rows: 0 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 3 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 2 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n09:53:58.213 (213873548)|CUMULATIVE_LIMIT_USAGE_END\n\n09:53:58.25 (214227932)|CODE_UNIT_FINISHED|wdn_ReconciliationRunTrigger on wdn_Reconciliation_Run trigger event BeforeDelete|__sfdc_trigger/wdn_ReconciliationRunTrigger\n09:53:58.217 (217351385)|CUMULATIVE_LIMIT_USAGE\n09:53:58.217 (217351385)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 0 out of 100\n  Number of query rows: 0 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 4 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 2 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n09:53:58.217 (217351385)|CUMULATIVE_LIMIT_USAGE_END\n\n09:53:58.25 (217384236)|CODE_UNIT_FINISHED|execute_anonymous_apex\n09:53:58.25 (217397566)|EXECUTION_FINISHED\n"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "0PaO800000khcpMKAQ",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "0PaO800000ki65jKAA",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "wdn_Persona_Assignment__c",
+            "url": "/services/data/v68.0/sobjects/wdn_Persona_Assignment__c/a00O800000zJd9CIAS"
+          },
+          "Id": "a00O800000zJd9CIAS"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "wdn_Persona_Component__c",
+            "url": "/services/data/v68.0/sobjects/wdn_Persona_Component__c/a01O800005AprtaIAB"
+          },
+          "Id": "a01O800005AprtaIAB"
+        },
+        {
+          "attributes": {
+            "type": "wdn_Persona_Component__c",
+            "url": "/services/data/v68.0/sobjects/wdn_Persona_Component__c/a01O800005AprtbIAB"
+          },
+          "Id": "a01O800005AprtbIAB"
+        }
+      ],
+      "totalSize": 2,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "wdn_Persona__c",
+            "url": "/services/data/v68.0/sobjects/wdn_Persona__c/a02O800000inoUHIAY"
+          },
+          "Id": "a02O800000inoUHIAY"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "wdn_Provisioned_Grant__c",
+            "url": "/services/data/v68.0/sobjects/wdn_Provisioned_Grant__c/a03O800004L8r5tIAB"
+          },
+          "Id": "a03O800004L8r5tIAB"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "wdn_Reconciliation_Item__c",
+            "url": "/services/data/v68.0/sobjects/wdn_Reconciliation_Item__c/a04O800000Hz5kAIAR"
+          },
+          "Id": "a04O800000Hz5kAIAR"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "wdn_Reconciliation_Run__c",
+            "url": "/services/data/v68.0/sobjects/wdn_Reconciliation_Run__c/a05O800000pImumIAC"
+          },
+          "Id": "a05O800000pImumIAC"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "package",
+      "install",
+      "--package"
+    ],
+    "name": "PackageInstallError",
+    "message": "Encountered errors installing the package! Installation errors: \n1) CustomField(wdn_Reconciliation_Item__c.wdn_Category__c) Unsupported custom field type conversion attempted., Details: wdn_Reconciliation_Item__c.wdn_Category__c: Unsupported custom field type conversion attempted.",
+    "exitCode": 1,
+    "context": "Install",
+    "stack": "PackageInstallError: Encountered errors installing the package! Installation errors: \n1) CustomField(wdn_Reconciliation_Item__c.wdn_Category__c) Unsupported custom field type conversion attempted., Details: wdn_Reconciliation_Item__c.wdn_Category__c: Unsupported custom field type conversion attempted.\n    at SfCommandError.from (<home>/.nvm/versions/node/v24.14.0/lib/node_modules/@[REDACTED USER]:48:16)\n    at Install.catch (<home>/.nvm/versions/node/v24.14.0/lib/node_modules/@[REDACTED USER]:332:47)\n    at Install._run (<home>/.nvm/versions/node/v24.14.0/lib/node_modules/@[REDACTED USER]:187:29)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Config.runCommand (<home>/.nvm/versions/node/v24.14.0/lib/node_modules/@[REDACTED USER]:422:25)\n    at async run (<home>/.nvm/versions/node/v24.14.0/lib/node_modules/@[REDACTED USER]:97:16)\n    at async [REDACTED USER]:15:1",
+    "cause": "undefined",
+    "warnings": [],
+    "code": "PackageInstallError",
+    "status": 1,
+    "commandName": "Install"
+  },
+  {
+    "command": [
+      "org",
+      "delete",
+      "scratch"
+    ],
+    "status": 0,
+    "result": {
+      "username": "[REDACTED]",
+      "orgId": "00DO800000duqYYMAY"
+    },
+    "warnings": []
+  }
+]

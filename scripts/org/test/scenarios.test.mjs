@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import smoke from '../scenarios/install-smoke.mjs';
 import upgrade from '../scenarios/install-upgrade.mjs';
-import ledgerLifecycle, { maintenancePurge } from '../scenarios/ledger-lifecycle.mjs';
+import ledgerLifecycle, { exerciseSharing, maintenancePurge } from '../scenarios/ledger-lifecycle.mjs';
 import security from '../scenarios/install-security.mjs';
 import { readContract } from '../lib/contract.mjs';
 import extendContext from '../lib/context.mjs';
 import config from '../../../evidence.config.mjs';
 import { testIdentities } from '../lib/fixtures.mjs';
-import { BASE_PERMISSION_SETS, INTEGRATION, MAINTENANCE, PUBLISHER } from '../lib/permissions.mjs';
+import { BASE_PERMISSION_SETS, INTEGRATION, MAINTENANCE, PUBLISHER, VIEWER } from '../lib/permissions.mjs';
+import { PRIVATE_OBJECTS, READ_ONLY, READ_WRITE } from '../lib/sharing.mjs';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const contract = readContract(root);
@@ -234,25 +237,110 @@ function mockSmokeWrites(ctx) {
   return { ran, permissionSet: () => held };
 }
 
-test('install-smoke isolates CLI permissions and exercises user mode writes and the guard', () => {
+function mockBootstrap(ctx) {
+  const originalSoql = ctx.soql;
+  const originalSf = ctx.sfJson;
+  const admin = 'admin@example.test';
+  const groupIds = { [READ_WRITE]: 'writer-group', [READ_ONLY]: 'reader-group' };
+  const memberships = new Set();
+  const calls = [];
+  const assignments = [];
+  ctx.soql = (query) => {
+    if (query.includes('FROM Group WHERE')) {
+      return [{ Id: query.includes(READ_WRITE) ? groupIds[READ_WRITE] : groupIds[READ_ONLY] }];
+    }
+    if (query.includes('FROM GroupMember')) {
+      const [, group, user] = query.match(/GroupId = '([^']+)' AND UserOrGroupId = '([^']+)'/);
+      return memberships.has(`${group}/${user}`) ? [{ Id: 'member' }] : [];
+    }
+    if (query.includes('FROM User WHERE') && query.includes(admin)) return [{ Id: 'admin-id' }];
+    if (query.includes('FROM PermissionSetAssignment') && query.includes('Assignee.Username IN')) {
+      return assignments.filter((row) => query.includes(`'${row.Assignee.Username}'`));
+    }
+    if (query.includes("RowCause = 'Rule'")) {
+      return [
+        { UserOrGroupId: groupIds[READ_WRITE], AccessLevel: 'Edit' },
+        { UserOrGroupId: groupIds[READ_ONLY], AccessLevel: 'Read' },
+      ];
+    }
+    return originalSoql(query);
+  };
+  ctx.sfJson = (args) => {
+    if (args[0] === 'project') {
+      calls.push('deploy');
+      assert.deepEqual(args.slice(1, 5), ['deploy', 'start', '--source-dir', join(root, 'sfdx-source/unpackaged')]);
+    } else if (args[0] === 'org' && args[1] === 'display') {
+      return { result: { username: admin } };
+    } else if (args[0] === 'org' && args[1] === 'assign') {
+      assignments.push({ Id: args[4], PermissionSet: { Name: args[4] }, Assignee: { Username: admin } });
+    } else if (args.includes('GroupMember')) {
+      assert.equal(args.at(-1), 'GroupId=writer-group UserOrGroupId=admin-id');
+      memberships.add('writer-group/admin-id');
+    } else if (args[0] === 'warden' && args[1] === 'persona') {
+      calls.push('import');
+      assert.equal(args.at(-1), join(root, 'personas/warden-base.personas.json'));
+      assert.ok(memberships.has('writer-group/admin-id'));
+      assert.deepEqual(
+        assignments.map(({ Id }) => Id),
+        [INTEGRATION, PUBLISHER],
+      );
+    } else if (args[0] === 'warden' && args[1] === 'provision') {
+      calls.push('provision');
+      assert.ok(args.includes('--no-prompt'));
+      assert.equal(args[args.indexOf('--persona-source') + 1], 'org');
+      const { users } = JSON.parse(readFileSync(args[3], 'utf8'));
+      assert.deepEqual(users, [{ Username: ctx.user('base-integration'), personas: ['warden_operator'] }]);
+      assignments.push({
+        Id: 'bootstrap-set',
+        PermissionSet: { Name: INTEGRATION },
+        Assignee: { Username: users[0].Username },
+      });
+      memberships.add(`writer-group/${userId}`);
+    } else if (args.includes('bootstrap-set')) {
+      assert.equal(args[1], 'delete');
+      calls.push('clear-fixture-set');
+      assignments.pop();
+    } else {
+      return originalSf(args);
+    }
+  };
+  return calls;
+}
+
+test('install-smoke bootstraps sharing before isolated user mode writes and the guard', async () => {
   const { ctx, checks, artifacts } = context();
   const { ran, permissionSet } = mockSmokeWrites(ctx);
-  smoke.run(ctx);
+  const bootstrap = mockBootstrap(ctx);
+  await smoke.run(ctx);
+  assert.deepEqual(bootstrap, ['deploy', 'import', 'provision', 'clear-fixture-set']);
   assert.deepEqual(
     ran.map((call) => call.held),
-    [PUBLISHER, PUBLISHER, undefined, INTEGRATION, INTEGRATION, INTEGRATION],
+    [PUBLISHER, PUBLISHER, PUBLISHER, undefined, INTEGRATION, INTEGRATION, INTEGRATION, INTEGRATION, INTEGRATION],
   );
-  assert.equal(ran[2].asUser, undefined);
+  assert.equal(ran[3].asUser, undefined);
   assert.ok(
     ran
       .filter((call) => call.held)
       .every((call) => call.asUser === 'base-integration' && call.source.includes('USER_MODE')),
   );
   assert.match(ran.at(-1).source, /Database\.delete\(guardProbe, false\);/);
-  // Only the delete probe holds the org-only Delete permission set.
+  const duplicateProbes = ran.filter((call) => call.source.includes('StatusCode.DUPLICATE_VALUE'));
   assert.deepEqual(
-    ran.map((call) => call.probe),
-    [false, false, false, false, false, true],
+    duplicateProbes.map((call) => [call.held, call.probe]),
+    [
+      [PUBLISHER, false],
+      [INTEGRATION, true],
+    ],
+  );
+  assert.match(duplicateProbes[0].source, /new wdn_Persona_Component__c/);
+  assert.match(duplicateProbes[1].source, /new wdn_Persona_Assignment__c/);
+  const reactivation = ran.find((call) => call.source.includes('revoked.wdn_Assignment_Key__c'));
+  assert.equal(reactivation.held, INTEGRATION);
+  assert.equal(reactivation.probe, false);
+  assert.match(reactivation.source, /System\.assertEquals\(revoked\.Id, active\.Id\)/);
+  assert.deepEqual(
+    ran.filter((call) => call.probe),
+    [duplicateProbes[1], ran.at(-1)],
   );
   // Anonymous Apex rejects an explicit system access level, and non-admin
   // users cannot call FeatureManagement or UserInfo there.
@@ -311,9 +399,10 @@ test('install-upgrade records an explicit beta refusal as blocked and propagates
 
 test('install-upgrade starts from the captured IDs and reports lost rows or a blocked upgrade', async () => {
   const itemObject = 'wdn_Reconciliation_Item__c';
-  for (const outcome of ['preserved', 'lost', 'blocked']) {
+  for (const outcome of ['preserved', 'lost', 'blocked', 'incompatible']) {
     const { ctx, artifacts, checks } = context();
     mockSmokeWrites(ctx);
+    const bootstrap = mockBootstrap(ctx);
     const permissionCall = ctx.sfJson;
     const permissionQuery = ctx.soql;
     let version = upgradeFrom;
@@ -327,12 +416,17 @@ test('install-upgrade starts from the captured IDs and reports lost rows or a bl
             }),
         );
       }
+      if (outcome === 'incompatible') {
+        throw new SfError({ message: 'Unsupported custom field type conversion attempted' });
+      }
       version = id;
       return { status: 'SUCCESS' };
     };
     ctx.sfJson = (args) => {
       if (args[1] === 'installed') return installed(version);
       if (args[1] === 'describe') return { result: describe(args[3]) };
+      if (args[1] === 'query')
+        return { result: { records: [{ QualifiedApiName: 'wdn_Persona__c', InternalSharingModel: 'Edit' }] } };
       return permissionCall(args);
     };
     ctx.soql = (query) => {
@@ -342,18 +436,22 @@ test('install-upgrade starts from the captured IDs and reports lost rows or a bl
     assert.equal(upgrade.setup(ctx), true);
     assert.equal(ctx.packageVersion.mock.callCount(), 0);
     assert.equal(await upgrade.run(ctx), undefined);
-    upgrade.verify(ctx);
+    await upgrade.verify(ctx);
     assert.deepEqual(artifacts.get('scenario/data-before.json')[itemObject], [itemId]);
-    if (outcome === 'blocked') {
+    if (['blocked', 'incompatible'].includes(outcome)) {
       assert.equal(checks.at(-1).outcome, 'blocked');
-      assert.deepEqual(artifacts.get('scenario/upgrade.json').detail.Errors, ['You cannot upgrade a beta package.']);
+      if (outcome === 'blocked') {
+        assert.deepEqual(artifacts.get('scenario/upgrade.json').detail.Errors, ['You cannot upgrade a beta package.']);
+      }
       assert.equal(artifacts.has('scenario/data-after.json'), false);
       assert.equal(ctx.packageVersion.mock.callCount(), 0);
+      assert.deepEqual(bootstrap, []);
       continue;
     }
     assert.deepEqual(ctx.packageVersion.mock.calls[0].arguments, ['0.1.0.2']);
     assert.equal(checks.find(({ name }) => name.startsWith(itemObject)).passed, outcome === 'preserved');
     assert.equal(artifacts.get('scenario/smoke-after.json').grantId, grantId);
+    assert.deepEqual(bootstrap, ['deploy', 'import', 'provision', 'clear-fixture-set']);
   }
 });
 
@@ -379,16 +477,118 @@ test('maintenance purge requests the isolated maintenance permission and propaga
   );
 });
 
-test('install-security records profile and object access and fails a custom-permission grant mismatch', () => {
+test('ledger sharing probes use distinct identities against the same admin-owned targets', async () => {
+  const { ctx, checks, artifacts } = context();
+  const componentId = 'a05000000000001AAA';
+  const outsiderRun = 'a02000000000002AAA';
+  const identities = {
+    'base-integration': userId,
+    'base-no-group': '005000000000002AAA',
+    'base-viewer': '005000000000003AAA',
+  };
+  ctx.user = (key) => identities[key] && `${key}@example.test`;
+  ctx.soql = (query) => {
+    if (query.includes('FROM User WHERE')) {
+      return [{ Id: identities[Object.keys(identities).find((key) => query.includes(ctx.user(key)))] }];
+    }
+    if (query.includes('FROM Group WHERE')) return [{ Id: query.includes(READ_WRITE) ? 'writers' : 'readers' }];
+    assert.match(query, /__Share/);
+    return [
+      { UserOrGroupId: 'writers', AccessLevel: 'Edit' },
+      { UserOrGroupId: 'readers', AccessLevel: 'Read' },
+    ];
+  };
+  let held;
+  ctx.lib.withPermissionSet = (_ctx, key, set, action, scope) => {
+    assert.deepEqual(scope, BASE_PERMISSION_SETS);
+    held = { key, set };
+    try {
+      return action();
+    } finally {
+      held = undefined;
+    }
+  };
+  const probes = [];
+  ctx.runAnonymous = (source, options) => {
+    const asUser = options?.asUser;
+    assert.equal(asUser ?? undefined, held?.key);
+    probes.push({ set: held?.set, source, asUser });
+    const ids = asUser
+      ? { RUN: outsiderRun }
+      : {
+          RUN: runId,
+          ITEM: itemId,
+          GRANT: grantId,
+          PERSONA: personaId,
+          COMPONENT: componentId,
+          ASSIGNMENT: assignmentId,
+        };
+    return {
+      logs: Object.entries(ids)
+        .map(([name, id]) => `|DEBUG|${name}=${id}`)
+        .join('\n'),
+    };
+  };
+  await exerciseSharing(ctx);
+  const [, , outsider, writer, viewer, viewerWithEdit] = probes;
+  assert.deepEqual(
+    probes.slice(0, 2).map(({ asUser }) => asUser),
+    [undefined, null],
+  );
+  assert.deepEqual(
+    probes.slice(2).map(({ asUser, set }) => [asUser, set]),
+    [
+      ['base-no-group', INTEGRATION],
+      ['base-integration', INTEGRATION],
+      ['base-viewer', VIEWER],
+      ['base-viewer', INTEGRATION],
+    ],
+  );
+  assert.match(outsider.source, /AccessLevel.USER_MODE[\s\S]*INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY/);
+  for (const id of [runId, assignmentId, grantId]) {
+    for (const probe of [outsider, writer, viewer]) assert.ok(probe.source.includes(id));
+  }
+  assert.ok([writer, viewer].every(({ source }) => source.includes(outsiderRun)));
+  assert.match(viewerWithEdit.source, /StatusCode.INSUFFICIENT_ACCESS_OR_READONLY/);
+  assert.equal(artifacts.get('scenario/cross-owner-sharing.json').nonMemberRunId, outsiderRun);
+  assert.equal(checks.length, 3);
+});
+
+test('install-security checks retrieved owner rules, Private defaults and access posture', async () => {
   const profiles = ['Standard User', 'System Administrator'];
-  for (const [securityType, granted, passes] of [
-    ['AdminsOnly', ['System Administrator'], true],
-    ['AllUsers', profiles, true],
-    ['AllUsers', ['System Administrator'], false],
-    ['AdminsOnly', profiles, false],
+  for (const [securityType, granted, passes, drift, extraViewAllSet] of [
+    ['AdminsOnly', ['System Administrator'], true, false],
+    ['AllUsers', profiles, true, false],
+    ['AllUsers', ['System Administrator'], false, false],
+    ['AdminsOnly', profiles, false, false],
+    ['AdminsOnly', ['System Administrator'], true, true],
+    ['AdminsOnly', ['System Administrator'], true, false, INTEGRATION],
+    ['AdminsOnly', ['System Administrator'], true, false, MAINTENANCE],
   ]) {
     const { ctx, artifacts, checks, metrics } = context(securityType);
-    ctx.sfJson = () => installed(packageId);
+    ctx.sfJson = (args) => {
+      if (args[0] === 'package') return installed(packageId);
+      if (args[1] === 'query') {
+        assert.ok(args.includes('--use-tooling-api'));
+        const records = PRIVATE_OBJECTS.map((QualifiedApiName) => ({
+          QualifiedApiName,
+          InternalSharingModel: drift && QualifiedApiName === PRIVATE_OBJECTS[0] ? 'Edit' : 'Private',
+        }));
+        return { result: { records } };
+      }
+      if (args[1] === 'deploy') return;
+      assert.equal(args[1], 'retrieve');
+      const output = join(args[args.indexOf('--target-metadata-dir') + 1], 'unpackaged', 'sharingRules');
+      mkdirSync(output, { recursive: true });
+      for (const object of PRIVATE_OBJECTS) {
+        assert.ok(args.includes(`SharingRules:${object}`));
+        const xml = readFileSync(
+          join(root, 'sfdx-source/unpackaged/main/sharingRules', `${object}.sharingRules-meta.xml`),
+          'utf8',
+        );
+        writeFileSync(join(output, `${object}.sharingRules`), drift ? xml.replace('>Edit<', '>Read<') : xml);
+      }
+    };
     ctx.soql = (query) => {
       if (query.includes('FROM Profile')) {
         return [...profiles, 'Chatter Free User'].map((Name) => ({
@@ -402,6 +602,43 @@ test('install-security records profile and object access and fails a custom-perm
           { Parent: { Name: MAINTENANCE, IsOwnedByProfile: false } },
         ];
       }
+      if (query.includes('FROM Group')) {
+        return [READ_WRITE, READ_ONLY].map((DeveloperName) => ({ DeveloperName, DoesIncludeBosses: false }));
+      }
+      if (query.includes('Parent.IsOwnedByProfile = false')) {
+        assert.match(query, /FROM ObjectPermissions/);
+        assert.match(query, /\bPermissionsViewAllRecords\b/);
+        assert.ok(BASE_PERMISSION_SETS.every((name) => query.includes(`'${name}'`)));
+        return [
+          ...Object.keys(contract.objects).map((SobjectType) => ({
+            Parent: { Name: VIEWER },
+            SobjectType,
+            PermissionsRead: true,
+            PermissionsEdit: drift,
+            PermissionsViewAllRecords: drift,
+          })),
+          {
+            Parent: { Name: INTEGRATION },
+            SobjectType: 'wdn_Reconciliation_Run__c',
+            PermissionsDelete: drift,
+            PermissionsModifyAllRecords: drift,
+          },
+          {
+            Parent: { Name: MAINTENANCE },
+            SobjectType: 'wdn_Reconciliation_Run__c',
+            PermissionsViewAllRecords: true,
+          },
+          ...(extraViewAllSet
+            ? [
+                {
+                  Parent: { Name: extraViewAllSet },
+                  SobjectType: 'wdn_Persona__c',
+                  PermissionsViewAllRecords: true,
+                },
+              ]
+            : []),
+        ];
+      }
       assert.match(query, /FROM ObjectPermissions/);
       assert.ok(Object.keys(contract.objects).every((name) => query.includes(name)));
       return [...profiles].reverse().map((Name) => ({
@@ -411,9 +648,21 @@ test('install-security records profile and object access and fails a custom-perm
       }));
     };
     assert.equal(security.setup(ctx), true);
-    security.run(ctx);
+    await security.run(ctx);
     security.verify(ctx);
     assert.equal(checks.at(-1).passed, passes);
+    const viewAllCheck = checks.find(
+      ({ name }) => name === 'View All is limited to Ledger Maintenance on ledger objects',
+    );
+    assert.equal(viewAllCheck?.passed, !drift && !extraViewAllSet);
+    if (extraViewAllSet) {
+      assert.deepEqual(JSON.parse(viewAllCheck.detail), [[extraViewAllSet, 'wdn_Persona__c']]);
+    }
+    assert.equal(
+      checks.slice(0, -2).every(({ passed }) => passed),
+      !drift && !extraViewAllSet,
+    );
+    assert.equal(artifacts.get('scenario/sharing.json').rules[PRIVATE_OBJECTS[0]].length, 2);
     assert.equal(metrics.profiles, 3);
     assert.equal(artifacts.get('scenario/profiles.json').length, 3);
     assert.equal(artifacts.get('scenario/custom-permission-grants.json').length, granted.length + 1);

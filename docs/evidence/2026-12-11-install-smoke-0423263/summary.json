@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "scenario": "install-smoke",
+  "startedAt": "2026-12-11T04:52:09.273Z",
+  "finishedAt": "2026-12-11T05:01:32.403Z",
+  "commit": "042326308125214ecb9f812d28d51ba8d95cc58c",
+  "dirty": false,
+  "outcome": "passed",
+  "checks": [
+    {
+      "name": "Installed warden-base version is 04tfj000000rPebAAE",
+      "outcome": "passed",
+      "detail": "0.1.5.2 (04tfj000000rPebAAE)"
+    },
+    {
+      "name": "All four packaged permission sets exist",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Ledger Maintenance custom permission exists",
+      "outcome": "passed"
+    },
+    {
+      "name": "Bootstrap assigned warden_operator",
+      "outcome": "passed"
+    },
+    {
+      "name": "Bootstrap assigned warden_publisher",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke: publisher upserted persona and inserted two components",
+      "outcome": "passed"
+    },
+    {
+      "name": "Publisher duplicate component insert blocked",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke: publisher denied Grant create access",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke: integration inserted Run, Item and Grant and revoked the assignment",
+      "outcome": "passed"
+    },
+    {
+      "name": "Integration duplicate assignment insert blocked",
+      "outcome": "passed"
+    },
+    {
+      "name": "Integration reactivated the revoked assignment with the same ID and key",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke: integration Run delete blocked by ledger guard",
+      "outcome": "passed",
+      "detail": "Warden operational records can only be changed with the Ledger Maintenance permission."
+    },
+    {
+      "name": "Subscriber schema matches contract.json",
+      "outcome": "passed",
+      "detail": "0 differences"
+    }
+  ],
+  "artifacts": [
+    "scenario/installed.json",
+    "scenario/smoke.json",
+    "scenario/contract-diff.json",
+    "scenario/sf-calls.json"
+  ],
+  "project": "warden-base",
+  "packageId": "04tfj000000rPebAAE",
+  "package": {
+    "name": "warden-base",
+    "version": "0.1.5.2"
+  },
+  "securityType": "AdminsOnly",
+  "org": {
+    "type": "scratch",
+    "edition": "Developer Edition",
+    "apiVersion": "67.0",
+    "instanceUrl": "https://dream-java-9411-dev-ed.scratch.my.salesforce.com"
+  },
+  "identities": [
+    {
+      "key": "base-integration",
+      "profile": "Standard Platform [REDACTED]",
+      "license": "Salesforce Platform",
+      "permissionSets": []
+    },
+    {
+      "key": "base-publisher",
+      "profile": "Standard Platform [REDACTED]",
+      "license": "Salesforce Platform",
+      "permissionSets": []
+    }
+  ],
+  "metrics": {
+    "userLicenses": [
+      {
+        "Name": "Salesforce",
+        "TotalLicenses": 2,
+        "UsedLicenses": 1
+      },
+      {
+        "Name": "Salesforce Platform",
+        "TotalLicenses": 3,
+        "UsedLicenses": 0
+      }
+    ],
+    "publisherIdentity": "base-publisher"
+  },
+  "kind": "harness"
+}

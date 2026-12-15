@@ -1,0 +1,172 @@
+[
+  {
+    "profile": "Analytics Cloud Integration User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Analytics Cloud Security User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Authenticated Website",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Authenticated Website",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "B2B Reordering Portal Buyer Profile",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Company Communities User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Contract Manager",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "CPQ Integration User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Cross Org Data Proxy User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Customer Community Login User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Customer Community Plus Login User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Customer Community Plus User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Customer Community User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Customer Portal Manager Custom",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Customer Portal Manager Standard",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "External Apps Login User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "External Identity User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Force.com - App Subscription User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Gold Partner User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "High Volume Customer Portal",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "High Volume Customer Portal User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Identity User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Marketing User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Minimum Access - API Only Integrations",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Minimum Access - Salesforce",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Partner App Subscription User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Partner Community Login User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Partner Community User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Silver Partner User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Solution Manager",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Standard Platform User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "Standard User",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": "System Administrator",
+    "permissionSet": null,
+    "ownedByProfile": true
+  },
+  {
+    "profile": null,
+    "permissionSet": "wdn_Ledger_Maintenance",
+    "ownedByProfile": false
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "package": "warden-base",
+  "version": "0.2.0.1",
+  "subscriberPackageVersionId": "04tfj000000suZtAAI",
+  "packageVersionId": "05ifj0000007FGrAAM",
+  "alias": "warden-base@0.2.0-1",
+  "commit": "f6d18c026a6d6006a84cea2e81ee716afdfd1c50",
+  "tag": "f6d18c026a6d6006a84cea2e81ee716afdfd1c50",
+  "createdAt": "2026-12-15T08:58:13.847Z",
+  "released": true,
+  "codeCoverage": 94,
+  "hasPassedCodeCoverageCheck": true,
+  "validationSkipped": false,
+  "installUrl": "https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000suZtAAI"
+}

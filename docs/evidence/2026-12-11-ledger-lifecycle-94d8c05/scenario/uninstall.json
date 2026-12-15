@@ -1,0 +1,12 @@
+{
+  "outcome": "refused",
+  "message": "{componentId: 0PSRL00000LmkxK, componentName: Warden Integration, referenceId: null, referenceName: null, referenceUrl: null, message: This permission set is assigned to one or more users. You can only delete permission sets that aren't assigned to users., reasonCode: 10}",
+  "detail": {
+    "stderr": " ›   Warning: @syntax-syllogism/warden is a linked ESM module and cannot be \n ›   auto-transpiled. Existing compiled source will be used instead.\n ›   Warning: @salesforce/cli update available from \u001b[92m2.147.7\u001b[39m to \u001b[92m2.160.6\u001b[39m.\n"
+  },
+  "records": {
+    "runId": "a05RL00000eJoi1YAC",
+    "itemId": "a04RL00000FbMgrYAF",
+    "grantId": "a03RL000021O5EfYAK"
+  }
+}

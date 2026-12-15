@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
+### Added
+
+- Promote package version 0.2.0 (`warden-base@0.2.0-1`). Subscriber package version: `04tfj000000suZtAAI` with 94% code coverage. Install link: <https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000suZtAAI> (use `test.salesforce.com` for a sandbox)
+- Enforce unique persona business keys
+- Enforce one assignment per user and persona and one component per persona, type, and reference with trigger-maintained unique keys
+- Reject negative reconciliation run counts
+
+### Changed
+
+- **Breaking:** Persona, Assignment, Grant and Run records default to Private. Deploy `sfdx-source/unpackaged` and provision the shipped personas to share records
+- **Breaking:** 0.2.0 can't upgrade an org that has 0.1.4 installed. Item Category and Action are now picklists, and Salesforce refuses the Text-to-Picklist conversion on a package upgrade. Uninstall 0.1.4 first; see [installation](docs/installation.md#upgrading-from-014)
+- Restrict Component and Grant Type to the four supported access targets and retire the Persona value
+- Restrict reconciliation Item Category to eight values, including Persona Assignment and Permission Set License. Action remains an unrestricted picklist
+
 ## [0.1.4] - 2026-12-07
 
 ### Added

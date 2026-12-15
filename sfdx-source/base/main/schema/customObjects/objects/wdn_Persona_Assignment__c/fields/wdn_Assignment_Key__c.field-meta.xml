@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseSensitive>false</caseSensitive>
+    <description>System-maintained business key. Do not edit.</description>
+    <externalId>true</externalId>
+    <fullName>wdn_Assignment_Key__c</fullName>
+    <label>Assignment Key</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

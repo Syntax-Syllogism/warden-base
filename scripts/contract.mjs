@@ -23,6 +23,7 @@ export async function generateContract() {
     .map((entry) => entry.name)
     .sort();
   const objects = Object.fromEntries(objectNames.map((name) => [name, { fields: {}, childRelationships: {} }]));
+  const uniqueExternalIds = new Set();
 
   for (const name of objectNames) {
     const directory = join(objectRoot, name);
@@ -40,6 +41,9 @@ export async function generateContract() {
       const relationshipName = metadata.relationshipName?.[0];
       const values = metadata.valueSet?.[0].valueSetDefinition?.[0].value;
       fields[field] = { type };
+      if (metadata.unique?.[0] === 'true' && metadata.externalId?.[0] === 'true') {
+        uniqueExternalIds.add(`${name}.${field}`);
+      }
       if (metadata.required?.[0] === 'true' || type === 'MasterDetail') fields[field].required = true;
       if (referenceTo) fields[field].referenceTo = referenceTo;
       if (relationshipName) fields[field].relationshipName = relationshipName;
@@ -57,9 +61,16 @@ export async function generateContract() {
   }
 
   const permissionSets = {};
+  const fieldAccess = new Map();
   for (const file of readdirSync(permissionRoot).sort()) {
     if (!file.endsWith('.permissionset-meta.xml')) continue;
     const metadata = await readMetadata(join(permissionRoot, file), 'PermissionSet');
+    for (const permission of metadata.fieldPermissions ?? []) {
+      const [field] = permission.field;
+      if (!uniqueExternalIds.has(field)) continue;
+      if (permission.editable[0] === 'true') fieldAccess.set(field, 'editable');
+      else if (permission.readable[0] === 'true' && !fieldAccess.has(field)) fieldAccess.set(field, 'readOnly');
+    }
     const access = {};
     for (const permission of metadata.objectPermissions ?? []) {
       access[permission.object[0]] = [...'CRED']
@@ -70,6 +81,13 @@ export async function generateContract() {
         .join('');
     }
     permissionSets[file.replace('.permissionset-meta.xml', '')] = access;
+  }
+
+  for (const [fieldPath, access] of fieldAccess) {
+    if (access === 'readOnly') {
+      const [object, field] = fieldPath.split('.');
+      objects[object].fields[field].readOnly = true;
+    }
   }
 
   return { package: packageName, version: versionNumber.split('.').slice(0, 3).join('.'), objects, permissionSets };

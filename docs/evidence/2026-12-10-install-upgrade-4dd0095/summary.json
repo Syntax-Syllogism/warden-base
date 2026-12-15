@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "scenario": "install-upgrade",
+  "startedAt": "2026-12-10T17:48:34.496Z",
+  "finishedAt": "2026-12-10T17:55:27.804Z",
+  "commit": "4dd0095a228d2b53479ecfefd05d3ecc7cc90a2f",
+  "dirty": false,
+  "outcome": "failed",
+  "checks": [
+    {
+      "name": "Installed warden-base version is 04tfj000000qIyXAAU",
+      "outcome": "passed",
+      "detail": "0.1.4.1 (04tfj000000qIyXAAU)"
+    },
+    {
+      "name": "smoke-before: publisher upserted persona and inserted two components",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke-before: publisher denied Grant create access",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke-before: integration inserted Run, Item and Grant and revoked the assignment",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke-before: integration Run delete blocked by ledger guard",
+      "outcome": "passed",
+      "detail": "Warden operational records can only be changed with the Ledger Maintenance permission."
+    },
+    {
+      "name": "error",
+      "outcome": "failed",
+      "detail": "run: Encountered errors installing the package! Installation errors: \n1) CustomField(wdn_Reconciliation_Item__c.wdn_Category__c) Unsupported custom field type conversion attempted., Details: wdn_Reconciliation_Item__c.wdn_Category__c: Unsupported custom field type conversion attempted."
+    }
+  ],
+  "artifacts": [
+    "scenario/install-predecessor.json",
+    "scenario/installed-before.json",
+    "scenario/smoke-before.json",
+    "scenario/data-before.json",
+    "scenario/error.json",
+    "scenario/sf-calls.json"
+  ],
+  "project": "warden-base",
+  "packageId": "04tfj000000r67JAAQ",
+  "package": {
+    "name": "warden-base",
+    "version": "0.1.5.1"
+  },
+  "securityType": "AdminsOnly",
+  "org": {
+    "type": "scratch",
+    "edition": "Developer Edition",
+    "apiVersion": "67.0",
+    "instanceUrl": "https://computing-drive-3512-dev-ed.scratch.my.salesforce.com"
+  },
+  "identities": [
+    {
+      "key": "base-integration",
+      "profile": "Standard Platform User",
+      "license": "Salesforce Platform",
+      "permissionSets": []
+    },
+    {
+      "key": "base-publisher",
+      "profile": "Standard Platform User",
+      "license": "Salesforce Platform",
+      "permissionSets": []
+    }
+  ],
+  "metrics": {
+    "upgradeFrom": "04tfj000000qIyXAAU",
+    "userLicenses": [
+      {
+        "Name": "Salesforce",
+        "TotalLicenses": 2,
+        "UsedLicenses": 1
+      },
+      {
+        "Name": "Salesforce Platform",
+        "TotalLicenses": 3,
+        "UsedLicenses": 0
+      }
+    ],
+    "publisherIdentity": "base-publisher"
+  },
+  "kind": "harness"
+}

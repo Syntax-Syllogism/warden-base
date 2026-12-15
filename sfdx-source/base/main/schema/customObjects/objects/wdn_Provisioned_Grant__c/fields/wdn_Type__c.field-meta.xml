@@ -6,6 +6,7 @@
     <required>true</required>
     <type>Picklist</type>
     <valueSet>
+        <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
@@ -28,12 +29,7 @@
                 <default>false</default>
                 <label>Queue</label>
             </value>
-            <value>
-                <fullName>Persona</fullName>
-                <default>false</default>
-                <label>Persona</label>
-            </value>
-        </valueSetDefinition>
+         </valueSetDefinition>
     </valueSet>
     <trackHistory>true</trackHistory>
 </CustomField>

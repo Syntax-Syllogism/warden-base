@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Access target category; Persona is reserved for future nested personas.</description>
+    <description>Access target category.</description>
     <fullName>wdn_Type__c</fullName>
     <label>Type</label>
     <required>true</required>
     <type>Picklist</type>
     <valueSet>
+        <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
@@ -28,11 +29,6 @@
                 <default>false</default>
                 <label>Queue</label>
             </value>
-            <value>
-                <fullName>Persona</fullName>
-                <default>false</default>
-                <label>Persona</label>
-            </value>
-        </valueSetDefinition>
+         </valueSetDefinition>
     </valueSet>
 </CustomField>

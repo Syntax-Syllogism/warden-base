@@ -1,4 +1,12 @@
-import { MAINTENANCE } from '../lib/permissions.mjs';
+import { BASE_PERMISSION_SETS, INTEGRATION, LEDGER_OBJECTS, MAINTENANCE, VIEWER } from '../lib/permissions.mjs';
+import {
+  deploySharingRules,
+  PRIVATE_OBJECTS,
+  READ_ONLY,
+  READ_WRITE,
+  retrieveOwnerRules,
+  sharingModels,
+} from '../lib/sharing.mjs';
 
 // Salesforce skips AllUsers package grants on profiles whose user license cannot
 // hold the package's custom permission (observed on 0.1.1.3, 2026-11-25).
@@ -10,13 +18,82 @@ const expectedGrants = {
     profiles.filter((profile) => !NO_PACKAGE_GRANT_LICENSES.includes(profile.license)).map((profile) => profile.name),
 };
 
+async function checkSharing(ctx) {
+  const { soqlLiteral } = ctx.lib;
+  const models = sharingModels(ctx);
+  const groups = ctx.soql(
+    `SELECT DeveloperName, DoesIncludeBosses FROM Group WHERE Type = 'Regular' AND DeveloperName IN ('${READ_WRITE}', '${READ_ONLY}')`,
+  );
+  const rules = await retrieveOwnerRules(ctx);
+  ctx.artifact('scenario/sharing.json', { models, groups, rules });
+  for (const object of PRIVATE_OBJECTS) {
+    ctx.check(
+      `${object} internal sharing model is Private`,
+      models.some((row) => row.QualifiedApiName === object && row.InternalSharingModel === 'Private'),
+    );
+  }
+  for (const group of [READ_WRITE, READ_ONLY]) {
+    ctx.check(
+      `${group} exists with hierarchy access disabled`,
+      groups.some((row) => row.DeveloperName === group && row.DoesIncludeBosses === false),
+    );
+  }
+  for (const [object, entries] of Object.entries(rules)) {
+    for (const [group, access] of [
+      [READ_WRITE, 'Edit'],
+      [READ_ONLY, 'Read'],
+    ]) {
+      ctx.check(
+        `${object} shares ${READ_WRITE} records with ${group} at ${access}`,
+        entries.some(
+          (rule) =>
+            rule.name === `${READ_WRITE}_To_${group.slice(4)}` &&
+            rule.from === READ_WRITE &&
+            rule.to === group &&
+            rule.access === access,
+        ),
+      );
+    }
+  }
+  const names = BASE_PERMISSION_SETS.map(soqlLiteral).join(', ');
+  const permissions = ctx.soql(
+    `SELECT Parent.Name, SobjectType, PermissionsRead, PermissionsEdit, PermissionsDelete, PermissionsViewAllRecords, PermissionsModifyAllRecords FROM ObjectPermissions WHERE Parent.IsOwnedByProfile = false AND Parent.Name IN (${names})`,
+  );
+  ctx.artifact('scenario/permission-set-object-permissions.json', permissions);
+  const viewer = permissions.filter((row) => row.Parent.Name === VIEWER);
+  ctx.check(
+    'Base Viewer can read all six object types with no Edit',
+    Object.keys(ctx.readContract().objects).every((object) =>
+      viewer.some((row) => row.SobjectType === object && row.PermissionsRead && !row.PermissionsEdit),
+    ),
+  );
+  const unexpectedViewAll = permissions.filter(
+    (row) =>
+      row.PermissionsViewAllRecords && !(row.Parent.Name === MAINTENANCE && LEDGER_OBJECTS.includes(row.SobjectType)),
+  );
+  ctx.check(
+    'View All is limited to Ledger Maintenance on ledger objects',
+    unexpectedViewAll.length === 0,
+    JSON.stringify(unexpectedViewAll.map((row) => [row.Parent.Name, row.SobjectType])),
+  );
+  ctx.check('Base permission sets grant no Modify All', !permissions.some((row) => row.PermissionsModifyAllRecords));
+  ctx.check(
+    'Integration grants no ledger Delete',
+    !permissions.some(
+      (row) => row.Parent.Name === INTEGRATION && LEDGER_OBJECTS.includes(row.SobjectType) && row.PermissionsDelete,
+    ),
+  );
+}
+
 export default {
   name: 'install-security',
   description: 'Profile grants and object access',
   requires: { package: true, scratch: true, exclusive: true },
   identities: [],
   setup: (ctx) => ctx.checkVersion(),
-  run(ctx) {
+  async run(ctx) {
+    await deploySharingRules(ctx);
+    await checkSharing(ctx);
     const { soqlLiteral } = ctx.lib;
     const profiles = ctx
       .soql('SELECT Name, UserLicense.LicenseDefinitionKey FROM Profile ORDER BY Name')

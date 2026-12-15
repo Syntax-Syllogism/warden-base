@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "scenario": "install-security",
+  "startedAt": "2026-12-10T18:09:21.090Z",
+  "finishedAt": "2026-12-10T18:11:52.898Z",
+  "commit": "37ffb041c390d70ada1b4e2be5481aee798618da",
+  "dirty": false,
+  "outcome": "passed",
+  "checks": [
+    {
+      "name": "Installed warden-base version is 04tfj000000r67JAAQ",
+      "outcome": "passed",
+      "detail": "0.1.5.1 (04tfj000000r67JAAQ)"
+    },
+    {
+      "name": "Scratch org profile inventory is available",
+      "outcome": "passed"
+    },
+    {
+      "name": "AllUsers Ledger Maintenance profile grants match",
+      "outcome": "passed",
+      "detail": "{\"missing\":[],\"unexpected\":[]}"
+    }
+  ],
+  "artifacts": [
+    "scenario/installed.json",
+    "scenario/custom-permission-grants.json",
+    "scenario/object-permissions.json",
+    "scenario/profiles.json",
+    "scenario/sf-calls.json"
+  ],
+  "project": "warden-base",
+  "packageId": "04tfj000000r67JAAQ",
+  "package": {
+    "name": "warden-base",
+    "version": "0.1.5.1"
+  },
+  "securityType": "AllUsers",
+  "org": {
+    "type": "scratch",
+    "edition": "Developer Edition",
+    "apiVersion": "67.0",
+    "instanceUrl": "https://site-efficiency-5406-dev-ed.scratch.my.salesforce.com"
+  },
+  "identities": [],
+  "metrics": {
+    "profiles": 38,
+    "profilesWithLedgerMaintenance": 33
+  },
+  "kind": "harness"
+}

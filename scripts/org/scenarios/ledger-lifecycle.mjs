@@ -2,11 +2,120 @@ import {
   guardedDml,
   guardedRunDelete,
   holdsMaintenance,
+  identityId,
   INTEGRATION_KEY,
+  logId,
   seedLedger,
   testIdentities,
 } from '../lib/fixtures.mjs';
-import { BASE_PERMISSION_SETS, INTEGRATION, MAINTENANCE } from '../lib/permissions.mjs';
+import { BASE_PERMISSION_SETS, INTEGRATION, MAINTENANCE, VIEWER } from '../lib/permissions.mjs';
+import { bootstrapPersonas, deploySharingRules, waitForShares } from '../lib/sharing.mjs';
+
+const OUTSIDER_KEY = 'base-no-group';
+const VIEWER_KEY = 'base-viewer';
+
+function denied(operation, record, status) {
+  return `
+    {
+      Database.SaveResult denied = Database.${operation}(${record}, false, AccessLevel.USER_MODE);
+      System.assertEquals(false, denied.isSuccess());
+      System.assertEquals(StatusCode.${status}, denied.getErrors()[0].getStatusCode(), denied.getErrors()[0].getMessage());
+    }
+  `;
+}
+
+export async function exerciseSharing(ctx) {
+  const { withPermissionSet } = ctx.lib;
+  const isolate = (key, set, action) => withPermissionSet(ctx, key, set, action, BASE_PERMISSION_SETS);
+  const seed = ctx.runAnonymous(`
+    wdn_Persona__c persona = new wdn_Persona__c(Name='Sharing Evidence', wdn_Api_Name__c='Sharing_Evidence', wdn_Active__c=true);
+    insert persona;
+    wdn_Persona_Component__c component = new wdn_Persona_Component__c(
+      wdn_Persona__c=persona.Id, wdn_Type__c='Public Group', wdn_Reference__c='wdn_ReadOnly');
+    insert component;
+    wdn_Persona_Assignment__c assignment = new wdn_Persona_Assignment__c(
+      wdn_Persona__c=persona.Id, wdn_User__c='${identityId(ctx, INTEGRATION_KEY)}', wdn_Status__c='Active');
+    insert assignment;
+    System.debug('PERSONA=' + persona.Id);
+    System.debug('COMPONENT=' + component.Id);
+    System.debug('ASSIGNMENT=' + assignment.Id);
+  `);
+  const personaId = logId(seed, 'PERSONA');
+  const componentId = logId(seed, 'COMPONENT');
+  const assignmentId = logId(seed, 'ASSIGNMENT');
+  const { runId, grantId, itemId } = seedLedger(ctx, { name: 'ledger-sharing', personaId, assignmentId, asUser: null });
+  const targets = [
+    ['wdn_Persona__c', personaId],
+    ['wdn_Persona_Assignment__c', assignmentId],
+    ['wdn_Provisioned_Grant__c', grantId],
+    ['wdn_Reconciliation_Run__c', runId],
+  ];
+  await waitForShares(ctx, targets);
+
+  const inaccessible = 'INSUFFICIENT_ACCESS_OR_READONLY';
+  const run = `new wdn_Reconciliation_Run__c(Id='${runId}', wdn_Applied_Count__c=2)`;
+  const grant = `new wdn_Provisioned_Grant__c(Id='${grantId}', wdn_Revoked_On__c=System.now(), wdn_Revoked_By_Run__c='${runId}')`;
+  const assignment = `new wdn_Persona_Assignment__c(Id='${assignmentId}', wdn_Status__c='Revoked')`;
+  const item = `new wdn_Reconciliation_Item__c(wdn_Reconciliation_Run__c='${runId}', wdn_User_Key__c='other-owner', wdn_Status__c='Planned')`;
+  const outsider = isolate(OUTSIDER_KEY, INTEGRATION, () => {
+    const result = ctx.runAnonymous(
+      `
+      wdn_Reconciliation_Run__c own = new wdn_Reconciliation_Run__c(wdn_Mode__c='Preview');
+      Database.insert(own, true, AccessLevel.USER_MODE);
+      Database.update(new wdn_Reconciliation_Run__c(Id=own.Id, wdn_Applied_Count__c=1), true, AccessLevel.USER_MODE);
+      System.assertEquals(1, [SELECT count() FROM wdn_Reconciliation_Run__c WHERE Id=:own.Id WITH USER_MODE]);
+      ${targets.map(([object, id]) => `System.assertEquals(0, [SELECT count() FROM ${object} WHERE Id='${id}' WITH USER_MODE]);`).join('\n')}
+      ${[run, grant, assignment].map((record) => denied('update', record, inaccessible)).join('\n')}
+      ${denied('insert', item, 'INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY')}
+      System.debug('RUN=' + own.Id);
+    `,
+      { asUser: OUTSIDER_KEY },
+    );
+    return logId(result, 'RUN');
+  });
+  ctx.check('Integration outside the groups can write its own Run and is denied cross-owner access', true);
+
+  const hidden = `System.assertEquals(0, [SELECT count() FROM wdn_Reconciliation_Run__c WHERE Id='${outsider}' WITH USER_MODE]);`;
+  isolate(INTEGRATION_KEY, INTEGRATION, () =>
+    ctx.runAnonymous(
+      `
+    ${hidden}
+    ${[run, grant, assignment].map((record) => `Database.update(${record}, true, AccessLevel.USER_MODE);`).join('\n')}
+    Database.insert(${item}, true, AccessLevel.USER_MODE);
+  `,
+      { asUser: INTEGRATION_KEY },
+    ),
+  );
+  ctx.check('Read/Write member updates admin-owned records and cannot see the non-member Run', true);
+
+  isolate(VIEWER_KEY, VIEWER, () =>
+    ctx.runAnonymous(
+      `
+    ${hidden}
+    ${[...targets, ['wdn_Reconciliation_Item__c', itemId], ['wdn_Persona_Component__c', componentId]].map(([object, id]) => `System.assertEquals(1, [SELECT count() FROM ${object} WHERE Id='${id}' WITH USER_MODE]);`).join('\n')}
+  `,
+      { asUser: VIEWER_KEY },
+    ),
+  );
+  isolate(VIEWER_KEY, INTEGRATION, () =>
+    ctx.runAnonymous(
+      `
+    System.assertEquals(1, [SELECT count() FROM wdn_Reconciliation_Run__c WHERE Id='${runId}' WITH USER_MODE]);
+    ${denied('update', run, inaccessible)}
+  `,
+      { asUser: VIEWER_KEY },
+    ),
+  );
+  ctx.check('Read Only member sees member-owned records but cannot edit them even with Integration', true);
+  ctx.artifact('scenario/cross-owner-sharing.json', {
+    personaId,
+    assignmentId,
+    runId,
+    grantId,
+    itemId,
+    nonMemberRunId: outsider,
+  });
+}
 
 function exerciseGuard(ctx, { grantId, runId, itemId }) {
   const item = `new wdn_Reconciliation_Item__c(Id='${itemId}')`;
@@ -104,14 +213,17 @@ export default {
   name: 'ledger-lifecycle',
   description: 'Guard, purge and uninstall',
   requires: { package: true, scratch: true, exclusive: true },
-  identities: testIdentities,
+  identities: (ctx) => testIdentities(ctx, false, [OUTSIDER_KEY, VIEWER_KEY]),
   setup(ctx) {
     if (ctx.securityType !== 'AdminsOnly') {
       throw new Error('ledger-lifecycle requires --security-type AdminsOnly');
     }
     return ctx.checkVersion();
   },
-  run(ctx) {
+  async run(ctx) {
+    await deploySharingRules(ctx);
+    bootstrapPersonas(ctx, { [INTEGRATION_KEY]: 'warden_operator', [VIEWER_KEY]: 'warden_viewer' });
+    await exerciseSharing(ctx);
     const { withPermissionSet } = ctx.lib;
     const primary = withPermissionSet(
       ctx,

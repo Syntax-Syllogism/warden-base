@@ -33,6 +33,28 @@ On Active inserts and transitions to Active, the assignment trigger clears all
 three revocation fields. Component inserts, updates and deletes lock the parent
 persona rows.
 
+Each assignment has a system-maintained `wdn_Assignment_Key__c` (User and
+Persona), and each component has a `wdn_Component_Key__c` (Persona, Type and a
+hash of Reference). The database rejects a second row with the same key, so a
+user holds one assignment per persona and a persona holds one component per
+type and reference. Reactivate a revoked assignment by updating its existing
+row, which keeps its ID and key. The triggers set the keys on every write, so
+callers omit them. The keys are read-only in the UI. See
+[persona business keys](development.md#persona-business-keys) for the rules
+and the `DUPLICATE_VALUE` handling.
+
+The Type picklists on components and grants are restricted to the same four
+access targets: Permission Set, Permission Set Group, Public Group and Queue.
+`Persona` is no longer a Type value. Each field keeps its own local value set,
+and the [metadata test](development.md#changing-metadata) fails if the two
+lists differ.
+
+Item Category is a restricted picklist. Item Action is an unrestricted
+picklist. Their values are listed in
+[Reconciliation Item vocabulary](development.md#reconciliation-item-vocabulary).
+The four Run counts are writer-set snapshots, not roll-ups of Items; see
+[run counts](development.md#run-counts).
+
 ## Using the Warden Base app
 
 The Warden Base app has tabs for Personas, Persona Assignments, Provisioned

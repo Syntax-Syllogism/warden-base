@@ -34,6 +34,7 @@ to the table below and lists the package under the matching changelog heading.
 | 0.1.0 (build 0.1.0.2) | `04tfj000000mt2DAAQ` | 2026-11-22 | [v0.1.0](https://github.com/Syntax-Syllogism/warden-base/releases/tag/v0.1.0) | [Catalog](evidence/README.md#0102) |
 | 0.1.1 (build 0.1.1.3) | `04tfj000000n3O9AAI` | 2026-11-23 | [v0.1.1](https://github.com/Syntax-Syllogism/warden-base/releases/tag/v0.1.1) | [Catalog](evidence/README.md#0113) |
 | 0.1.4 (build 0.1.4.1) | `04tfj000000qIyXAAU` | 2026-12-07 | [v0.1.4](https://github.com/Syntax-Syllogism/warden-base/releases/tag/v0.1.4) | [Catalog](evidence/README.md#0141) |
+| 0.2.0 (build 0.2.0.1) | `04tfj000000suZtAAI` | 2026-12-15 | [v0.2.0](https://github.com/Syntax-Syllogism/warden-base/releases/tag/v0.2.0) | [Catalog](evidence/README.md#0201) |
 
 ## Evidence
 

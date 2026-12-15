@@ -122,8 +122,19 @@ private class wdn_AssignmentRegrantTest {
       wdn_Persona_Assignment__c fixture = assignment('Revoked');
       List<wdn_Persona_Assignment__c> rows =
         new List<wdn_Persona_Assignment__c>();
+      List<wdn_Persona__c> personas = new List<wdn_Persona__c>();
       for (Integer i = 0; i < 200; i++) {
+        personas.add(
+          new wdn_Persona__c(
+            Name = 'Operator ' + i,
+            wdn_Api_Name__c = 'operator_' + i
+          )
+        );
+      }
+      insert as system personas;
+      for (Integer i = 0; i < personas.size(); i++) {
         wdn_Persona_Assignment__c row = fixture.clone();
+        row.wdn_Persona__c = personas[i].Id;
         if (Math.mod(i, 2) == 0) {
           row.wdn_Status__c = 'Active';
         }

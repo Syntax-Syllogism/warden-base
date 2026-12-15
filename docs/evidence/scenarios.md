@@ -5,11 +5,19 @@ Use a commit that contains the contract for the target release. See the
 
 ## Install smoke
 
-Install the requested version and verify the installed `04t`, four permission
+Install the requested version, deploy the unpackaged rules and bootstrap the
+fixture users with the shipped personas. Verify the installed `04t`, four permission
 sets, and Ledger Maintenance custom permission. Compare the six subscriber
 object describes with [contract.json](../../contract.json). Record missing or
 changed fields, field types, reference targets, active picklist values, and
 child relationships in `scenario/contract-diff.json`.
+
+The publisher attempts a duplicate component insert with a differently cased
+reference. The integration user attempts a duplicate assignment insert with
+an org-only grant for assignment creation and User field edits. Both inserts
+must return `DUPLICATE_VALUE`. After the grant is removed, Integration
+reactivates the revoked assignment and verifies that the record ID and key
+stay the same.
 
 The publisher upserts a persona by external API name and inserts two
 components. The scratch admin creates an active assignment. The integration
@@ -27,15 +35,23 @@ npm run org:evidence -- --scenario install-upgrade --package 04tfj000000n3O9AAI 
 ```
 
 Install the predecessor from `--upgrade-from`, exercise the smoke writes, and
-capture record IDs for all six objects. Install the target from `--package`
+capture record IDs for all six objects. Deploy the rules and bootstrap personas
+before exercising writes against a version with Private defaults. Install the target from `--package`
 in the same org. Verify the target version, record IDs, and schema against the
 contract. Attempt a protected edit to a pre-upgrade Grant and repeat the smoke
 writes. Use a promoted predecessor, such as 0.1.0.2 in the example above. An
-explicit Salesforce refusal to upgrade a beta is recorded as **blocked**.
+explicit Salesforce refusal to upgrade a beta or convert the field types in
+0.1.5 is recorded as **blocked**. Install smoke covers a clean install.
 
 ## Ledger lifecycle
 
-Use an `AdminsOnly` install. As the integration user, confirm that ordinary
+Use an `AdminsOnly` install. Deploy the rules and bootstrap the Integration
+and Base Viewer users through the shipped personas. Against admin-owned
+records, compare the Integration writer, an Integration user outside both
+groups, and the Read Only member. Verify that the outsider can edit its own
+Run and that neither group sees that Run.
+
+As the integration user, confirm that ordinary
 Grant edits and Grant, Run, and Item deletes are blocked. Check that the first
 paired revocation stamp and Run and Item updates succeed, and that a second
 stamp or clearing the stamp is blocked.
@@ -58,7 +74,9 @@ npm run org:evidence -- --scenario install-security --package 04tfj000000n3O9AAI
 npm run org:evidence -- --scenario install-security --package 04tfj000000n3O9AAI --security-type AllUsers
 ```
 
-Each command uses a fresh org. The scenario records the profile-owned and
+Each command uses a fresh org. The scenario deploys and retrieves the sharing
+rules, checks the Private defaults and group configuration, and checks package
+permissions for broad record access and Integration ledger Delete. It records the profile-owned and
 permission-set grants for the Ledger Maintenance custom permission and the
 profile-level object permissions for all six packaged objects. The check
 expects only System Administrator under `AdminsOnly`. Under `AllUsers` it

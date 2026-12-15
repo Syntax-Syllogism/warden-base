@@ -63,11 +63,11 @@ Any new override needs a comment that gives its reason, beside the entry in
 
 ## Apex code
 
-- Triggers only delegate. Each trigger makes one call into a handler class in
+- Triggers delegate to handlers in
   `sfdx-source/base/main/classes/services/`, such as
-  `wdn_AssignmentRegrantHandler`, `wdn_OperationalRecordGuard` or
-  `wdn_PersonaComponentLockHandler`. Put new logic in a handler, not in the
-  trigger.
+  `wdn_AssignmentRegrantHandler`, `wdn_BusinessKeyHandler`,
+  `wdn_OperationalRecordGuard` or `wdn_PersonaComponentLockHandler`. Put new
+  logic in a handler, not in the trigger.
 - Pass the operation to a handler as a `System.TriggerOperation`, not as a
   Boolean. `wdn_OperationalRecordGuard.ledger` does this.
 - Apex metadata uses the project's API version. At 67.0, database operations
@@ -80,13 +80,34 @@ Any new override needs a comment that gives its reason, beside the entry in
 - Prefix every top-level class and trigger with `wdn_`. The names are part of
   the contract.
 
+### Persona business keys
+
+Before insert and update, the triggers overwrite the assignment and component
+keys. `wdn_Assignment_Key__c` joins the 18-character User and Persona IDs
+with a colon. The key stays the same when the assignment changes status.
+Reactivate a revoked or inactive assignment by updating the existing row.
+
+`wdn_Component_Key__c` joins the 18-character Persona ID, Type, and SHA-256
+hex digest of the trimmed, lowercased Reference with colons. The digest keeps
+the key length fixed at 18 + 1 + the Type length + 1 + 64 characters, which
+fits the 255-character field for every current Type value. Both keys use
+case-insensitive unique external ID fields. Omit them from writes.
+Rows created before the fields were installed receive their keys on their
+next update.
+
+The trigger rejects later duplicates in a trigger batch with a readable
+record error. The database index also rejects collisions with another stored
+row, including concurrent writes. Treat `DUPLICATE_VALUE` for either key
+field as “already exists” and tell the caller which assignment or component
+they tried to write.
+
 ## Apex tests
 
 - Give every test method at least one assertion, using `System.assert` or
   `System.assertEquals`. For a DML call that should fail, pass `false` to the
   `Database` method, then assert on `isSuccess()` and the error message, as
   `wdn_OperationalRecordGuardTest` does.
-- Every test method that asserts permission, FLS, CRUD or sharing behaviour
+- Every test method that asserts permission, FLS or CRUD behaviour
   runs those assertions inside `System.runAs(user)`. Insert the user before the
   call and assign its permission sets explicitly. Setup DML can stay outside
   `runAs`. Never run the assertions as the running admin.
@@ -123,6 +144,87 @@ should use it too, rather than spawning `sf` directly.
 `npm run org:evidence` needs an authenticated Dev Hub to create its scratch
 org. See [org evidence](evidence/README.md) for package verification commands.
 
+## Reconciliation Item vocabulary
+
+Category is a restricted picklist. Both the CLI and the extension write the
+values below. Older extension rows can still hold legacy values such as
+`PermissionSetLicense` and `UserLogin`. These rows remain as ledger history.
+Only Ledger Maintenance can delete Item rows. Integration can edit them, and
+saving a row with a legacy Category requires selecting a supported value.
+
+| Category                 | Meaning                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| `Permission Set`         | A permission set assignment.                                                         |
+| `Permission Set Group`   | A permission set group assignment.                                                   |
+| `Public Group`           | A public group membership.                                                           |
+| `Queue`                  | A queue membership.                                                                  |
+| `User`                   | A user or user access lifecycle operation.                                           |
+| `Related`                | A related-record operation. For CLI writes, Detail begins with the SObject API name. |
+| `Persona Assignment`     | A user's assignment to a persona.                                                    |
+| `Permission Set License` | A permission set license assignment.                                                 |
+
+Action is unrestricted so writers can introduce new actions. These known values
+use the writers' exact spelling and case. The CLI leaves Action blank for
+standalone errors and rows with no action.
+
+| Action                          | Meaning                                                         |
+| ------------------------------- | --------------------------------------------------------------- |
+| `activated`                     | Reactivated a user.                                             |
+| `addedPublicGroupMember`        | Added public group membership.                                  |
+| `addedQueueMember`              | Added queue membership.                                         |
+| `alreadyAbsent`                 | Found the target access already absent.                         |
+| `assignedPermissionSet`         | Assigned a permission set.                                      |
+| `assignedPermissionSetGroup`    | Assigned a permission set group.                                |
+| `backfillLedger`                | Recorded access already present in the org in the grant ledger. |
+| `created`                       | Created a user.                                                 |
+| `Deactivate`                    | Deactivated a user as part of offboarding.                      |
+| `Freeze`                        | Froze a user login as part of offboarding.                      |
+| `keptByOtherPersona`            | Retained target access required by another persona.             |
+| `related`                       | Planned or attempted a related-record operation.                |
+| `removedPermissionSet`          | Removed a permission set assignment.                            |
+| `removedPermissionSetGroup`     | Removed a permission set group assignment.                      |
+| `removedPublicGroupMember`      | Removed public group membership.                                |
+| `removedQueueMember`            | Removed queue membership.                                       |
+| `revokeAssignment`              | Revoked a persona assignment.                                   |
+| `unfrozen`                      | Unfroze a user login.                                           |
+| `unmanaged`                     | Reported access outside reconciliation management.              |
+| `unresolved`                    | Reported a component whose target could not be resolved.        |
+| `updated`                       | Updated a user.                                                 |
+| `wouldActivate`                 | Planned to reactivate a user.                                   |
+| `wouldAddPublicGroupMember`     | Planned to add public group membership.                         |
+| `wouldAddQueueMember`           | Planned to add queue membership.                                |
+| `wouldAssign`                   | Planned to grant target access.                                 |
+| `wouldAssignPermissionSet`      | Planned to assign a permission set.                             |
+| `wouldAssignPermissionSetGroup` | Planned to assign a permission set group.                       |
+| `wouldCreate`                   | Planned to create a user.                                       |
+| `wouldRemove`                   | Planned to remove target access.                                |
+| `wouldRemovePermissionSet`      | Planned to remove a permission set assignment.                  |
+| `wouldRemovePermissionSetGroup` | Planned to remove a permission set group assignment.            |
+| `wouldRemovePublicGroupMember`  | Planned to remove public group membership.                      |
+| `wouldRemoveQueueMember`        | Planned to remove queue membership.                             |
+| `wouldUnfreeze`                 | Planned to unfreeze a user login.                               |
+| `wouldUpdate`                   | Planned to update a user.                                       |
+
+## Run counts
+
+The writer stores Planned, Applied, Error and Unmanaged as snapshots of the run.
+Summary logging can create a Run with no Items, so rolling up Items would lose
+the summary counts. Each count can be blank or non-negative, and the
+`wdn_Counts_Non_Negative` validation rule rejects negative values. Writers count
+different units across modes, and the extension can report errors for Items
+that are outside its Planned count, so the counts have no ordering rule such as
+Applied + Error ≤ Planned.
+
+## Testing record sharing
+
+Use live [org evidence](evidence/scenarios.md) to verify access granted by the
+deployed owner-based sharing rules. Exercise both `wdn_ReadWrite` and
+`wdn_ReadOnly` using records owned by another user.
+
+For a development scratch org using source, deploy `sfdx-source/base` first
+and then `sfdx-source/unpackaged`. Follow the
+[persona bootstrap](installation.md) before running cross-owner writes.
+
 ## Changing metadata
 
 - Regenerate `contract.json` with `npm run contract:generate` after changing
@@ -137,6 +239,12 @@ org. See [org evidence](evidence/README.md) for package verification commands.
   `ISBLANK(<field>)` validation rule. Every layout needs
   a System Information section with `CreatedById` and `LastModifiedById`. See
   [object model](object-model.md#using-the-warden-base-app).
+- The same test file also couples metadata to this doc. The Component and
+  Grant Type fields must list the same four values in the same order. The
+  Item Action field values must match the rows of the
+  [Action table](#reconciliation-item-vocabulary) in the same order. Keep one
+  row per value, with letters only in the value, and keep a blank line after
+  the table. Update the table in the same change as the field.
 - The same test file fails when a base file names an extension-only API name.
   It also checks that fields marked Required on layouts are required in
   metadata or by such a validation rule, that no User lookup uses Restrict or

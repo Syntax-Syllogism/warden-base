@@ -1,0 +1,13 @@
+{
+  "phase": "run",
+  "name": "PackageInstallError",
+  "message": "Encountered errors installing the package! Installation errors: \n1) CustomField(wdn_Reconciliation_Item__c.wdn_Category__c) Unsupported custom field type conversion attempted., Details: wdn_Reconciliation_Item__c.wdn_Category__c: Unsupported custom field type conversion attempted.",
+  "command": [
+    "package",
+    "install",
+    "--package"
+  ],
+  "detail": {
+    "stderr": " ›   Warning: @syntax-syllogism/warden is a linked ESM module and cannot be \n ›   auto-transpiled. Existing compiled source will be used instead.\n ›   Warning: @salesforce/cli update available from \u001b[92m2.147.7\u001b[39m to \u001b[92m2.160.6\u001b[39m.\n"
+  }
+}

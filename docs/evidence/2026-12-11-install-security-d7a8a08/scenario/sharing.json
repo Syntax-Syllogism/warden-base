@@ -1,0 +1,112 @@
+{
+  "models": [
+    {
+      "attributes": {
+        "type": "EntityDefinition",
+        "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/01IEm00000CgAwv"
+      },
+      "QualifiedApiName": "wdn_Persona_Assignment__c",
+      "InternalSharingModel": "Private"
+    },
+    {
+      "attributes": {
+        "type": "EntityDefinition",
+        "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/01IEm00000CgAwx"
+      },
+      "QualifiedApiName": "wdn_Persona__c",
+      "InternalSharingModel": "Private"
+    },
+    {
+      "attributes": {
+        "type": "EntityDefinition",
+        "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/01IEm00000CgAwy"
+      },
+      "QualifiedApiName": "wdn_Provisioned_Grant__c",
+      "InternalSharingModel": "Private"
+    },
+    {
+      "attributes": {
+        "type": "EntityDefinition",
+        "url": "/services/data/v68.0/tooling/sobjects/EntityDefinition/01IEm00000CgAx0"
+      },
+      "QualifiedApiName": "wdn_Reconciliation_Run__c",
+      "InternalSharingModel": "Private"
+    }
+  ],
+  "groups": [
+    {
+      "attributes": {
+        "type": "Group",
+        "url": "/services/data/v68.0/sobjects/Group/00GEm00000Kb2DpMAJ"
+      },
+      "DeveloperName": "wdn_ReadOnly",
+      "DoesIncludeBosses": false
+    },
+    {
+      "attributes": {
+        "type": "Group",
+        "url": "/services/data/v68.0/sobjects/Group/00GEm00000Kb2DqMAJ"
+      },
+      "DeveloperName": "wdn_ReadWrite",
+      "DoesIncludeBosses": false
+    }
+  ],
+  "rules": {
+    "wdn_Persona__c": [
+      {
+        "name": "wdn_ReadWrite_To_ReadOnly",
+        "access": "Read",
+        "from": "wdn_ReadWrite",
+        "to": "wdn_ReadOnly"
+      },
+      {
+        "name": "wdn_ReadWrite_To_ReadWrite",
+        "access": "Edit",
+        "from": "wdn_ReadWrite",
+        "to": "wdn_ReadWrite"
+      }
+    ],
+    "wdn_Persona_Assignment__c": [
+      {
+        "name": "wdn_ReadWrite_To_ReadOnly",
+        "access": "Read",
+        "from": "wdn_ReadWrite",
+        "to": "wdn_ReadOnly"
+      },
+      {
+        "name": "wdn_ReadWrite_To_ReadWrite",
+        "access": "Edit",
+        "from": "wdn_ReadWrite",
+        "to": "wdn_ReadWrite"
+      }
+    ],
+    "wdn_Provisioned_Grant__c": [
+      {
+        "name": "wdn_ReadWrite_To_ReadOnly",
+        "access": "Read",
+        "from": "wdn_ReadWrite",
+        "to": "wdn_ReadOnly"
+      },
+      {
+        "name": "wdn_ReadWrite_To_ReadWrite",
+        "access": "Edit",
+        "from": "wdn_ReadWrite",
+        "to": "wdn_ReadWrite"
+      }
+    ],
+    "wdn_Reconciliation_Run__c": [
+      {
+        "name": "wdn_ReadWrite_To_ReadOnly",
+        "access": "Read",
+        "from": "wdn_ReadWrite",
+        "to": "wdn_ReadOnly"
+      },
+      {
+        "name": "wdn_ReadWrite_To_ReadWrite",
+        "access": "Edit",
+        "from": "wdn_ReadWrite",
+        "to": "wdn_ReadWrite"
+      }
+    ]
+  }
+}

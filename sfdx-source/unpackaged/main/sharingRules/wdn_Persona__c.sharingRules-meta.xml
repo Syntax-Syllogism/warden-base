@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>wdn_ReadWrite_To_ReadOnly</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Warden Read/Write records to Read Only</label>
+        <sharedTo><group>wdn_ReadOnly</group></sharedTo>
+        <sharedFrom><group>wdn_ReadWrite</group></sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>wdn_ReadWrite_To_ReadWrite</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Warden Read/Write records to Read/Write</label>
+        <sharedTo><group>wdn_ReadWrite</group></sharedTo>
+        <sharedFrom><group>wdn_ReadWrite</group></sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

@@ -6,6 +6,16 @@
     </applicationVisibilities>
     <fieldPermissions>
         <editable>false</editable>
+        <field>wdn_Persona_Component__c.wdn_Component_Key__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>wdn_Persona_Assignment__c.wdn_Assignment_Key__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>wdn_Persona_Assignment__c.wdn_Revoked_By_Run__c</field>
         <readable>true</readable>
     </fieldPermissions>

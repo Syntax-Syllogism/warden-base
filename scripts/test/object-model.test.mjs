@@ -6,8 +6,8 @@ import { generateContract, metadataRoot, objectRoot, permissionRoot, readMetadat
 
 const expectedFields = {
   wdn_Persona__c: 'Api_Name Active',
-  wdn_Persona_Component__c: 'Persona Type Reference',
-  wdn_Persona_Assignment__c: 'User Persona Status Revoked_On Revoked_By Revoked_By_Run',
+  wdn_Persona_Component__c: 'Persona Type Reference Component_Key',
+  wdn_Persona_Assignment__c: 'User Persona Status Revoked_On Revoked_By Revoked_By_Run Assignment_Key',
   wdn_Provisioned_Grant__c:
     'User Type Target_Id Target_Label Granted_On Granted_By_Run Revoked_On Revoked_By_Run Persona_Assignment Persona',
   wdn_Reconciliation_Run__c:
@@ -68,6 +68,134 @@ test('the checked-in contract describes the six base objects and their fields', 
   assert(itemStatuses.includes('Kept') && itemStatuses.includes('Skipped'));
 });
 
+test('Component and Grant have the same restricted target types', async () => {
+  const { objects } = await generateContract();
+  const types = ['Permission Set', 'Permission Set Group', 'Public Group', 'Queue'];
+  for (const object of ['wdn_Persona_Component__c', 'wdn_Provisioned_Grant__c']) {
+    const metadata = await readMetadata(
+      join(objectRoot, object, 'fields', 'wdn_Type__c.field-meta.xml'),
+      'CustomField',
+    );
+    assert.deepEqual(metadata.valueSet[0].restricted, ['true'], object);
+    assert.deepEqual(objects[object].fields.wdn_Type__c, { type: 'Picklist', required: true, values: types }, object);
+  }
+});
+
+test('standalone objects share group-owned records through unpackaged owner rules', async () => {
+  const project = JSON.parse(readFileSync(new URL('../../sfdx-project.json', import.meta.url), 'utf8'));
+  const unpackaged = 'sfdx-source/unpackaged';
+  assert.deepEqual(
+    project.packageDirectories.find(({ path }) => path === unpackaged),
+    {
+      path: unpackaged,
+      default: false,
+    },
+  );
+  const writers = 'wdn_ReadWrite';
+  const readers = 'wdn_ReadOnly';
+  for (const group of [writers, readers]) {
+    const metadata = await readMetadata(join(metadataRoot, 'groups', `${group}.group-meta.xml`), 'Group');
+    assert.deepEqual(metadata.doesIncludeBosses, ['false']);
+  }
+  assert.equal(existsSync(join(metadataRoot, 'sharingRules')), false);
+  for (const object of Object.keys(expectedFields)) {
+    const metadata = await readMetadata(join(objectRoot, object, `${object}.object-meta.xml`), 'CustomObject');
+    const child = ['wdn_Reconciliation_Item__c', 'wdn_Persona_Component__c'].includes(object);
+    assert.deepEqual(metadata.sharingModel, [child ? 'ControlledByParent' : 'Private'], object);
+    assert.ok(!metadata.externalSharingModel || metadata.externalSharingModel[0] === metadata.sharingModel[0]);
+    const path = new URL(`../../${unpackaged}/main/sharingRules/${object}.sharingRules-meta.xml`, import.meta.url);
+    if (child) {
+      assert.equal(existsSync(path), false);
+      continue;
+    }
+    const rules = await readMetadata(path, 'SharingRules');
+    assert.equal(rules.sharingCriteriaRules, undefined);
+    assert.deepEqual(
+      rules.sharingOwnerRules.map((rule) => [
+        rule.fullName[0],
+        rule.sharedFrom[0].group[0],
+        rule.sharedTo[0].group[0],
+        rule.accessLevel[0],
+      ]),
+      [
+        ['wdn_ReadWrite_To_ReadOnly', writers, readers, 'Read'],
+        ['wdn_ReadWrite_To_ReadWrite', writers, writers, 'Edit'],
+      ],
+      object,
+    );
+  }
+  const { personas } = JSON.parse(
+    readFileSync(new URL('../../personas/warden-base.personas.json', import.meta.url), 'utf8'),
+  );
+  const expected = {
+    warden_operator: ['wdn_Integration', writers],
+    warden_publisher: ['wdn_Persona_Publisher', writers],
+    warden_viewer: ['wdn_Base_Viewer', readers],
+    warden_ledger_maintenance: ['wdn_Ledger_Maintenance', writers],
+  };
+  assert.deepEqual(Object.keys(personas).sort(), Object.keys(expected).sort());
+  for (const [persona, [permissionSet, group]] of Object.entries(expected)) {
+    assert.deepEqual(personas[persona], {
+      permissionSetMode: 'additive',
+      permissionSets: [permissionSet],
+      publicGroupMode: 'additive',
+      publicGroups: [group],
+    });
+  }
+});
+
+test('Item Category is restricted and Action is unrestricted, with documented values', async () => {
+  const { objects } = await generateContract();
+  const object = 'wdn_Reconciliation_Item__c';
+  const fields = objects[object].fields;
+  for (const [field, restricted] of [
+    ['wdn_Category__c', 'true'],
+    ['wdn_Action__c', 'false'],
+  ]) {
+    const metadata = await readMetadata(join(objectRoot, object, 'fields', field + '.field-meta.xml'), 'CustomField');
+    assert.deepEqual(metadata.valueSet[0].restricted, [restricted], field);
+    assert.equal(fields[field].type, 'Picklist', field);
+  }
+  const categories = [
+    'Permission Set',
+    'Permission Set Group',
+    'Public Group',
+    'Queue',
+    'User',
+    'Related',
+    'Persona Assignment',
+    'Permission Set License',
+  ];
+  assert.deepEqual(fields.wdn_Category__c.values, categories);
+  const development = readFileSync(new URL('../../docs/development.md', import.meta.url), 'utf8');
+  const categoryTable = development.split('| Category ', 2)[1]?.split('\n\n', 1)[0] ?? '';
+  const documentedCategories = Array.from(categoryTable.matchAll(/^\| `([A-Za-z ]+)` +\|/gm), ([, value]) => value);
+  assert.deepEqual(documentedCategories, categories);
+  const actionTable = development.split('| Action ', 2)[1]?.split('\n\n', 1)[0] ?? '';
+  const documentedActions = Array.from(actionTable.matchAll(/^\| `([A-Za-z]+)` +\|/gm), ([, value]) => value);
+  assert.deepEqual(fields.wdn_Action__c.values, documentedActions);
+  assert.equal(new Set(documentedActions).size, documentedActions.length);
+  for (const action of ['assignedPermissionSet', 'related', 'wouldAssign', 'Freeze', 'revokeAssignment']) {
+    assert(documentedActions.includes(action), action);
+  }
+});
+
+test('the Run count validation is active for each snapshot field', async () => {
+  const path = join(
+    objectRoot,
+    'wdn_Reconciliation_Run__c',
+    'validationRules',
+    'wdn_Counts_Non_Negative.validationRule-meta.xml',
+  );
+  const rule = await readMetadata(path, 'ValidationRule');
+  assert.deepEqual(rule.active, ['true']);
+  const conditions = ['Planned', 'Applied', 'Error', 'Unmanaged'].map((count) => {
+    const field = `wdn_${count}_Count__c`;
+    return `AND(NOT(ISBLANK(${field})),${field}<0)`;
+  });
+  assert.equal(rule.errorConditionFormula[0].replace(/\s+/g, ''), `OR(${conditions.join(',')})`);
+});
+
 test('base source contains no extension-only names', () => {
   const extensionOnly =
     /\bwdn_(?:Description__c|Requestable__c|Approver_Group__c|Approve_In_Order__c|Resolved_Id__c|Resolution_Status__c|Access_Request\w*|Source__c|Justification__c|Last_Reconciled__c|Provenance__c|Applied_On__c|Backfill_Count__c|Bookkeeping_Status__c|Last_Error__c|Freeze__c|Deactivate__c|Revoke_Kind__c|Record_Id__c|Request_Decision\w*|Persona_Approval_Stage\w*|ReconcilerService|PersonaComponentTriggerHandler|AppFactory|Admin)\b/;
@@ -98,6 +226,44 @@ test('shipped permission sets do not enable broad system permissions', async () 
       const enabled = permission.enabled[0] === 'true' || permission.enabled[0] === '1';
       assert(!(enabled && broadPermissions.has(name)), `${entry.name} enables ${name}`);
     }
+  }
+});
+
+test('persona business keys are case-insensitive unique external IDs exposed read-only', async () => {
+  const { objects, permissionSets } = await generateContract();
+  for (const [object, field] of [
+    ['wdn_Persona_Assignment__c', 'wdn_Assignment_Key__c'],
+    ['wdn_Persona_Component__c', 'wdn_Component_Key__c'],
+  ]) {
+    const metadata = await readMetadata(join(objectRoot, object, 'fields', field + '.field-meta.xml'), 'CustomField');
+    assert.deepEqual(metadata.type, ['Text']);
+    assert.deepEqual(metadata.length, ['255']);
+    assert.deepEqual(metadata.unique, ['true']);
+    assert.deepEqual(metadata.externalId, ['true']);
+    assert.deepEqual(metadata.caseSensitive, ['false']);
+    assert.deepEqual(metadata.required, ['false']);
+    assert.equal(objects[object].fields[field].readOnly, true);
+
+    for (const [name, access] of Object.entries(permissionSets)) {
+      const permissions = await readMetadata(join(permissionRoot, name + '.permissionset-meta.xml'), 'PermissionSet');
+      const grants = (permissions.fieldPermissions ?? []).filter(({ field: [path] }) => path === `${object}.${field}`);
+      assert.equal(grants.length, access[object]?.includes('R') ? 1 : 0, name);
+      for (const grant of grants) {
+        assert.deepEqual(grant.editable, ['false'], name);
+        assert.deepEqual(grant.readable, ['true'], name);
+      }
+    }
+
+    const layout = join(
+      metadataRoot,
+      'ui/layouts',
+      `${object}-Persona ${object === 'wdn_Persona_Assignment__c' ? 'Assignment' : 'Component'} Layout.layout-meta.xml`,
+    );
+    const { layoutSections } = await readMetadata(layout, 'Layout');
+    const items = layoutSections.flatMap((section) =>
+      section.layoutColumns.flatMap((column) => column.layoutItems ?? []),
+    );
+    assert.deepEqual(items.find((item) => item.field?.[0] === field)?.behavior, ['Readonly']);
   }
 });
 

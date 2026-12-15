@@ -1,0 +1,325 @@
+[
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlLIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+      },
+      "Name": "wdn_Base_Viewer"
+    },
+    "SobjectType": "wdn_Persona_Assignment__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": false,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlMIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+      },
+      "Name": "wdn_Base_Viewer"
+    },
+    "SobjectType": "wdn_Persona_Component__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": false,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlNIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+      },
+      "Name": "wdn_Base_Viewer"
+    },
+    "SobjectType": "wdn_Persona__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": false,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlOIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+      },
+      "Name": "wdn_Base_Viewer"
+    },
+    "SobjectType": "wdn_Provisioned_Grant__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": false,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlPIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+      },
+      "Name": "wdn_Base_Viewer"
+    },
+    "SobjectType": "wdn_Reconciliation_Item__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": false,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlQIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpEzOAJ"
+      },
+      "Name": "wdn_Base_Viewer"
+    },
+    "SobjectType": "wdn_Reconciliation_Run__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": false,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlRIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+      },
+      "Name": "wdn_Integration"
+    },
+    "SobjectType": "wdn_Persona_Assignment__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlSIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+      },
+      "Name": "wdn_Integration"
+    },
+    "SobjectType": "wdn_Persona_Component__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": false,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlTIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+      },
+      "Name": "wdn_Integration"
+    },
+    "SobjectType": "wdn_Persona__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": false,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlUIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+      },
+      "Name": "wdn_Integration"
+    },
+    "SobjectType": "wdn_Provisioned_Grant__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlVIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+      },
+      "Name": "wdn_Integration"
+    },
+    "SobjectType": "wdn_Reconciliation_Item__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlWIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF0OAJ"
+      },
+      "Name": "wdn_Integration"
+    },
+    "SobjectType": "wdn_Reconciliation_Run__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlXIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF1OAJ"
+      },
+      "Name": "wdn_Ledger_Maintenance"
+    },
+    "SobjectType": "wdn_Provisioned_Grant__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": true,
+    "PermissionsViewAllRecords": true,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlYIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF1OAJ"
+      },
+      "Name": "wdn_Ledger_Maintenance"
+    },
+    "SobjectType": "wdn_Reconciliation_Item__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": true,
+    "PermissionsViewAllRecords": true,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlZIAW"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF1OAJ"
+      },
+      "Name": "wdn_Ledger_Maintenance"
+    },
+    "SobjectType": "wdn_Reconciliation_Run__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": true,
+    "PermissionsViewAllRecords": true,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlaIAG"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF2OAJ"
+      },
+      "Name": "wdn_Persona_Publisher"
+    },
+    "SobjectType": "wdn_Persona_Component__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": true,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  },
+  {
+    "attributes": {
+      "type": "ObjectPermissions",
+      "url": "/services/data/v68.0/sobjects/ObjectPermissions/110O800005qLXlbIAG"
+    },
+    "Parent": {
+      "attributes": {
+        "type": "PermissionSet",
+        "url": "/services/data/v68.0/sobjects/PermissionSet/0PSO800000FkpF2OAJ"
+      },
+      "Name": "wdn_Persona_Publisher"
+    },
+    "SobjectType": "wdn_Persona__c",
+    "PermissionsRead": true,
+    "PermissionsEdit": true,
+    "PermissionsDelete": false,
+    "PermissionsViewAllRecords": false,
+    "PermissionsModifyAllRecords": false
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "personas": {
+    "warden_operator": {
+      "permissionSetMode": "additive",
+      "permissionSets": ["wdn_Integration"],
+      "publicGroupMode": "additive",
+      "publicGroups": ["wdn_ReadWrite"]
+    },
+    "warden_publisher": {
+      "permissionSetMode": "additive",
+      "permissionSets": ["wdn_Persona_Publisher"],
+      "publicGroupMode": "additive",
+      "publicGroups": ["wdn_ReadWrite"]
+    },
+    "warden_viewer": {
+      "permissionSetMode": "additive",
+      "permissionSets": ["wdn_Base_Viewer"],
+      "publicGroupMode": "additive",
+      "publicGroups": ["wdn_ReadOnly"]
+    },
+    "warden_ledger_maintenance": {
+      "permissionSetMode": "additive",
+      "permissionSets": ["wdn_Ledger_Maintenance"],
+      "publicGroupMode": "additive",
+      "publicGroups": ["wdn_ReadWrite"]
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ledger-lifecycle",
+  "startedAt": "2026-12-10T17:55:29.539Z",
+  "finishedAt": "2026-12-10T18:06:40.497Z",
+  "commit": "29b9a27c6ed4a490dabcebfffa9b061fdebdc301",
+  "dirty": false,
+  "outcome": "passed",
+  "checks": [
+    {
+      "name": "Installed warden-base version is 04tfj000000r67JAAQ",
+      "outcome": "passed",
+      "detail": "0.1.5.1 (04tfj000000r67JAAQ)"
+    },
+    {
+      "name": "Ordinary Grant edit blocked",
+      "outcome": "passed",
+      "detail": "Warden operational records can only be changed with the Ledger Maintenance permission."
+    },
+    {
+      "name": "Grant delete blocked",
+      "outcome": "passed",
+      "detail": "Warden operational records can only be changed with the Ledger Maintenance permission."
+    },
+    {
+      "name": "Run delete blocked",
+      "outcome": "passed",
+      "detail": "Warden operational records can only be changed with the Ledger Maintenance permission."
+    },
+    {
+      "name": "Item delete blocked",
+      "outcome": "passed",
+      "detail": "Warden operational records can only be changed with the Ledger Maintenance permission."
+    },
+    {
+      "name": "First two-field revocation stamp accepted",
+      "outcome": "passed"
+    },
+    {
+      "name": "Run and Item field updates accepted",
+      "outcome": "passed"
+    },
+    {
+      "name": "Second revocation stamp blocked",
+      "outcome": "passed",
+      "detail": "Warden operational records can only be changed with the Ledger Maintenance permission."
+    },
+    {
+      "name": "Clearing the revocation stamp blocked",
+      "outcome": "passed",
+      "detail": "Warden operational records can only be changed with the Ledger Maintenance permission."
+    },
+    {
+      "name": "Non-admin Ledger Maintenance user purged Grant and Run",
+      "outcome": "passed"
+    },
+    {
+      "name": "Run purge cascaded to its master-detail Item",
+      "outcome": "passed"
+    },
+    {
+      "name": "AdminsOnly System Administrator bypasses the ledger guard",
+      "outcome": "passed"
+    },
+    {
+      "name": "Run and Item remain before uninstall",
+      "outcome": "passed"
+    },
+    {
+      "name": "Uninstall removed the package and its populated Run object",
+      "outcome": "passed"
+    }
+  ],
+  "artifacts": [
+    "scenario/installed.json",
+    "scenario/ledger.json",
+    "scenario/uninstall.json",
+    "scenario/sf-calls.json"
+  ],
+  "project": "warden-base",
+  "packageId": "04tfj000000r67JAAQ",
+  "package": {
+    "name": "warden-base",
+    "version": "0.1.5.1"
+  },
+  "securityType": "AdminsOnly",
+  "org": {
+    "type": "scratch",
+    "edition": "Developer Edition",
+    "apiVersion": "67.0",
+    "instanceUrl": "https://flow-drive-7945-dev-ed.scratch.my.salesforce.com"
+  },
+  "identities": [
+    {
+      "key": "base-integration",
+      "profile": "Standard Platform User",
+      "license": "Salesforce Platform",
+      "permissionSets": []
+    }
+  ],
+  "metrics": {
+    "userLicenses": [
+      {
+        "Name": "Salesforce",
+        "TotalLicenses": 2,
+        "UsedLicenses": 1
+      },
+      {
+        "Name": "Salesforce Platform",
+        "TotalLicenses": 3,
+        "UsedLicenses": 0
+      }
+    ],
+    "publisherIdentity": null
+  },
+  "kind": "harness"
+}

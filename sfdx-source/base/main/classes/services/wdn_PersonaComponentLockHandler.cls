@@ -3,6 +3,25 @@
  */
 public without sharing class wdn_PersonaComponentLockHandler {
   /**
+   * Maintains component keys before locking the affected personas.
+   * @param rows Incoming components
+   * @param oldRows Components before delete
+   * @param operation The before-trigger operation
+   */
+  public static void beforeChange(
+    List<wdn_Persona_Component__c> rows,
+    List<wdn_Persona_Component__c> oldRows,
+    System.TriggerOperation operation
+  ) {
+    if (operation == System.TriggerOperation.BEFORE_DELETE) {
+      lockParents(oldRows);
+      return;
+    }
+    wdn_BusinessKeyHandler.componentKeys(rows);
+    lockParents(rows);
+  }
+
+  /**
    * Locks the parent personas for a batch of component changes.
    * @param components Incoming components, or the old records on delete
    */

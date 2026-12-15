@@ -3,6 +3,51 @@
     <description>Assignment category affected by the item.</description>
     <fullName>wdn_Category__c</fullName>
     <label>Category</label>
-    <length>80</length>
-    <type>Text</type>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Permission Set</fullName>
+                <default>false</default>
+                <label>Permission Set</label>
+            </value>
+            <value>
+                <fullName>Permission Set Group</fullName>
+                <default>false</default>
+                <label>Permission Set Group</label>
+            </value>
+            <value>
+                <fullName>Public Group</fullName>
+                <default>false</default>
+                <label>Public Group</label>
+            </value>
+            <value>
+                <fullName>Queue</fullName>
+                <default>false</default>
+                <label>Queue</label>
+            </value>
+            <value>
+                <fullName>User</fullName>
+                <default>false</default>
+                <label>User</label>
+            </value>
+            <value>
+                <fullName>Related</fullName>
+                <default>false</default>
+                <label>Related</label>
+            </value>
+            <value>
+                <fullName>Persona Assignment</fullName>
+                <default>false</default>
+                <label>Persona Assignment</label>
+            </value>
+            <value>
+                <fullName>Permission Set License</fullName>
+                <default>false</default>
+                <label>Permission Set License</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
 </CustomField>

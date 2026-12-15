@@ -6,6 +6,9 @@ custom fields and master-detail relationships with `required: true`. It also lis
 object-level CRUD grants of the four permission sets. The version comes from
 `versionNumber` in `sfdx-project.json`, without the fourth build segment.
 
+The trigger-maintained assignment and component external IDs are informational
+and marked `readOnly: true`. Omit them from write payloads.
+
 Run `npm run contract:generate` after changing metadata or its package version.
 `npm run contract:check` verifies that the generated file matches the metadata.
 `npm test` runs the same check, so a stale file fails the gate. Each GitHub

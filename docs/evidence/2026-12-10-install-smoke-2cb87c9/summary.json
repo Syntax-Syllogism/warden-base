@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "scenario": "install-smoke",
+  "startedAt": "2026-12-10T17:41:34.418Z",
+  "finishedAt": "2026-12-10T17:48:22.047Z",
+  "commit": "2cb87c9b6134a73ec531aa5b3ae65c0d019baaae",
+  "dirty": false,
+  "outcome": "passed",
+  "checks": [
+    {
+      "name": "Installed warden-base version is 04tfj000000r67JAAQ",
+      "outcome": "passed",
+      "detail": "0.1.5.1 (04tfj000000r67JAAQ)"
+    },
+    {
+      "name": "All four packaged permission sets exist",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Ledger Maintenance custom permission exists",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke: publisher upserted persona and inserted two components",
+      "outcome": "passed"
+    },
+    {
+      "name": "Publisher duplicate component insert blocked",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke: publisher denied Grant create access",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke: integration inserted Run, Item and Grant and revoked the assignment",
+      "outcome": "passed"
+    },
+    {
+      "name": "Integration duplicate assignment insert blocked",
+      "outcome": "passed"
+    },
+    {
+      "name": "Integration reactivated the revoked assignment with the same ID and key",
+      "outcome": "passed"
+    },
+    {
+      "name": "smoke: integration Run delete blocked by ledger guard",
+      "outcome": "passed",
+      "detail": "Warden operational records can only be changed with the Ledger Maintenance permission."
+    },
+    {
+      "name": "Subscriber schema matches contract.json",
+      "outcome": "passed",
+      "detail": "0 differences"
+    }
+  ],
+  "artifacts": [
+    "scenario/installed.json",
+    "scenario/smoke.json",
+    "scenario/contract-diff.json",
+    "scenario/sf-calls.json"
+  ],
+  "project": "warden-base",
+  "packageId": "04tfj000000r67JAAQ",
+  "package": {
+    "name": "warden-base",
+    "version": "0.1.5.1"
+  },
+  "securityType": "AdminsOnly",
+  "org": {
+    "type": "scratch",
+    "edition": "Developer Edition",
+    "apiVersion": "67.0",
+    "instanceUrl": "https://app-fun-45962-dev-ed.scratch.my.salesforce.com"
+  },
+  "identities": [
+    {
+      "key": "base-integration",
+      "profile": "Standard Platform User",
+      "license": "Salesforce Platform",
+      "permissionSets": []
+    },
+    {
+      "key": "base-publisher",
+      "profile": "Standard Platform User",
+      "license": "Salesforce Platform",
+      "permissionSets": []
+    }
+  ],
+  "metrics": {
+    "userLicenses": [
+      {
+        "Name": "Salesforce",
+        "TotalLicenses": 2,
+        "UsedLicenses": 1
+      },
+      {
+        "Name": "Salesforce Platform",
+        "TotalLicenses": 3,
+        "UsedLicenses": 0
+      }
+    ],
+    "publisherIdentity": "base-publisher"
+  },
+  "kind": "harness"
+}

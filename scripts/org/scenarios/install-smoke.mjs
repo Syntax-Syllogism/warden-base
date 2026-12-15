@@ -1,5 +1,13 @@
-import { smokeWrites, testIdentities } from '../lib/fixtures.mjs';
+import { INTEGRATION_KEY, PUBLISHER_KEY, smokeWrites, testIdentities } from '../lib/fixtures.mjs';
 import { BASE_PERMISSION_SETS, MAINTENANCE } from '../lib/permissions.mjs';
+import { bootstrapPersonas, deploySharingRules } from '../lib/sharing.mjs';
+
+export async function prepareSmokeSharing(ctx) {
+  await deploySharingRules(ctx);
+  const identities = { [INTEGRATION_KEY]: 'warden_operator' };
+  if (ctx.user(PUBLISHER_KEY)) identities[PUBLISHER_KEY] = 'warden_publisher';
+  bootstrapPersonas(ctx, identities);
+}
 
 export default {
   name: 'install-smoke',
@@ -21,8 +29,9 @@ export default {
     ctx.check('Ledger Maintenance custom permission exists', custom.length === 1);
     return missing.length === 0 && custom.length === 1;
   },
-  run(ctx) {
-    smokeWrites(ctx);
+  async run(ctx) {
+    await prepareSmokeSharing(ctx);
+    await smokeWrites(ctx, 'smoke', { checkBusinessKeys: true, shared: true });
   },
   verify: (ctx) => ctx.contractCheck(),
 };

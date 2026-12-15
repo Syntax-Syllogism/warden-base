@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "scenario": "install-security",
+  "startedAt": "2026-12-10T18:06:42.277Z",
+  "finishedAt": "2026-12-10T18:09:19.308Z",
+  "commit": "6d7cb0680b501fcc817ece92626613277f1c760d",
+  "dirty": false,
+  "outcome": "passed",
+  "checks": [
+    {
+      "name": "Installed warden-base version is 04tfj000000r67JAAQ",
+      "outcome": "passed",
+      "detail": "0.1.5.1 (04tfj000000r67JAAQ)"
+    },
+    {
+      "name": "Scratch org profile inventory is available",
+      "outcome": "passed"
+    },
+    {
+      "name": "AdminsOnly Ledger Maintenance profile grants match",
+      "outcome": "passed",
+      "detail": "{\"missing\":[],\"unexpected\":[]}"
+    }
+  ],
+  "artifacts": [
+    "scenario/installed.json",
+    "scenario/custom-permission-grants.json",
+    "scenario/object-permissions.json",
+    "scenario/profiles.json",
+    "scenario/sf-calls.json"
+  ],
+  "project": "warden-base",
+  "packageId": "04tfj000000r67JAAQ",
+  "package": {
+    "name": "warden-base",
+    "version": "0.1.5.1"
+  },
+  "securityType": "AdminsOnly",
+  "org": {
+    "type": "scratch",
+    "edition": "Developer Edition",
+    "apiVersion": "67.0",
+    "instanceUrl": "https://agility-customization-6294-dev-ed.scratch.my.salesforce.com"
+  },
+  "identities": [],
+  "metrics": {
+    "profiles": 38,
+    "profilesWithLedgerMaintenance": 1
+  },
+  "kind": "harness"
+}

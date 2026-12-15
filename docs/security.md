@@ -11,6 +11,11 @@ permission sets.
 | `wdn_Base_Viewer`        | Read all six objects through normal record sharing. Includes access to the Warden Base app and tabs.                                                                       |
 | `wdn_Ledger_Maintenance` | Correct grants and purge grants, runs and items. Includes View All on those three objects and the custom permission needed to bypass the record guard. Assign temporarily. |
 
+No shipped set can edit the business key fields. `wdn_Base_Viewer` and
+`wdn_Integration` read both keys, and `wdn_Persona_Publisher` reads the
+component key. The triggers set the keys. See
+[persona business keys](development.md#persona-business-keys).
+
 ## Administrators and the ledger guard
 
 Installing Warden Base with `AdminsOnly` grants the Ledger Maintenance custom
@@ -36,6 +41,47 @@ lookup restrictions still apply.
 These sets control access to Warden records. The acting Salesforce user also
 needs the Salesforce permissions for any grants the CLI will manage, such as
 permission-set assignments or group membership.
+
+## Sharing model
+
+| Object                       | Internal default     |
+| ---------------------------- | -------------------- |
+| `wdn_Persona__c`             | `Private`            |
+| `wdn_Persona_Component__c`   | `ControlledByParent` |
+| `wdn_Persona_Assignment__c`  | `Private`            |
+| `wdn_Provisioned_Grant__c`   | `Private`            |
+| `wdn_Reconciliation_Run__c`  | `Private`            |
+| `wdn_Reconciliation_Item__c` | `ControlledByParent` |
+
+The four standalone objects default to Private for external access. Components
+and Items inherit access from their parent Persona or Run. See the
+[object model](object-model.md) for relationships and integrity rules.
+
+Each standalone object has two owner-based rules. Both use `wdn_ReadWrite` as
+the source group and share its members' records as follows.
+
+| Target group    | Record access |
+| --------------- | ------------- |
+| `wdn_ReadWrite` | Read/Write    |
+| `wdn_ReadOnly`  | Read Only     |
+
+Permission sets still supply object access and field-level security (FLS).
+To edit another member's record through normal sharing, a user needs both
+`wdn_ReadWrite` membership and Edit on the object and fields. Read-only users
+need `wdn_ReadOnly` and a set such as `wdn_Base_Viewer`. The Integration set
+has no Delete on Grants, Runs or Items. The ledger guard still applies.
+Manage shared access through the groups and keep the defaults Private.
+
+Only records owned by `wdn_ReadWrite` members qualify for these rules. Add
+the bootstrap administrator, provisioning user, and scheduler users to
+`wdn_ReadWrite` before they create Warden records. When removing a member,
+transfer their records to another member to preserve access. Salesforce
+administrative access such as View All Data still applies.
+
+The package installs both groups. Deploy the rules from
+`sfdx-source/unpackaged` and provision members using the shipped personas.
+Second-generation packaging omits sharing rules and subscriber memberships.
+See the [installation steps](installation.md).
 
 ## Broad permissions
 

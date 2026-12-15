@@ -20,7 +20,7 @@ private class wdn_PersonaComponentTriggerTest {
           new wdn_Persona_Component__c(
             wdn_Persona__c = personas[Math.mod(i, personas.size())].Id,
             wdn_Type__c = 'Permission Set',
-            wdn_Reference__c = 'Original'
+            wdn_Reference__c = 'Original ' + i
           )
         );
       }
@@ -35,7 +35,7 @@ private class wdn_PersonaComponentTriggerTest {
 
       insert as system components;
       for (wdn_Persona_Component__c component : components) {
-        component.wdn_Reference__c = 'Changed';
+        component.wdn_Reference__c += ' Changed';
       }
       update as system components;
       Set<Id> componentIds =
@@ -45,7 +45,7 @@ private class wdn_PersonaComponentTriggerTest {
         [
           SELECT COUNT()
           FROM wdn_Persona_Component__c
-          WHERE Id IN :componentIds AND wdn_Reference__c = 'Changed'
+          WHERE Id IN :componentIds AND wdn_Reference__c LIKE '% Changed'
           WITH SYSTEM_MODE
         ]
       );

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>wdn_Counts_Non_Negative</fullName>
+    <active>true</active>
+    <description>Run count snapshots must be blank or non-negative.</description>
+    <errorConditionFormula>OR(
+    AND(NOT(ISBLANK(wdn_Planned_Count__c)), wdn_Planned_Count__c &lt; 0),
+    AND(NOT(ISBLANK(wdn_Applied_Count__c)), wdn_Applied_Count__c &lt; 0),
+    AND(NOT(ISBLANK(wdn_Error_Count__c)), wdn_Error_Count__c &lt; 0),
+    AND(NOT(ISBLANK(wdn_Unmanaged_Count__c)), wdn_Unmanaged_Count__c &lt; 0)
+)</errorConditionFormula>
+    <errorMessage>Run counts must be blank or non-negative.</errorMessage>
+</ValidationRule>

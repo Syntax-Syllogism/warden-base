@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "scenario": "install-security",
+  "startedAt": "2026-12-11T05:28:20.708Z",
+  "finishedAt": "2026-12-11T05:31:05.814Z",
+  "commit": "9dfc1b17e8dff37cef64652be3c309c40b70299f",
+  "dirty": false,
+  "outcome": "passed",
+  "checks": [
+    {
+      "name": "Installed warden-base version is 04tfj000000rPebAAE",
+      "outcome": "passed",
+      "detail": "0.1.5.2 (04tfj000000rPebAAE)"
+    },
+    {
+      "name": "wdn_Persona__c internal sharing model is Private",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Persona_Assignment__c internal sharing model is Private",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Provisioned_Grant__c internal sharing model is Private",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Reconciliation_Run__c internal sharing model is Private",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_ReadWrite exists with hierarchy access disabled",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_ReadOnly exists with hierarchy access disabled",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Persona__c shares wdn_ReadWrite records with wdn_ReadWrite at Edit",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Persona__c shares wdn_ReadWrite records with wdn_ReadOnly at Read",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Persona_Assignment__c shares wdn_ReadWrite records with wdn_ReadWrite at Edit",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Persona_Assignment__c shares wdn_ReadWrite records with wdn_ReadOnly at Read",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Provisioned_Grant__c shares wdn_ReadWrite records with wdn_ReadWrite at Edit",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Provisioned_Grant__c shares wdn_ReadWrite records with wdn_ReadOnly at Read",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Reconciliation_Run__c shares wdn_ReadWrite records with wdn_ReadWrite at Edit",
+      "outcome": "passed"
+    },
+    {
+      "name": "wdn_Reconciliation_Run__c shares wdn_ReadWrite records with wdn_ReadOnly at Read",
+      "outcome": "passed"
+    },
+    {
+      "name": "Base Viewer can read all six object types with no Edit",
+      "outcome": "passed"
+    },
+    {
+      "name": "View All is limited to Ledger Maintenance on ledger objects",
+      "outcome": "passed",
+      "detail": "[]"
+    },
+    {
+      "name": "Base permission sets grant no Modify All",
+      "outcome": "passed"
+    },
+    {
+      "name": "Integration grants no ledger Delete",
+      "outcome": "passed"
+    },
+    {
+      "name": "Scratch org profile inventory is available",
+      "outcome": "passed"
+    },
+    {
+      "name": "AdminsOnly Ledger Maintenance profile grants match",
+      "outcome": "passed",
+      "detail": "{\"missing\":[],\"unexpected\":[]}"
+    }
+  ],
+  "artifacts": [
+    "scenario/installed.json",
+    "scenario/sharing.json",
+    "scenario/permission-set-object-permissions.json",
+    "scenario/custom-permission-grants.json",
+    "scenario/object-permissions.json",
+    "scenario/profiles.json",
+    "scenario/sf-calls.json"
+  ],
+  "project": "warden-base",
+  "packageId": "04tfj000000rPebAAE",
+  "package": {
+    "name": "warden-base",
+    "version": "0.1.5.2"
+  },
+  "securityType": "AdminsOnly",
+  "org": {
+    "type": "scratch",
+    "edition": "Developer Edition",
+    "apiVersion": "67.0",
+    "instanceUrl": "https://nosoftware-computing-5860-dev-ed.scratch.my.salesforce.com"
+  },
+  "identities": [],
+  "metrics": {
+    "profiles": 38,
+    "profilesWithLedgerMaintenance": 1
+  },
+  "kind": "harness"
+}
