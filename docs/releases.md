@@ -5,7 +5,7 @@ as unpromoted betas. A beta can be installed for testing but isn't released.
 
 ## Versions
 
-`sfdx-project.json` sets `versionNumber` to `0.1.1.NEXT` for the next build.
+See `versionNumber` in [sfdx-project.json](../sfdx-project.json) for the next build.
 When Salesforce creates a version, it replaces `NEXT` with the build number,
 such as `0.1.0.2`. The contract's `version` uses the first three segments. See
 [contract](contract.md).
@@ -18,10 +18,22 @@ coverage and beta install URL.
 
 ## CI workflow
 
-`.github/workflows/publish.yml` runs when a GitHub release is published. It
-checks out the release commit, runs `contract:check`, and uploads
-`contract.json` to that release. An existing asset with the same name is
-replaced.
+`.github/workflows/publish.yml` runs when a GitHub release is published, in two
+jobs. The `attach-contract` job checks out the release commit, runs
+`contract:check`, verifies that the release tag matches the contract version
+after removing an optional leading `v`, and uploads `contract.json` and
+`warden-base-setup-<version>.zip` to that release.
+The ZIP uses the contract version and includes the sharing rules, personas,
+and Salesforce project configuration needed for [installation](installation.md).
+Existing assets with the same names are replaced.
+
+The `publish-contract-package` job runs only on the public repository and
+publishes
+[`@syntax-syllogism/warden-base-contract`](https://www.npmjs.com/package/@syntax-syllogism/warden-base-contract)
+with npm trusted publishing and provenance. It checks that the contract has a
+stable version and the expected structure, but it doesn't rerun `contract:check`.
+It also checks the release tag and skips publication if that version already
+exists on npm.
 
 ## Promotion
 
@@ -35,6 +47,7 @@ to the table below and lists the package under the matching changelog heading.
 | 0.1.1 (build 0.1.1.3) | `04tfj000000n3O9AAI` | 2026-11-23 | [v0.1.1](https://github.com/Syntax-Syllogism/warden-base/releases/tag/v0.1.1) | [Catalog](evidence/README.md#0113) |
 | 0.1.4 (build 0.1.4.1) | `04tfj000000qIyXAAU` | 2026-12-07 | [v0.1.4](https://github.com/Syntax-Syllogism/warden-base/releases/tag/v0.1.4) | [Catalog](evidence/README.md#0141) |
 | 0.2.0 (build 0.2.0.1) | `04tfj000000suZtAAI` | 2026-12-15 | [v0.2.0](https://github.com/Syntax-Syllogism/warden-base/releases/tag/v0.2.0) | [Catalog](evidence/README.md#0201) |
+| 0.3.0 (build 0.3.0.1) | `04tfj000000uCzNAAU` | 2026-12-21 | [v0.3.0](https://github.com/Syntax-Syllogism/warden-base/releases/tag/v0.3.0) | [Catalog](evidence/README.md#0301) |
 
 ## Evidence
 

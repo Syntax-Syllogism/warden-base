@@ -1,4 +1,4 @@
-name: Release contract
+name: Release assets
 
 on:
   release:
@@ -23,8 +23,56 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run contract:check
-      - name: Upload contract.json
+      - name: Upload contract and setup bundle
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload --repo "$GITHUB_REPOSITORY" --clobber -- "$RELEASE_TAG" contract.json
+        run: |
+          contract_version="$(node -p 'require("./contract.json").version')"
+          if [[ "${RELEASE_TAG#v}" != "$contract_version" ]]; then
+            printf 'Release tag %s does not match contract version %s\n' "$RELEASE_TAG" "$contract_version" >&2
+            exit 1
+          fi
+          bundle="$(node scripts/setup-bundle.mjs)"
+          gh release upload --repo "$GITHUB_REPOSITORY" --clobber -- "$RELEASE_TAG" contract.json "$bundle"
+
+  publish-contract-package:
+    if: github.repository == 'Syntax-Syllogism/warden-base'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Publish contract package
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          package_dir="$(node scripts/contract-package.mjs)"
+          trap 'rm -rf -- "$package_dir"' EXIT
+          cd "$package_dir"
+          contract_version="$(node -p 'require("./package.json").version')"
+          if [[ "${RELEASE_TAG#v}" != "$contract_version" ]]; then
+            printf 'Release tag %s does not match contract version %s\n' "$RELEASE_TAG" "$contract_version" >&2
+            exit 1
+          fi
+          package_name="$(node -p 'require("./package.json").name')"
+          package_spec="$package_name@$contract_version"
+          if registry_result="$(npm view "$package_spec" version --json --prefer-online)"; then
+            if [[ "$registry_result" != "\"$contract_version\"" ]]; then
+              printf 'Unexpected npm registry response for %s: %s\n' "$package_spec" "$registry_result" >&2
+              exit 1
+            fi
+            printf '%s is already published\n' "$package_spec"
+            exit 0
+          fi
+          # npm view reports E404 for an absent package or an absent version.
+          node -e 'process.exit(JSON.parse(require("node:fs").readFileSync(0, "utf8")).error?.code === "E404" ? 0 : 1)' <<< "$registry_result"
+          npm publish --access public --provenance --ignore-scripts

@@ -56,9 +56,10 @@ Grant edits and Grant, Run, and Item deletes are blocked. Check that the first
 paired revocation stamp and Run and Item updates succeed, and that a second
 stamp or clearing the stamp is blocked.
 
-Temporarily assign Ledger Maintenance to the non-admin user. Purge the Grant
-before the Run, confirm that the Run's master-detail Item was removed, and
-verify maintenance permission removal. The scenario then checks that the
+Temporarily assign Ledger Maintenance to the non-admin user outside both
+groups. Use that identity to purge the Integration user's Grant and then Run,
+using object-level Modify All. Confirm that the Run's master-detail Item was
+removed and verify maintenance permission removal. The scenario then checks that the
 System Administrator can delete a Grant because the `AdminsOnly` install
 grants the profile Ledger Maintenance. The extension's 2026-10-19 evidence
 used a source deployment and observed a blocked administrator delete.
@@ -76,7 +77,10 @@ npm run org:evidence -- --scenario install-security --package 04tfj000000n3O9AAI
 
 Each command uses a fresh org. The scenario deploys and retrieves the sharing
 rules, checks the Private defaults and group configuration, and checks package
-permissions for broad record access and Integration ledger Delete. It records the profile-owned and
+permissions for broad record access and Integration ledger Delete. It checks
+that Ledger Maintenance grants Modify All on all three ledger objects and
+that these are the only Modify All grants among the shipped permission sets.
+It records the profile-owned and
 permission-set grants for the Ledger Maintenance custom permission and the
 profile-level object permissions for all six packaged objects. The check
 expects only System Administrator under `AdminsOnly`. Under `AllUsers` it

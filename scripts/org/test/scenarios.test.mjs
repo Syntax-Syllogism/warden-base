@@ -11,7 +11,14 @@ import { readContract } from '../lib/contract.mjs';
 import extendContext from '../lib/context.mjs';
 import config from '../../../evidence.config.mjs';
 import { testIdentities } from '../lib/fixtures.mjs';
-import { BASE_PERMISSION_SETS, INTEGRATION, MAINTENANCE, PUBLISHER, VIEWER } from '../lib/permissions.mjs';
+import {
+  BASE_PERMISSION_SETS,
+  INTEGRATION,
+  LEDGER_OBJECTS,
+  MAINTENANCE,
+  PUBLISHER,
+  VIEWER,
+} from '../lib/permissions.mjs';
 import { PRIVATE_OBJECTS, READ_ONLY, READ_WRITE } from '../lib/sharing.mjs';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
@@ -458,17 +465,22 @@ test('install-upgrade starts from the captured IDs and reports lost rows or a bl
 test('maintenance purge requests the isolated maintenance permission and propagates purge errors', () => {
   const { ctx } = context();
   const failure = new Error('purge failed');
+  ctx.user = (key) => key + '@example.test';
   ctx.lib.withPermissionSet = (actualCtx, key, name, action, scope) => {
     assert.equal(actualCtx, ctx);
-    assert.equal(key, 'base-integration');
+    assert.equal(key, 'base-no-group');
     assert.equal(name, MAINTENANCE);
     assert.deepEqual(scope, BASE_PERMISSION_SETS);
     return action();
   };
-  ctx.soql = () => [{ Id: userId }];
+  ctx.soql = (query) => {
+    if (query.includes('FROM User WHERE')) assert.match(query, /base-no-group/);
+    return [{ Id: userId }];
+  };
   ctx.runAnonymous = (source, { asUser }) => {
-    assert.equal(asUser, 'base-integration');
-    assert.match(source, /Database.delete/);
+    assert.equal(asUser, 'base-no-group');
+    assert.match(source, /Database.delete\(new wdn_Provisioned_Grant__c.*AccessLevel.USER_MODE\);/);
+    assert.match(source, /Database.delete\(new wdn_Reconciliation_Run__c.*AccessLevel.USER_MODE\);/);
     throw failure;
   };
   assert.throws(
@@ -556,7 +568,8 @@ test('ledger sharing probes use distinct identities against the same admin-owned
 
 test('install-security checks retrieved owner rules, Private defaults and access posture', async () => {
   const profiles = ['Standard User', 'System Administrator'];
-  for (const [securityType, granted, passes, drift, extraViewAllSet] of [
+  const missingModifyAll = 'wdn_Reconciliation_Item__c';
+  for (const [securityType, granted, passes, drift, extraViewAllSet, omitModifyAll] of [
     ['AdminsOnly', ['System Administrator'], true, false],
     ['AllUsers', profiles, true, false],
     ['AllUsers', ['System Administrator'], false, false],
@@ -564,6 +577,7 @@ test('install-security checks retrieved owner rules, Private defaults and access
     ['AdminsOnly', ['System Administrator'], true, true],
     ['AdminsOnly', ['System Administrator'], true, false, INTEGRATION],
     ['AdminsOnly', ['System Administrator'], true, false, MAINTENANCE],
+    ['AdminsOnly', ['System Administrator'], true, false, null, true],
   ]) {
     const { ctx, artifacts, checks, metrics } = context(securityType);
     ctx.sfJson = (args) => {
@@ -608,6 +622,7 @@ test('install-security checks retrieved owner rules, Private defaults and access
       if (query.includes('Parent.IsOwnedByProfile = false')) {
         assert.match(query, /FROM ObjectPermissions/);
         assert.match(query, /\bPermissionsViewAllRecords\b/);
+        assert.match(query, /\bPermissionsModifyAllRecords\b/);
         assert.ok(BASE_PERMISSION_SETS.every((name) => query.includes(`'${name}'`)));
         return [
           ...Object.keys(contract.objects).map((SobjectType) => ({
@@ -623,17 +638,19 @@ test('install-security checks retrieved owner rules, Private defaults and access
             PermissionsDelete: drift,
             PermissionsModifyAllRecords: drift,
           },
-          {
+          ...LEDGER_OBJECTS.map((SobjectType) => ({
             Parent: { Name: MAINTENANCE },
-            SobjectType: 'wdn_Reconciliation_Run__c',
+            SobjectType,
             PermissionsViewAllRecords: true,
-          },
+            PermissionsModifyAllRecords: !omitModifyAll || SobjectType !== missingModifyAll,
+          })),
           ...(extraViewAllSet
             ? [
                 {
                   Parent: { Name: extraViewAllSet },
                   SobjectType: 'wdn_Persona__c',
                   PermissionsViewAllRecords: true,
+                  PermissionsModifyAllRecords: true,
                 },
               ]
             : []),
@@ -658,9 +675,21 @@ test('install-security checks retrieved owner rules, Private defaults and access
     if (extraViewAllSet) {
       assert.deepEqual(JSON.parse(viewAllCheck.detail), [[extraViewAllSet, 'wdn_Persona__c']]);
     }
+    const modifyAllCheck = checks.find(
+      ({ name }) => name === 'Modify All is granted exactly to Ledger Maintenance on ledger objects',
+    );
+    assert.equal(modifyAllCheck?.passed, !drift && !extraViewAllSet && !omitModifyAll);
+    assert.deepEqual(JSON.parse(modifyAllCheck.detail), {
+      unexpected: drift
+        ? [[INTEGRATION, 'wdn_Reconciliation_Run__c']]
+        : extraViewAllSet
+          ? [[extraViewAllSet, 'wdn_Persona__c']]
+          : [],
+      missing: omitModifyAll ? [missingModifyAll] : [],
+    });
     assert.equal(
       checks.slice(0, -2).every(({ passed }) => passed),
-      !drift && !extraViewAllSet,
+      !drift && !extraViewAllSet && !omitModifyAll,
     );
     assert.equal(artifacts.get('scenario/sharing.json').rules[PRIVATE_OBJECTS[0]].length, 2);
     assert.equal(metrics.profiles, 3);

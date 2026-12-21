@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+### Added
+
+- Promote package version 0.3.0 (`warden-base@0.3.0-1`). Subscriber package version: `04tfj000000uCzNAAU` with 94% code coverage. Install link: <https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000uCzNAAU> (use `test.salesforce.com` for a sandbox)
+- Grant Ledger Maintenance Modify All on Grants, Runs, and Items for cross-owner purges
+- Isolate and remove Dev Hub credentials after scratch-org CI tests
+- Attach a versioned sharing rules and persona setup bundle to each release
+- Publish `@syntax-syllogism/warden-base-contract` to npm from each public release
+- Document when CI runs, where to find the next build version, and how to install from the setup bundle
+- Prepare package and contract version 0.3.0 and document that pre-1.0 minor releases may include breaking changes
+
+### Changed
+
+- Contributors are asked to open issues instead of pull requests
+
+### Fixed
+
+- Ledger purges no longer skip records owned by other users
+
 ## [0.2.0] - 2026-12-15
 
 ### Added

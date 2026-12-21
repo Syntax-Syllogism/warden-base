@@ -4,12 +4,12 @@ Assign permission sets by job. Salesforce permissions are additive, so a
 user who imports personas and records provisioning runs can hold both CLI
 permission sets.
 
-| Permission set           | Use                                                                                                                                                                        |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `wdn_Integration`        | Record provision and strip activity in runs, items and grants. Read persona definitions. Update assignment status and revocation fields.                                   |
-| `wdn_Persona_Publisher`  | Upsert personas and create, edit or delete their components.                                                                                                               |
-| `wdn_Base_Viewer`        | Read all six objects through normal record sharing. Includes access to the Warden Base app and tabs.                                                                       |
-| `wdn_Ledger_Maintenance` | Correct grants and purge grants, runs and items. Includes View All on those three objects and the custom permission needed to bypass the record guard. Assign temporarily. |
+| Permission set           | Use                                                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `wdn_Integration`        | Record provision and strip activity in runs, items and grants. Read persona definitions. Update assignment status and revocation fields.                                                         |
+| `wdn_Persona_Publisher`  | Upsert personas and create, edit or delete their components.                                                                                                                                     |
+| `wdn_Base_Viewer`        | Read all six objects through normal record sharing. Includes access to the Warden Base app and tabs.                                                                                             |
+| `wdn_Ledger_Maintenance` | Correct and purge grants, runs and items across owners. Includes View All and Modify All on those three objects and the custom permission needed to bypass the record guard. Assign temporarily. |
 
 No shipped set can edit the business key fields. `wdn_Base_Viewer` and
 `wdn_Integration` read both keys, and `wdn_Persona_Publisher` reads the
@@ -78,6 +78,10 @@ the bootstrap administrator, provisioning user, and scheduler users to
 transfer their records to another member to preserve access. Salesforce
 administrative access such as View All Data still applies.
 
+Ledger Maintenance grants object-level Modify All on Grants, Runs, and Items,
+so a maintainer can purge records owned by other users regardless of the
+owner-based sharing rules.
+
 The package installs both groups. Deploy the rules from
 `sfdx-source/unpackaged` and provision members using the shipped personas.
 Second-generation packaging omits sharing rules and subscriber memberships.
@@ -89,7 +93,7 @@ No shipped permission set enables the system-wide `ModifyAllData`,
 `ViewAllData`, `ModifyMetadata` or `CustomizeApplication` permissions. The
 [metadata test](development.md#changing-metadata) fails if one does.
 
-Object-level Modify All and View All belong on admin-type permission sets, such
-as Ledger Maintenance, which is the only shipped set that grants View All. A
+Object-level Modify All and View All belong on admin-type permission sets.
+Ledger Maintenance is the only shipped set that grants either. A
 non-admin set that grants either must say why in its `<description>`, or drop
 the grant.

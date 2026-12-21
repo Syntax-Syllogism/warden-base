@@ -153,16 +153,16 @@ function exerciseGuard(ctx, { grantId, runId, itemId }) {
 export function maintenancePurge(ctx, { grantId, runId }) {
   return ctx.lib.withPermissionSet(
     ctx,
-    INTEGRATION_KEY,
+    OUTSIDER_KEY,
     MAINTENANCE,
     () => {
-      if (!holdsMaintenance(ctx, INTEGRATION_KEY)) throw new Error(`${INTEGRATION_KEY} does not hold ${MAINTENANCE}`);
+      if (!holdsMaintenance(ctx, OUTSIDER_KEY)) throw new Error(`${OUTSIDER_KEY} does not hold ${MAINTENANCE}`);
       return ctx.runAnonymous(
         `
     Database.delete(new wdn_Provisioned_Grant__c(Id='${grantId}'), true, AccessLevel.USER_MODE);
     Database.delete(new wdn_Reconciliation_Run__c(Id='${runId}'), true, AccessLevel.USER_MODE);
   `,
-        { asUser: INTEGRATION_KEY },
+        { asUser: OUTSIDER_KEY },
       );
     },
     BASE_PERMISSION_SETS,
@@ -239,7 +239,7 @@ export default {
     ctx.artifact('scenario/ledger.json', primary);
     maintenancePurge(ctx, primary);
     ctx.check(
-      'Non-admin Ledger Maintenance user purged Grant and Run',
+      'Non-admin Ledger Maintenance user purged the Integration-owned Grant and Run',
       !exists(ctx, 'wdn_Provisioned_Grant__c', primary.grantId) &&
         !exists(ctx, 'wdn_Reconciliation_Run__c', primary.runId),
     );

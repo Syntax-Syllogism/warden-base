@@ -218,6 +218,61 @@ private class wdn_OperationalRecordGuardTest {
     }
   }
   @IsTest
+  static void maintenanceCanPurgeAnotherUsersLedger() {
+    User owner = operator('guardint');
+    User maintenance = operator('guardmnt');
+    wdn_Reconciliation_Run__c parent;
+    wdn_Reconciliation_Item__c item;
+    wdn_Provisioned_Grant__c row;
+    System.runAs(owner) {
+      parent = run();
+      item =
+        new wdn_Reconciliation_Item__c(
+          wdn_Reconciliation_Run__c = parent.Id,
+          wdn_User_Key__c = 'cross-owner'
+        );
+      insert as system item;
+      row = grant('cross-owner');
+      row.wdn_Granted_By_Run__c = parent.Id;
+      insert as system row;
+    }
+
+    System.runAs(maintenance) {
+      System.assertNotEquals(owner.Id, UserInfo.getUserId());
+      System.assertEquals(
+        owner.Id,
+        [
+          SELECT OwnerId
+          FROM wdn_Provisioned_Grant__c
+          WHERE Id = :row.Id
+          WITH SYSTEM_MODE
+        ]
+          .OwnerId
+      );
+      System.assertEquals(
+        owner.Id,
+        [
+          SELECT OwnerId
+          FROM wdn_Reconciliation_Run__c
+          WHERE Id = :parent.Id
+          WITH SYSTEM_MODE
+        ]
+          .OwnerId
+      );
+      Database.delete(row, AccessLevel.USER_MODE);
+      Database.delete(parent, AccessLevel.USER_MODE);
+      System.assertEquals(
+        0,
+        [
+          SELECT COUNT()
+          FROM wdn_Reconciliation_Item__c
+          WHERE Id = :item.Id
+          WITH SYSTEM_MODE
+        ]
+      );
+    }
+  }
+  @IsTest
   static void maintenanceCanCorrectAndPurgeInDependencyOrder() {
     System.runAs(operator('guardmnt')) {
       // The explicit grant exercises the same bypass available to trusted

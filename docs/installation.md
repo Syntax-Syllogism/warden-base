@@ -21,9 +21,11 @@ Use a Developer scratch org or a sandbox for a beta.
    [Ledger Maintenance custom permission](security.md#administrators-and-the-ledger-guard).
    Avoid `AllUsers`, which gives every profile the ledger guard bypass.
 
-3. From the source checkout for the installed version, deploy the sharing
-   rules after the package is installed. Second-generation packages can carry
-   public groups. Deploy the owner-based rules separately.
+3. On the [GitHub release page](https://github.com/Syntax-Syllogism/warden-base/releases)
+   for the installed version, download and extract the
+   `warden-base-setup-<version>.zip` asset. For releases before 0.3.0 and
+   unreleased builds, use the matching source checkout. Run this command from
+   the extracted folder or checkout to deploy the owner-based sharing rules.
 
    ```bash
    sf project deploy start --source-dir sfdx-source/unpackaged \
@@ -35,7 +37,8 @@ Use a Developer scratch org or a sandbox for a beta.
    as View All for reads. CLI writes can fail with insufficient record access
    or, for a persona upsert, a duplicate API name.
 
-4. Bootstrap access with the shipped [persona definitions](../personas/warden-base.personas.json).
+4. From the same folder, bootstrap access with the shipped
+   [persona definitions](../personas/warden-base.personas.json).
    Before importing, give the System Administrator running the commands
    `wdn_Integration`, `wdn_Persona_Publisher`, and membership in
    `wdn_ReadWrite` (Setup > Public Groups). The two sets supply field access.
@@ -77,8 +80,9 @@ Use a Developer scratch org or a sandbox for a beta.
    Before removing a member, reassign their Warden records to another member
    so the records stay visible to operators and readers. See the [sharing model](security.md#sharing-model).
 
-5. If using the native extension, check its pinned dependency before upgrading
-   Warden Base. See the [versioning rules](contract.md).
+5. Before 1.0.0, minor releases may require reinstalling the package. Pin an
+   exact version and review the [versioning rules](contract.md) before
+   upgrading. If using the native extension, check its pinned dependency.
 
 ## Upgrading from 0.1.4
 

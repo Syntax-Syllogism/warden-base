@@ -4,8 +4,8 @@
 
 - Node.js 22. CI uses the same version.
 - `npm ci`, which installs the dependencies pinned in `package-lock.json`.
-- The Apex Execution Runtime (`aer`) for the local Apex tests. CI runs
-  `aer` v1.4.44.
+- The Apex Execution Runtime (`aer`) for the local Apex tests. CI doesn't
+  install it; the `scratch-org` job runs the Apex suite instead.
 - `afmt` v1.1.0 on `PATH` for the Apex formatting check. CI installs it.
   Locally, the pre-commit hook needs it too: lint-staged runs
   `afmt -c .afmt.toml --write` on staged `.cls` and `.trigger` files, next to
@@ -20,9 +20,11 @@
 `node scripts/gate.mjs` runs these checks in order.
 
 1. `npm ci`, only when `node_modules` is missing.
-2. `npm test` runs Prettier, markdownlint, the metadata and analyzer runner
-   tests, `contract:check`, and `npm run test:org` with mocked Salesforce CLI
-   responses. The metadata test is
+2. `npm test` runs Prettier, markdownlint, the metadata, analyzer runner, CI
+   workflow, and contract package tests, `contract:check`, and `npm run test:org`
+   with mocked Salesforce CLI responses. The CI workflow test uses Bash and a
+   simulated CLI. The contract package test checks the staged npm package and
+   runs its publish step against a fake `npm`. The metadata test is
    `scripts/test/object-model.test.mjs`.
 3. `npm run format:apex:check` for Apex formatting.
 4. `npm run analyze` for static analysis. The local gate skips this check if
@@ -30,8 +32,8 @@
 5. `npm run test:apex` to run `aer test sfdx-source/base`.
 
 Pass `--skip-apex` to skip step 5. CI's `fast-gate` job does so because AER is
-licensed for local development only, so the Apex suite runs only on your machine.
-Run `npm run gate` locally before merging.
+licensed for local development only. The Apex suite then runs on your machine
+and in CI's `scratch-org` job. Run `npm run gate` locally before merging.
 
 The gate never needs an org or Dev Hub secrets. Keep it that way so that it
 runs on any machine without credentials.
@@ -121,16 +123,19 @@ they tried to write.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes and pull requests to `master`.
+`.github/workflows/ci.yml` runs on pull requests targeting `master` and on
+manual dispatch.
 
 - `fast-gate` verifies the `afmt` download and runs `scripts/gate.mjs`.
   It passes `--skip-apex`: AER is licensed for local development only, so
-  CI doesn't run the Apex suite.
+  this job leaves Apex tests to the scratch-org job.
 - `code-analyzer` installs Java, the Salesforce CLI, and Code Analyzer and
   requires `npm run analyze` to pass.
-- `scratch-org` runs after `fast-gate` on pushes and on pull requests from this
-  repository. It runs the scratch-org tests only when the
-  `DEVHUB_SFDX_AUTH_URL` secret is set. Otherwise it logs a notice and skips.
+- `scratch-org` runs after `fast-gate` on manual dispatch and on pull requests
+  from this repository. When `DEVHUB_SFDX_AUTH_URL` is set, the job logs in and
+  runs the Apex suite with a temporary home directory, then logs out and
+  removes that directory when the step exits. Otherwise it logs a notice and
+  skips the scratch-org tests.
 
 ## Scratch-org tests
 

@@ -289,6 +289,15 @@ test('the four permission sets grant valid fields and the expected object access
 
   for (const [name, access] of Object.entries(permissionSets)) {
     const permission = await readMetadata(join(permissionRoot, name + '.permissionset-meta.xml'), 'PermissionSet');
+    const modifyAll = (permission.objectPermissions ?? [])
+      .filter(({ modifyAllRecords }) => modifyAllRecords?.[0] === 'true')
+      .map(({ object }) => object[0])
+      .sort();
+    assert.deepEqual(
+      modifyAll,
+      name === 'wdn_Ledger_Maintenance' ? Object.keys(wdn_Ledger_Maintenance).sort() : [],
+      name,
+    );
     for (const fieldPermission of permission.fieldPermissions ?? []) {
       const [object, field] = fieldPermission.field[0].split('.');
       assert(Object.hasOwn(objects[object]?.fields ?? {}, field), `${name}: ${object}.${field}`);

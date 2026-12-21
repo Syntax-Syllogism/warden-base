@@ -76,7 +76,18 @@ async function checkSharing(ctx) {
     unexpectedViewAll.length === 0,
     JSON.stringify(unexpectedViewAll.map((row) => [row.Parent.Name, row.SobjectType])),
   );
-  ctx.check('Base permission sets grant no Modify All', !permissions.some((row) => row.PermissionsModifyAllRecords));
+  const modifyAll = permissions.filter((row) => row.PermissionsModifyAllRecords);
+  const unexpectedModifyAll = modifyAll
+    .filter((row) => row.Parent.Name !== MAINTENANCE || !LEDGER_OBJECTS.includes(row.SobjectType))
+    .map((row) => [row.Parent.Name, row.SobjectType]);
+  const missingModifyAll = LEDGER_OBJECTS.filter(
+    (object) => !modifyAll.some((row) => row.Parent.Name === MAINTENANCE && row.SobjectType === object),
+  );
+  ctx.check(
+    'Modify All is granted exactly to Ledger Maintenance on ledger objects',
+    unexpectedModifyAll.length === 0 && missingModifyAll.length === 0,
+    JSON.stringify({ unexpected: unexpectedModifyAll, missing: missingModifyAll }),
+  );
   ctx.check(
     'Integration grants no ledger Delete',
     !permissions.some(

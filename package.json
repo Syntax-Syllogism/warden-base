@@ -1,9 +1,9 @@
 {
   "name": "warden-base",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scripts": {
     "prepare": "husky",
-    "test": "npm run format:check && npm run lint:md && npm run test:metadata && npm run test:analyzer && npm run contract:check && npm run test:org",
+    "test": "npm run format:check && npm run lint:md && npm run test:metadata && npm run test:analyzer && npm run test:ci && npm run contract:check && npm run test:org",
     "org:evidence": "sf-evidence run",
     "test:org": "node --test scripts/org/test/*.test.mjs",
     "format:check": "prettier --check .",
@@ -13,6 +13,7 @@
     "test:apex": "aer test sfdx-source/base",
     "analyze": "node scripts/analyze.mjs",
     "test:analyzer": "node --test scripts/test/analyze.test.mjs",
+    "test:ci": "node --test scripts/test/ci-workflow.test.mjs scripts/test/contract-package.test.mjs",
     "gate": "node scripts/gate.mjs",
     "test:metadata": "node --test scripts/test/object-model.test.mjs",
     "contract:generate": "node scripts/contract.mjs",

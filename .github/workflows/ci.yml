@@ -89,10 +89,16 @@ jobs:
         if: steps.devhub.outputs.available == 'true'
         env:
           DEVHUB_SFDX_AUTH_URL: ${{ secrets.DEVHUB_SFDX_AUTH_URL }}
+          SF_USE_GENERIC_UNIX_KEYCHAIN: 'true'
         run: |
-          auth="$(mktemp)"
-          trap 'rm -f "$auth"' EXIT
+          isolated_home="$(mktemp -d "$RUNNER_TEMP/warden-base-sf.XXXXXX")"
+          export HOME="$isolated_home"
+          trap 'sf org logout --target-org devHub --no-prompt --json > /dev/null || true; rm -rf -- "$isolated_home"' EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          auth="$isolated_home/devhub-auth"
           printf '%s' "$DEVHUB_SFDX_AUTH_URL" > "$auth"
+          unset DEVHUB_SFDX_AUTH_URL
           sf org login sfdx-url --sfdx-url-file "$auth" --alias devHub --json > /dev/null
           rm -f "$auth"
           node scripts/run-apex-tests.mjs

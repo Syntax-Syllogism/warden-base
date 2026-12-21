@@ -142,7 +142,7 @@
         <allowDelete>true</allowDelete>
         <allowEdit>true</allowEdit>
         <allowRead>true</allowRead>
-        <modifyAllRecords>false</modifyAllRecords>
+        <modifyAllRecords>true</modifyAllRecords>
         <object>wdn_Provisioned_Grant__c</object>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
@@ -151,7 +151,7 @@
         <allowDelete>true</allowDelete>
         <allowEdit>true</allowEdit>
         <allowRead>true</allowRead>
-        <modifyAllRecords>false</modifyAllRecords>
+        <modifyAllRecords>true</modifyAllRecords>
         <object>wdn_Reconciliation_Item__c</object>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
@@ -160,7 +160,7 @@
         <allowDelete>true</allowDelete>
         <allowEdit>true</allowEdit>
         <allowRead>true</allowRead>
-        <modifyAllRecords>false</modifyAllRecords>
+        <modifyAllRecords>true</modifyAllRecords>
         <object>wdn_Reconciliation_Run__c</object>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
