@@ -66,11 +66,18 @@ public with sharing class wdn_OperationalRecordGuard {
       return false;
     }
     for (String name : getProtectedGrantFields()) {
-      if (row.get(name) != oldRow.get(name)) {
+      if (changed(row.get(name), oldRow.get(name))) {
         return false;
       }
     }
     return true;
+  }
+
+  private static Boolean changed(Object current, Object previous) {
+    if (current instanceof String && previous instanceof String) {
+      return !((String) current).equals((String) previous);
+    }
+    return current != previous;
   }
 
   private static Boolean setsRevocationForFirstTime(

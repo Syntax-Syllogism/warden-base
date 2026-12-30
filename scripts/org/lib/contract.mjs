@@ -60,6 +60,20 @@ export function contractCheck(ctx) {
         type = inverse?.cascadeDelete ? 'MasterDetail' : 'Lookup';
       }
       compare(`${path}.type`, expected.type, type);
+      // A checkbox is never nillable, but Salesforce defaults it, so callers needn't send it.
+      compare(`${path}.required`, expected.required, !field.nillable && field.type !== 'boolean');
+      compare(`${path}.readOnly`, expected.readOnly, !field.updateable);
+      compare(`${path}.unique`, Boolean(expected.unique), Boolean(field.unique));
+      if (expected.externalId !== undefined) {
+        compare(`${path}.externalId`, expected.externalId, Boolean(field.externalId));
+      }
+      if (expected.length !== undefined) compare(`${path}.length`, expected.length, field.length);
+      if (expected.caseSensitive !== undefined) {
+        compare(`${path}.caseSensitive`, expected.caseSensitive, Boolean(field.caseSensitive));
+      }
+      if (expected.restrictedPicklist !== undefined) {
+        compare(`${path}.restrictedPicklist`, expected.restrictedPicklist, Boolean(field.restrictedPicklist));
+      }
       if (expected.referenceTo) compare(`${path}.referenceTo`, [expected.referenceTo], field.referenceTo);
       if (expected.values) {
         const values = field.picklistValues?.filter((value) => value.active).map((value) => value.value);
@@ -70,8 +84,32 @@ export function contractCheck(ctx) {
       const child = describe.childRelationships.find((entry) => entry.relationshipName === relationship);
       compare(`${name}.childRelationships.${relationship}`, expectedChild, child?.childSObject);
     }
+    const expectedRules = Object.entries(object.validationRules ?? {});
+    if (expectedRules.length) {
+      const query = `SELECT Id, ValidationName, Active FROM ValidationRule WHERE EntityDefinition.QualifiedApiName = '${name}'`;
+      const records = ctx.sfJson(['data', 'query', '--use-tooling-api', '--query', query]).result.records ?? [];
+      for (const [ruleName, expectedRule] of expectedRules) {
+        const rule = records.find((row) => row.ValidationName === ruleName);
+        const path = `${name}.validationRules.${ruleName}`;
+        const active = rule ? rule.Active === true || rule.Active === 'true' : null;
+        let formula = null;
+        if (rule?.Id) {
+          const detailQuery = `SELECT Metadata FROM ValidationRule WHERE Id = '${rule.Id}'`;
+          const detail = ctx.sfJson(['data', 'query', '--use-tooling-api', '--query', detailQuery]).result.records?.[0];
+          formula = detail?.Metadata?.errorConditionFormula?.replace(/\s+/g, '') ?? null;
+        }
+        compare(`${path}.active`, expectedRule.active, active);
+        compare(`${path}.errorConditionFormula`, expectedRule.errorConditionFormula, formula);
+      }
+    }
   }
+  const validationDiffs = diff.filter((entry) => entry.path.includes('.validationRules.'));
   ctx.artifact('scenario/contract-diff.json', diff);
+  ctx.check(
+    'Subscriber validation rules match contract.json',
+    validationDiffs.length === 0,
+    `${validationDiffs.length} differences`,
+  );
   ctx.check('Subscriber schema matches contract.json', diff.length === 0, `${diff.length} differences`);
   return diff.length === 0;
 }

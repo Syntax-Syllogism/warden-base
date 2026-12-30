@@ -52,8 +52,9 @@ lists differ.
 Item Category is a restricted picklist. Item Action is an unrestricted
 picklist. Their values are listed in
 [Reconciliation Item vocabulary](development.md#reconciliation-item-vocabulary).
-The four Run counts are writer-set snapshots, not roll-ups of Items; see
-[run counts](development.md#run-counts).
+The four Run counts are writer-set snapshots, not roll-ups of Items. The
+optional Run Status records whether an apply was `Applied` or `Aborted`; see
+[run counts and status](development.md#run-counts-and-status).
 
 ## Using the Warden Base app
 

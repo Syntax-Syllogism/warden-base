@@ -93,6 +93,97 @@ package upgrade ("Unsupported custom field type conversion attempted"). The
 records the refusal.
 
 To move an org from 0.1.4 to 0.2.0, export the Warden Base records you need,
-uninstall 0.1.4 and install 0.2.0. Then deploy the sharing rules and bootstrap
-membership (steps 3 and 4). Uninstalling deletes the ledger records:
-reconciliation Runs, Items and provisioned Grants. 0.2.0 doesn't import them.
+complete the [uninstall prerequisites](#uninstall), uninstall 0.1.4 and install
+0.2.0. Then deploy the sharing rules and bootstrap membership (steps 3 and 4).
+
+Salesforce blocks uninstall while packaged permission sets are assigned to
+users. The
+[2026-12-11 ledger-lifecycle run](evidence/2026-12-11-ledger-lifecycle-94d8c05/README.md)
+records Salesforce refusing the uninstall with:
+
+> This permission set is assigned to one or more users. You can only delete
+> permission sets that aren't assigned to users.
+
+Uninstalling deletes the ledger records: reconciliation Runs, Items and
+provisioned Grants. 0.2.0 doesn't import them.
+
+## Uninstall
+
+Salesforce refuses `sf package uninstall` while any packaged `wdn_` permission
+set is assigned to a user. The uninstall stays blocked until those assignments
+are gone. Remove these prerequisites in order before uninstalling:
+
+1. Remove every `wdn_` permission-set assignment created by the persona
+   bootstrap (step 4), including `wdn_Integration`, `wdn_Persona_Publisher`,
+   `wdn_Ledger_Maintenance` and `wdn_Base_Viewer`. Remove them from the bootstrap
+   administrator and from every provisioned user. You can clear them from each
+   user's Permission Set Assignments in Setup, or query and delete the
+   assignment records:
+
+   ```bash
+   sf data query --query "SELECT Id FROM PermissionSetAssignment WHERE PermissionSet.Name LIKE 'wdn_%'" \
+     --target-org "$ORG_ALIAS" --json
+   sf data delete record --sobject PermissionSetAssignment --record-id <ID> \
+     --target-org "$ORG_ALIAS" --json
+   ```
+
+2. Remove all users from the `wdn_ReadWrite` and `wdn_ReadOnly` persona public
+   groups, including the bootstrap administrator added in step 4. Open each
+   Public Group in Setup and remove its members, or query and delete the
+   membership records:
+
+   ```bash
+   sf data query --query "SELECT Id FROM GroupMember WHERE GroupId IN (SELECT Id FROM Group WHERE DeveloperName IN ('wdn_ReadWrite', 'wdn_ReadOnly'))" \
+     --target-org "$ORG_ALIAS" --json
+   sf data delete record --sobject GroupMember --record-id <ID> \
+     --target-org "$ORG_ALIAS" --json
+   ```
+
+3. Remove the unpackaged owner-based sharing rules deployed in step 3 with a
+   destructive deployment for the individual `SharingOwnerRule` entries on the
+   four standalone objects. Save an empty `package.xml` and this `destructiveChanges.xml` in a
+   temporary directory:
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <Package xmlns="http://soap.sforce.com/2006/04/metadata">
+     <version>67.0</version>
+   </Package>
+   ```
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <Package xmlns="http://soap.sforce.com/2006/04/metadata">
+     <types>
+       <members>wdn_Persona__c.wdn_ReadWrite_To_ReadOnly</members>
+       <members>wdn_Persona__c.wdn_ReadWrite_To_ReadWrite</members>
+       <members>wdn_Persona_Assignment__c.wdn_ReadWrite_To_ReadOnly</members>
+       <members>wdn_Persona_Assignment__c.wdn_ReadWrite_To_ReadWrite</members>
+       <members>wdn_Provisioned_Grant__c.wdn_ReadWrite_To_ReadOnly</members>
+       <members>wdn_Provisioned_Grant__c.wdn_ReadWrite_To_ReadWrite</members>
+       <members>wdn_Reconciliation_Run__c.wdn_ReadWrite_To_ReadOnly</members>
+       <members>wdn_Reconciliation_Run__c.wdn_ReadWrite_To_ReadWrite</members>
+       <name>SharingOwnerRule</name>
+     </types>
+     <version>67.0</version>
+   </Package>
+   ```
+
+   ```bash
+   sf project deploy start --manifest package.xml \
+     --pre-destructive-changes destructiveChanges.xml \
+     --target-org "$ORG_ALIAS" --wait 10 --concise --json
+   ```
+
+4. Run the uninstall:
+
+   ```bash
+   sf package uninstall --package "$WARDEN_BASE_04T" --target-org "$ORG_ALIAS" \
+     --wait 30 --no-prompt --json
+   ```
+
+   Uninstalling deletes the ledger records: reconciliation Runs, Items and
+   provisioned Grants. The [December 25, 2026 scratch-org run](evidence/2026-12-25-uninstall-removal-37d0920-2/README.md)
+   verified this teardown on Warden Base 0.3.0.1. It confirmed that Run, Item
+   and Grant records existed immediately before uninstall and that the package
+   and all three objects were absent afterward.

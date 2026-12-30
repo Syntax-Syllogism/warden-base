@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-30
+
+### Added
+
+- Promote package version 0.4.0 (`warden-base@0.4.0-1`). Subscriber package version: `04tfj000000vaRlAAI` with 94% code coverage. Install link: <https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000vaRlAAI> (use `test.salesforce.com` for a sandbox)
+- Add an optional Status field (`wdn_Status__c`: `Applied`, `Aborted`) to Reconciliation Runs, so writers can record an aborted apply without counting it as an error
+- Record field lengths, required and read-only expectations, unique and external ID flags, permission-set read-only markers and validation rules in `contract.json`, and check them against the installed package
+- Document the permission-set assignments and group memberships to remove before uninstalling
+
+### Fixed
+
+- Reject case-only edits to protected fields on Provisioned Grants
+- Delete the individual sharing rules before uninstalling
+- Fail with a clear error when building the setup bundle without `zip` installed
+
 ## [0.3.0] - 2026-12-21
 
 ### Added

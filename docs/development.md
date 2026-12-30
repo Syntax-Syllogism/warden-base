@@ -2,8 +2,16 @@
 
 ## Requirements
 
-- Node.js 22. CI uses the same version.
+- Node.js 22 for local development and the CI checks. The npm contract
+  publish job uses Node 24 for npm trusted publishing.
 - `npm ci`, which installs the dependencies pinned in `package-lock.json`.
+- [`tool-versions.json`](../tool-versions.json) is the single source for the
+  Node (including Node 24 for npm publish), Java, `afmt` and its checksum,
+  Salesforce CLI and Code Analyzer pins below. The CI workflows read it, and
+  the CI workflow test checks these versions against this doc and the
+  workflows.
+- `zip` and `unzip` for the setup bundle script and its test. The script
+  fails with a clear message when `zip` is missing; the test skips on Windows.
 - The Apex Execution Runtime (`aer`) for the local Apex tests. CI doesn't
   install it; the `scratch-org` job runs the Apex suite instead.
 - `afmt` v1.1.0 on `PATH` for the Apex formatting check. CI installs it.
@@ -11,8 +19,9 @@
   `afmt -c .afmt.toml --write` on staged `.cls` and `.trigger` files, next to
   Prettier and markdownlint. `npm ci` installs the hook (husky).
 - The Salesforce CLI (`sf`) for scratch-org tests. CI pins it to 2.158.7.
-  Static analysis also uses the CLI, Code Analyzer v5.13.0, and Java 11 or newer.
-- Maintainers use a globally installed CLI to run `npm run org:evidence`.
+  Static analysis also uses the CLI, Code Analyzer v5.13.0, and Java 17.
+- Maintainers use a globally installed, version-pinned CLI to run `npm run org:evidence`:
+  `@syntax-syllogism/sf-project-evidence@0.4.0`, the `evidenceCli` pin in `evidence.config.mjs`.
   See the [org evidence catalog](evidence/README.md).
 
 ## Local gate
@@ -21,11 +30,15 @@
 
 1. `npm ci`, only when `node_modules` is missing.
 2. `npm test` runs Prettier, markdownlint, the metadata, analyzer runner, CI
-   workflow, and contract package tests, `contract:check`, and `npm run test:org`
-   with mocked Salesforce CLI responses. The CI workflow test uses Bash and a
-   simulated CLI. The contract package test checks the staged npm package and
-   runs its publish step against a fake `npm`. The metadata test is
-   `scripts/test/object-model.test.mjs`.
+   workflow, contract package, and setup bundle tests, `contract:check`, and
+   `npm run test:org` with mocked Salesforce CLI responses. The CI workflow
+   test uses Bash and a simulated CLI and parses both workflows with `yaml` to
+   guard their pins, job permissions, and fork-PR condition. The contract
+   package test checks that the publish job installs dependencies and runs
+   `contract:check` before staging the package, checks the staged npm package,
+   and runs its publish step against a fake `npm`. The setup bundle test builds
+   the ZIP, inspects its contents, and checks the missing-`zip` error. The
+   metadata test is `scripts/test/object-model.test.mjs`.
 3. `npm run format:apex:check` for Apex formatting.
 4. `npm run analyze` for static analysis. The local gate skips this check if
    the Salesforce CLI or its Code Analyzer plugin is absent.
@@ -210,7 +223,7 @@ standalone errors and rows with no action.
 | `wouldUnfreeze`                 | Planned to unfreeze a user login.                               |
 | `wouldUpdate`                   | Planned to update a user.                                       |
 
-## Run counts
+## Run counts and status
 
 The writer stores Planned, Applied, Error and Unmanaged as snapshots of the run.
 Summary logging can create a Run with no Items, so rolling up Items would lose
@@ -219,6 +232,25 @@ the summary counts. Each count can be blank or non-negative, and the
 different units across modes, and the extension can report errors for Items
 that are outside its Planned count, so the counts have no ordering rule such as
 Applied + Error ≤ Planned.
+
+Status (`wdn_Status__c`) is the optional, writer-set outcome of an apply:
+
+| Status    | Meaning                                                                                   |
+| --------- | ----------------------------------------------------------------------------------------- |
+| `Applied` | The apply finished and returned results. Error Count still records any per-item failures. |
+| `Aborted` | The apply stopped before returning results. Changes made before the stop can remain.      |
+
+A writer updated to set Status records an aborted apply as `Aborted` and does not
+add the abort to Error Count. Warden CLI versions without Status support leave it
+blank and record an aborted apply as Error Count 1, which looks the same in that
+count as one per-item failure. This legacy behavior continues during rollout
+until callers upgrade to a CLI version that writes Status, and existing Runs are
+not backfilled.
+
+Status has no default. It stays blank while an apply is in progress, and on Runs
+whose writer does not set it, including Runs created before the field existed. A
+blank Status therefore does not mean that an apply succeeded. The picklist is
+unrestricted.
 
 ## Testing record sharing
 
@@ -233,7 +265,19 @@ and then `sfdx-source/unpackaged`. Follow the
 ## Changing metadata
 
 - Regenerate `contract.json` with `npm run contract:generate` after changing
-  metadata or the package version. `npm test` fails while the file is stale.
+  metadata or the package version. `npm test` fails while the file is stale,
+  and `contract:check` also fails when the package version matches a promoted
+  row in [releases](releases.md#promotion). Raise `versionNumber` in
+  `sfdx-project.json` after promotion. The contract records each field's
+  `required` and schema `readOnly` expectations, text `length`, `unique`,
+  `externalId`, `caseSensitive` and `restrictedPicklist` constraints, plus
+  each object's `validationRules`.
+  Fields exposed read-only by the permission-set field permissions, such as the
+  trigger-maintained assignment and component keys, also record
+  `readOnlyByPermissionSet: true`. The org check compares the schema and picklist
+  expectations with the describe result and the validation rules with the
+  Tooling API; it does not compare `readOnlyByPermissionSet` against
+  `updateable`.
 - `scripts/test/object-model.test.mjs` lists the expected field API names for
   each object. When you add or remove a field, update that list in the same
   change, and place the field on its object's layout. The test fails for any

@@ -10,7 +10,8 @@ export const BASE_PERMISSION_SETS = [PUBLISHER, INTEGRATION, MAINTENANCE, VIEWER
 // permission set. The harness creates it in the evidence org; it is never
 // packaged and grants no Ledger Maintenance, View All or Modify All.
 export const DELETE_PROBE = 'Warden_Evidence_Delete_Probe';
-const ASSIGNMENT_CREATE_PROBE = 'Warden_Evidence_Assignment_Create_Probe';
+export const ASSIGNMENT_CREATE_PROBE = 'Warden_Evidence_Assignment_Create_Probe';
+export const PROBE_PERMISSION_SETS = [DELETE_PROBE, ASSIGNMENT_CREATE_PROBE];
 const ASSIGNMENT = 'wdn_Persona_Assignment__c';
 export const LEDGER_OBJECTS = ['wdn_Reconciliation_Run__c', 'wdn_Reconciliation_Item__c', 'wdn_Provisioned_Grant__c'];
 
@@ -80,4 +81,20 @@ function withProbePermission(ctx, userId, permissionSetId, action) {
   } finally {
     ctx.sfJson(['data', 'delete', 'record', '--sobject', 'PermissionSetAssignment', '--record-id', assignmentId]);
   }
+}
+
+export function removeProbePermissionSets(ctx) {
+  const { soqlLiteral } = ctx.lib;
+  const names = PROBE_PERMISSION_SETS.map(soqlLiteral).join(', ');
+  const permissionSets = ctx.soql(`SELECT Id FROM PermissionSet WHERE Name IN (${names})`);
+  if (permissionSets.length === 0) return 0;
+  const ids = permissionSets.map(({ Id }) => soqlLiteral(Id)).join(', ');
+  const assignments = ctx.soql(`SELECT Id FROM PermissionSetAssignment WHERE PermissionSetId IN (${ids})`);
+  for (const { Id } of assignments) {
+    ctx.sfJson(['data', 'delete', 'record', '--sobject', 'PermissionSetAssignment', '--record-id', Id]);
+  }
+  for (const { Id } of permissionSets) {
+    ctx.sfJson(['data', 'delete', 'record', '--sobject', 'PermissionSet', '--record-id', Id]);
+  }
+  return permissionSets.length;
 }

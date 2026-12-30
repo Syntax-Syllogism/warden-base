@@ -23,10 +23,17 @@ try {
   cpSync(join(root, sourcePath), join(staging, sourcePath), { recursive: true });
   cpSync(join(root, 'personas'), join(staging, 'personas'), { recursive: true });
   writeFileSync(join(staging, 'sfdx-project.json'), JSON.stringify(project, null, 2) + '\n');
-  execFileSync('zip', ['-qr', filename, sourcePath, 'personas', 'sfdx-project.json'], {
-    cwd: staging,
-    stdio: 'inherit',
-  });
+  try {
+    execFileSync('zip', ['-qr', filename, sourcePath, 'personas', 'sfdx-project.json'], {
+      cwd: staging,
+      stdio: 'inherit',
+    });
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      throw new Error("setup-bundle.mjs requires the 'zip' executable on PATH");
+    }
+    throw error;
+  }
   copyFileSync(join(staging, filename), filename);
 } finally {
   rmSync(staging, { recursive: true, force: true });

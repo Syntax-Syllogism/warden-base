@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { readMetadata } from '../../contract.mjs';
-import { BASE_PERMISSION_SETS, INTEGRATION, PUBLISHER } from './permissions.mjs';
+import { BASE_PERMISSION_SETS, INTEGRATION, PUBLISHER, removeProbePermissionSets } from './permissions.mjs';
 
 export const READ_WRITE = 'wdn_ReadWrite';
 export const READ_ONLY = 'wdn_ReadOnly';
@@ -123,6 +123,89 @@ export async function retrieveOwnerRules(ctx) {
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+}
+
+// Teardown prerequisites before uninstalling the package: remove the packaged
+// permission-set assignments, empty the persona public groups, delete the
+// org-only probe permission sets (and any leftover assignments on them), and
+// delete the unpackaged owner-based sharing rules.
+export function removePersonaAssignments(ctx) {
+  const names = BASE_PERMISSION_SETS.map(ctx.lib.soqlLiteral).join(', ');
+  const rows = ctx.soql(
+    `SELECT Id FROM PermissionSetAssignment WHERE PermissionSet.IsOwnedByProfile = false AND PermissionSet.Name IN (${names})`,
+  );
+  for (const { Id } of rows) {
+    ctx.sfJson(['data', 'delete', 'record', '--sobject', 'PermissionSetAssignment', '--record-id', Id]);
+  }
+  return rows.length;
+}
+
+export function removePersonaGroupMembers(ctx) {
+  let removed = 0;
+  for (const group of [READ_WRITE, READ_ONLY]) {
+    const id = groupId(ctx, group);
+    const rows = ctx.soql(`SELECT Id FROM GroupMember WHERE GroupId = '${id}'`);
+    for (const { Id } of rows) {
+      ctx.sfJson(['data', 'delete', 'record', '--sobject', 'GroupMember', '--record-id', Id]);
+      removed++;
+    }
+  }
+  return removed;
+}
+
+export function removeSharingRules(ctx) {
+  const directory = mkdtempSync(join(tmpdir(), 'warden-sharing-delete-'));
+  try {
+    const { sourceApiVersion } = JSON.parse(readFileSync(join(ctx.root, 'sfdx-project.json'), 'utf8'));
+    const manifest = join(directory, 'package.xml');
+    const destructive = join(directory, 'destructiveChanges.xml');
+    const members = PRIVATE_OBJECTS.flatMap((object) => [
+      `${object}.wdn_ReadWrite_To_ReadOnly`,
+      `${object}.wdn_ReadWrite_To_ReadWrite`,
+    ]);
+    writeFileSync(
+      manifest,
+      `<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <version>${sourceApiVersion}</version>
+</Package>
+`,
+    );
+    writeFileSync(
+      destructive,
+      `<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>${members.join('</members>\n        <members>')}</members>
+        <name>SharingOwnerRule</name>
+    </types>
+    <version>${sourceApiVersion}</version>
+</Package>
+`,
+    );
+    ctx.sfJson([
+      'project',
+      'deploy',
+      'start',
+      '--manifest',
+      manifest,
+      '--pre-destructive-changes',
+      destructive,
+      '--wait',
+      '10',
+      '--concise',
+    ]);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+export function teardownPersonaSharing(ctx) {
+  const assignments = removePersonaAssignments(ctx);
+  const groupMembers = removePersonaGroupMembers(ctx);
+  const probePermissionSets = removeProbePermissionSets(ctx);
+  removeSharingRules(ctx);
+  return { assignments, groupMembers, probePermissionSets };
 }
 
 // Provision fixture users through the shipped personas. Restore their

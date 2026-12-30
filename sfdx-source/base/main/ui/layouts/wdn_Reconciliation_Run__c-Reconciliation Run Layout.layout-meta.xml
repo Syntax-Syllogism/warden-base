@@ -16,6 +16,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+                <field>wdn_Status__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
                 <field>wdn_Scope__c</field>
             </layoutItems>
             <layoutItems>

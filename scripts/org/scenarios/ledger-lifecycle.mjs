@@ -14,6 +14,10 @@ import { bootstrapPersonas, deploySharingRules, waitForShares } from '../lib/sha
 const OUTSIDER_KEY = 'base-no-group';
 const VIEWER_KEY = 'base-viewer';
 
+function logFlag(result, key) {
+  return new RegExp(`\\|DEBUG\\|${key}=true\\b`).test(result?.logs ?? '');
+}
+
 function denied(operation, record, status) {
   return `
     {
@@ -57,8 +61,8 @@ export async function exerciseSharing(ctx) {
   const grant = `new wdn_Provisioned_Grant__c(Id='${grantId}', wdn_Revoked_On__c=System.now(), wdn_Revoked_By_Run__c='${runId}')`;
   const assignment = `new wdn_Persona_Assignment__c(Id='${assignmentId}', wdn_Status__c='Revoked')`;
   const item = `new wdn_Reconciliation_Item__c(wdn_Reconciliation_Run__c='${runId}', wdn_User_Key__c='other-owner', wdn_Status__c='Planned')`;
-  const outsider = isolate(OUTSIDER_KEY, INTEGRATION, () => {
-    const result = ctx.runAnonymous(
+  const outsiderResult = isolate(OUTSIDER_KEY, INTEGRATION, () =>
+    ctx.runAnonymous(
       `
       wdn_Reconciliation_Run__c own = new wdn_Reconciliation_Run__c(wdn_Mode__c='Preview');
       Database.insert(own, true, AccessLevel.USER_MODE);
@@ -68,45 +72,59 @@ export async function exerciseSharing(ctx) {
       ${[run, grant, assignment].map((record) => denied('update', record, inaccessible)).join('\n')}
       ${denied('insert', item, 'INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY')}
       System.debug('RUN=' + own.Id);
+      System.debug('OUTSIDER_OK=true');
     `,
       { asUser: OUTSIDER_KEY },
-    );
-    return logId(result, 'RUN');
-  });
-  ctx.check('Integration outside the groups can write its own Run and is denied cross-owner access', true);
+    ),
+  );
+  const outsider = logId(outsiderResult, 'RUN');
+  ctx.check(
+    'Integration outside the groups can write its own Run and is denied cross-owner access',
+    logFlag(outsiderResult, 'OUTSIDER_OK'),
+    outsider,
+  );
 
   const hidden = `System.assertEquals(0, [SELECT count() FROM wdn_Reconciliation_Run__c WHERE Id='${outsider}' WITH USER_MODE]);`;
-  isolate(INTEGRATION_KEY, INTEGRATION, () =>
+  const writerResult = isolate(INTEGRATION_KEY, INTEGRATION, () =>
     ctx.runAnonymous(
       `
     ${hidden}
     ${[run, grant, assignment].map((record) => `Database.update(${record}, true, AccessLevel.USER_MODE);`).join('\n')}
     Database.insert(${item}, true, AccessLevel.USER_MODE);
+    System.debug('WRITER_OK=true');
   `,
       { asUser: INTEGRATION_KEY },
     ),
   );
-  ctx.check('Read/Write member updates admin-owned records and cannot see the non-member Run', true);
+  ctx.check(
+    'Read/Write member updates admin-owned records and cannot see the non-member Run',
+    logFlag(writerResult, 'WRITER_OK'),
+  );
 
-  isolate(VIEWER_KEY, VIEWER, () =>
+  const viewerResult = isolate(VIEWER_KEY, VIEWER, () =>
     ctx.runAnonymous(
       `
     ${hidden}
     ${[...targets, ['wdn_Reconciliation_Item__c', itemId], ['wdn_Persona_Component__c', componentId]].map(([object, id]) => `System.assertEquals(1, [SELECT count() FROM ${object} WHERE Id='${id}' WITH USER_MODE]);`).join('\n')}
+    System.debug('VIEWER_OK=true');
   `,
       { asUser: VIEWER_KEY },
     ),
   );
-  isolate(VIEWER_KEY, INTEGRATION, () =>
+  const viewerWithEditResult = isolate(VIEWER_KEY, INTEGRATION, () =>
     ctx.runAnonymous(
       `
     System.assertEquals(1, [SELECT count() FROM wdn_Reconciliation_Run__c WHERE Id='${runId}' WITH USER_MODE]);
     ${denied('update', run, inaccessible)}
+    System.debug('VIEWER_WITH_EDIT_OK=true');
   `,
       { asUser: VIEWER_KEY },
     ),
   );
-  ctx.check('Read Only member sees member-owned records but cannot edit them even with Integration', true);
+  ctx.check(
+    'Read Only member sees member-owned records but cannot edit them even with Integration',
+    logFlag(viewerResult, 'VIEWER_OK') && logFlag(viewerWithEditResult, 'VIEWER_WITH_EDIT_OK'),
+  );
   ctx.artifact('scenario/cross-owner-sharing.json', {
     personaId,
     assignmentId,
@@ -117,7 +135,7 @@ export async function exerciseSharing(ctx) {
   });
 }
 
-function exerciseGuard(ctx, { grantId, runId, itemId }) {
+export function exerciseGuard(ctx, { grantId, runId, itemId }) {
   const item = `new wdn_Reconciliation_Item__c(Id='${itemId}')`;
   const grant = `new wdn_Provisioned_Grant__c(Id='${grantId}')`;
   const grantUpdate = (fields) => `new wdn_Provisioned_Grant__c(Id='${grantId}', ${fields})`;
@@ -128,16 +146,37 @@ function exerciseGuard(ctx, { grantId, runId, itemId }) {
   guardedRunDelete(ctx, 'Run delete blocked');
   blocked('Item delete blocked', 'delete', item);
 
-  ctx.runAnonymous(
+  const stamped = ctx.runAnonymous(
     `
     Database.update(${grantUpdate(`wdn_Revoked_On__c=System.now(), wdn_Revoked_By_Run__c='${runId}'`)}, true, AccessLevel.USER_MODE);
     Database.update(new wdn_Reconciliation_Run__c(Id='${runId}', wdn_Applied_Count__c=1), true, AccessLevel.USER_MODE);
     Database.update(new wdn_Reconciliation_Item__c(Id='${itemId}', wdn_Status__c='Applied'), true, AccessLevel.USER_MODE);
+    wdn_Provisioned_Grant__c revoked = [
+      SELECT wdn_Revoked_On__c, wdn_Revoked_By_Run__c
+      FROM wdn_Provisioned_Grant__c
+      WHERE Id='${grantId}'
+      WITH USER_MODE
+    ];
+    System.debug('STAMPED=' + (revoked.wdn_Revoked_On__c != null && revoked.wdn_Revoked_By_Run__c == '${runId}'));
+    wdn_Reconciliation_Run__c updatedRun = [
+      SELECT wdn_Applied_Count__c
+      FROM wdn_Reconciliation_Run__c
+      WHERE Id='${runId}'
+      WITH USER_MODE
+    ];
+    System.debug('RUN_UPDATED=' + (updatedRun.wdn_Applied_Count__c == 1));
+    wdn_Reconciliation_Item__c updatedItem = [
+      SELECT wdn_Status__c
+      FROM wdn_Reconciliation_Item__c
+      WHERE Id='${itemId}'
+      WITH USER_MODE
+    ];
+    System.debug('ITEM_UPDATED=' + (updatedItem.wdn_Status__c == 'Applied'));
   `,
     { asUser: INTEGRATION_KEY },
   );
-  ctx.check('First two-field revocation stamp accepted', true);
-  ctx.check('Run and Item field updates accepted', true);
+  ctx.check('First two-field revocation stamp accepted', logFlag(stamped, 'STAMPED'));
+  ctx.check('Run and Item field updates accepted', logFlag(stamped, 'RUN_UPDATED') && logFlag(stamped, 'ITEM_UPDATED'));
   blocked(
     'Second revocation stamp blocked',
     'update',
@@ -212,7 +251,7 @@ function observeUninstall(ctx, records) {
 export default {
   name: 'ledger-lifecycle',
   description: 'Guard, purge and uninstall',
-  requires: { package: true, scratch: true, exclusive: true },
+  requires: { package: true, scratch: true },
   identities: (ctx) => testIdentities(ctx, false, [OUTSIDER_KEY, VIEWER_KEY]),
   setup(ctx) {
     if (ctx.securityType !== 'AdminsOnly') {

@@ -1,6 +1,6 @@
 {
   "name": "warden-base",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "scripts": {
     "prepare": "husky",
     "test": "npm run format:check && npm run lint:md && npm run test:metadata && npm run test:analyzer && npm run test:ci && npm run contract:check && npm run test:org",
@@ -13,7 +13,7 @@
     "test:apex": "aer test sfdx-source/base",
     "analyze": "node scripts/analyze.mjs",
     "test:analyzer": "node --test scripts/test/analyze.test.mjs",
-    "test:ci": "node --test scripts/test/ci-workflow.test.mjs scripts/test/contract-package.test.mjs",
+    "test:ci": "node --test scripts/test/ci-workflow.test.mjs scripts/test/contract-package.test.mjs scripts/test/setup-bundle.test.mjs",
     "gate": "node scripts/gate.mjs",
     "test:metadata": "node --test scripts/test/object-model.test.mjs",
     "contract:generate": "node scripts/contract.mjs",
@@ -25,12 +25,13 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "markdownlint-cli2": "^0.24.2",
-    "prettier": "^3.10.2",
-    "xml2js": "^0.6.2"
+    "prettier": "^3.10.3",
+    "xml2js": "^0.6.2",
+    "yaml": "^2.9.1"
   },
   "private": true,
   "description": "Ledger and persona schema for the warden CLI's Salesforce org writes (unlocked 2GP)",
   "overrides": {
-    "katex": "^0.18.2"
+    "katex": "0.18.10"
   }
 }

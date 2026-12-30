@@ -4,8 +4,10 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import test from 'node:test';
+import { readWorkflow, stepRun } from './workflows.mjs';
 
 const source = new URL('../../', import.meta.url);
+const workflow = readWorkflow(new URL('.github/workflows/publish.yml', source));
 const script = new URL('scripts/contract-package.mjs', source);
 const contents = readFileSync(new URL('contract.json', source));
 const contract = JSON.parse(contents);
@@ -87,16 +89,21 @@ test('staging rejects missing, malformed, and invalid contracts before creating 
   }
 });
 
+test('contract package publish checks installed dependencies and the generated contract before staging', () => {
+  const steps = workflow.jobs['publish-contract-package'].steps;
+  const install = steps.findIndex((step) => step.run?.trim() === 'npm ci --ignore-scripts');
+  const check = steps.findIndex((step) => step.run?.trim() === 'npm run contract:check');
+  const publish = steps.findIndex((step) => step.name === 'Publish contract package');
+  assert.ok(install >= 0, 'publish job must install dependencies with npm ci --ignore-scripts');
+  assert.ok(check > install, 'publish job must run contract:check after installing dependencies');
+  assert.ok(publish > check, 'publish job must run contract:check before staging the package');
+});
+
 test(
   'npm release publishes only a valid, matching contract with an absent version',
   { skip: process.platform === 'win32' },
   (t) => {
-    const workflow = readFileSync(new URL('.github/workflows/publish.yml', source), 'utf8');
-    const step = workflow.match(
-      /^ {6}- name: Publish contract package\n(?: {8}[^\n]*\n)*? {8}run: \|\n((?: {10}[^\n]*\n)+)/m,
-    );
-    assert.ok(step);
-    const command = step[1].replace(/^ {10}/gm, '');
+    const command = stepRun(workflow, 'publish-contract-package', 'Publish contract package');
     const { root, staging, env } = fixture(t);
     const log = join(root, 'npm.log');
     writeFileSync(

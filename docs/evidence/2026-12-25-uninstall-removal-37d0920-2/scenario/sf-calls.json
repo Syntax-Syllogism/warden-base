@@ -1,0 +1,1770 @@
+[
+  {
+    "command": [
+      "org",
+      "create",
+      "scratch"
+    ],
+    "status": 0,
+    "result": {
+      "username": "[REDACTED]",
+      "scratchOrgInfo": {
+        "attributes": {
+          "type": "ScratchOrgInfo",
+          "url": "/services/data/v68.0/sobjects/ScratchOrgInfo/2SRfj0000066BlJGAU"
+        },
+        "Id": "2SRfj0000066BlJGAU",
+        "OwnerId": "00561000000K5URAA0",
+        "IsDeleted": false,
+        "Name": "00000332",
+        "CreatedDate": "2026-12-25T22:30:05.000+0000",
+        "CreatedById": "00561000000K5URAA0",
+        "LastModifiedDate": "2026-12-25T22:30:27.000+0000",
+        "LastModifiedById": "00561000000zL78AAE",
+        "SystemModstamp": "2026-12-25T22:30:27.000+0000",
+        "LastViewedDate": "2026-12-25T22:30:26.000+0000",
+        "LastReferencedDate": "2026-12-25T22:30:26.000+0000",
+        "Edition": "Developer",
+        "Username": "[REDACTED]",
+        "AdminEmail": null,
+        "OrgName": "warden-base scratch",
+        "DurationDays": 1,
+        "ConnectedAppConsumerKey": "PlatformCLI",
+        "ConnectedAppCallbackUrl": "http://localhost:1717/OauthRedirect",
+        "Namespace": null,
+        "Features": "API",
+        "Snapshot": null,
+        "Country": null,
+        "Language": null,
+        "Package2AncestorIds": null,
+        "SourceOrg": null,
+        "HasSampleData": false,
+        "Release": "Current",
+        "SignupUsername": "[REDACTED]",
+        "Status": "Active",
+        "ErrorCode": null,
+        "ScratchOrg": "[REDACTED]",
+        "SignupInstance": "USA660S",
+        "SignupCountry": "US",
+        "SignupLanguage": "en_US",
+        "SignupEmail": "[REDACTED]",
+        "SignupTrialDays": 1,
+        "LoginUrl": "[REDACTED]",
+        "Description": null,
+        "ExpirationDate": "2026-12-26",
+        "LastLoginDate": null,
+        "DeletedBy": null,
+        "DeletedDate": null
+      },
+      "authFields": {
+        "accessToken": "[REDACTED]",
+        "instanceUrl": "[REDACTED]",
+        "orgId": "[REDACTED]",
+        "username": "[REDACTED]",
+        "loginUrl": "[REDACTED]",
+        "clientId": "PlatformCLI",
+        "isDevHub": false,
+        "instanceApiVersion": "68.0",
+        "instanceApiVersionLastRetrieved": "12/26/2026, 12:30:29 AM",
+        "name": "warden-base scratch",
+        "instanceName": "USA660S",
+        "namespacePrefix": null,
+        "isSandbox": false,
+        "isScratch": true,
+        "trailExpirationDate": "2026-12-27T22:30:26.000+0000",
+        "orgEdition": "Developer Edition",
+        "devHubUsername": "[REDACTED]",
+        "created": "1798237805000",
+        "expirationDate": "2026-12-26",
+        "createdOrgInstance": "USA660S",
+        "tracksSource": true
+      },
+      "warnings": [],
+      "orgId": "[REDACTED]"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org create scratch --json' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release.",
+      "Record types defined in the scratch org definition file will stop being capitalized by default in a future release.\nSet the `org-capitalize-record-types` config var to `true` to enforce capitalization."
+    ]
+  },
+  {
+    "command": [
+      "org",
+      "display",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "id": "[REDACTED]",
+      "devHubId": "[REDACTED]",
+      "apiVersion": "68.0",
+      "accessToken": "[REDACTED]",
+      "instanceUrl": "[REDACTED]",
+      "username": "[REDACTED]",
+      "clientId": "PlatformCLI",
+      "status": "Active",
+      "expirationDate": "2026-12-26",
+      "createdBy": "[REDACTED]",
+      "edition": "Developer",
+      "orgName": "warden-base scratch",
+      "createdDate": "2026-12-25T22:30:05.000+0000",
+      "signupUsername": "[REDACTED]",
+      "alias": "warden-base-evidence-14ee4d83"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org display' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release."
+    ]
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Organization",
+            "url": "/services/data/v68.0/sobjects/Organization/[REDACTED]"
+          },
+          "Id": "[REDACTED]",
+          "OrganizationType": "Developer Edition",
+          "IsSandbox": true
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "package",
+      "install",
+      "--package"
+    ],
+    "status": 0,
+    "result": {
+      "attributes": {
+        "type": "PackageInstallRequest",
+        "url": "/services/data/v68.0/tooling/sobjects/PackageInstallRequest/0HfVA000003EV2D0AW"
+      },
+      "Id": "0HfVA000003EV2D0AW",
+      "IsDeleted": false,
+      "CreatedDate": "2026-12-25T22:31:02.000+0000",
+      "CreatedById": "005VA00000sWa6fYAC",
+      "LastModifiedDate": "2026-12-25T22:31:02.000+0000",
+      "LastModifiedById": "005VA00000sWa6fYAC",
+      "SystemModstamp": "2026-12-25T22:31:02.000+0000",
+      "SubscriberPackageVersionKey": "04tfj000000uCzNAAU",
+      "NameConflictResolution": "Block",
+      "SecurityType": "None",
+      "PackageInstallSource": "U",
+      "ProfileMappings": null,
+      "Password": "[REDACTED]",
+      "EnableRss": false,
+      "UpgradeType": "mixed-mode",
+      "ApexCompileType": "all",
+      "SkipHandlers": null,
+      "Status": "SUCCESS",
+      "Errors": null
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "[REDACTED]License",
+            "url": "/services/data/v68.0/sobjects/[REDACTED]License/100VA00000l4KkBYAU"
+          },
+          "Name": "Salesforce",
+          "TotalLicenses": 2,
+          "UsedLicenses": 1
+        },
+        {
+          "attributes": {
+            "type": "[REDACTED]License",
+            "url": "/services/data/v68.0/sobjects/[REDACTED]License/100VA00000l4KkJYAU"
+          },
+          "Name": "Salesforce Platform",
+          "TotalLicenses": 3,
+          "UsedLicenses": 0
+        }
+      ],
+      "totalSize": 2,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eVA00000E8RxaYAF"
+          },
+          "Id": "00eVA00000E8RxaYAF",
+          "UserLicense": {
+            "attributes": {
+              "type": "[REDACTED]License",
+              "url": "/services/data/v68.0/sobjects/[REDACTED]License/100VA00000l4KkJYAU"
+            },
+            "Name": "Salesforce Platform"
+          }
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "create",
+      "user"
+    ],
+    "status": 0,
+    "result": {
+      "orgId": "[REDACTED]",
+      "permissionSetAssignments": [],
+      "fields": {
+        "id": "005VA00000sYDmxYAG",
+        "username": "[REDACTED]",
+        "alias": "U[REDACTED]",
+        "email": "[REDACTED]",
+        "emailencodingkey": "UTF-8",
+        "languagelocalekey": "en_US",
+        "localesidkey": "en_US",
+        "profileid": "00eVA00000E8RxaYAF",
+        "lastname": "[REDACTED]",
+        "timezonesidkey": "America/Los_Angeles"
+      }
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "display",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "id": "[REDACTED]",
+      "apiVersion": "68.0",
+      "accessToken": "[REDACTED]",
+      "instanceUrl": "[REDACTED]",
+      "username": "[REDACTED]",
+      "clientId": "PlatformCLI",
+      "connectedStatus": "Connected"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org display' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release."
+    ]
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Profile",
+            "url": "/services/data/v68.0/sobjects/Profile/00eVA00000E8RxaYAF"
+          },
+          "Id": "00eVA00000E8RxaYAF",
+          "UserLicense": {
+            "attributes": {
+              "type": "[REDACTED]License",
+              "url": "/services/data/v68.0/sobjects/[REDACTED]License/100VA00000l4KkJYAU"
+            },
+            "Name": "Salesforce Platform"
+          }
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "create",
+      "user"
+    ],
+    "status": 0,
+    "result": {
+      "orgId": "[REDACTED]",
+      "permissionSetAssignments": [],
+      "fields": {
+        "id": "005VA00000sYEnpYAG",
+        "username": "[REDACTED]",
+        "alias": "U[REDACTED]",
+        "email": "[REDACTED]",
+        "emailencodingkey": "UTF-8",
+        "languagelocalekey": "en_US",
+        "localesidkey": "en_US",
+        "profileid": "00eVA00000E8RxaYAF",
+        "lastname": "[REDACTED]",
+        "timezonesidkey": "America/Los_Angeles"
+      }
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "display",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "id": "[REDACTED]",
+      "apiVersion": "68.0",
+      "accessToken": "[REDACTED]",
+      "instanceUrl": "[REDACTED]",
+      "username": "[REDACTED]",
+      "clientId": "PlatformCLI",
+      "connectedStatus": "Connected"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org display' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release."
+    ]
+  },
+  {
+    "command": [
+      "package",
+      "installed",
+      "list"
+    ],
+    "status": 0,
+    "result": [
+      {
+        "Id": "0A3VA000004CSXi0AO",
+        "SubscriberPackageId": "033fj000000tu81AAA",
+        "SubscriberPackageName": "warden-base",
+        "SubscriberPackageNamespace": null,
+        "SubscriberPackageVersionId": "04tfj000000uCzNAAU",
+        "SubscriberPackageVersionName": "ver 0.3.0",
+        "SubscriberPackageVersionNumber": "0.3.0.1",
+        "VersionSettings": ""
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "command": [
+      "project",
+      "deploy",
+      "start"
+    ],
+    "status": 0,
+    "result": {
+      "checkOnly": false,
+      "completedDate": "2026-12-25T22:33:39.000Z",
+      "createdBy": "005VA00000sWa6f",
+      "createdByName": "[REDACTED] [REDACTED]",
+      "createdDate": "2026-12-25T22:33:37.000Z",
+      "details": {
+        "componentSuccesses": [
+          {
+            "changed": true,
+            "componentType": "SharingRules",
+            "created": false,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona_Assignment__c.sharingRules",
+            "fullName": "wdn_Persona_Assignment__c",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingRules",
+            "created": false,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona__c.sharingRules",
+            "fullName": "wdn_Persona__c",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingRules",
+            "created": false,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Provisioned_Grant__c.sharingRules",
+            "fullName": "wdn_Provisioned_Grant__c",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingRules",
+            "created": false,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Reconciliation_Run__c.sharingRules",
+            "fullName": "wdn_Reconciliation_Run__c",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona_Assignment__c.sharingRules",
+            "fullName": "wdn_Persona_Assignment__c.wdn_ReadWrite_To_ReadOnly",
+            "id": "02eVA000003aRkjYAE",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona_Assignment__c.sharingRules",
+            "fullName": "wdn_Persona_Assignment__c.wdn_ReadWrite_To_ReadWrite",
+            "id": "02eVA000003aRkkYAE",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona__c.sharingRules",
+            "fullName": "wdn_Persona__c.wdn_ReadWrite_To_ReadOnly",
+            "id": "02eVA000003aRklYAE",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Persona__c.sharingRules",
+            "fullName": "wdn_Persona__c.wdn_ReadWrite_To_ReadWrite",
+            "id": "02eVA000003aRkmYAE",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Provisioned_Grant__c.sharingRules",
+            "fullName": "wdn_Provisioned_Grant__c.wdn_ReadWrite_To_ReadOnly",
+            "id": "02eVA000003aRknYAE",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Provisioned_Grant__c.sharingRules",
+            "fullName": "wdn_Provisioned_Grant__c.wdn_ReadWrite_To_ReadWrite",
+            "id": "02eVA000003aRkoYAE",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Reconciliation_Run__c.sharingRules",
+            "fullName": "wdn_Reconciliation_Run__c.wdn_ReadWrite_To_ReadOnly",
+            "id": "02eVA000003aRkpYAE",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "SharingOwnerRule",
+            "created": true,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "sharingRules/wdn_Reconciliation_Run__c.sharingRules",
+            "fullName": "wdn_Reconciliation_Run__c.wdn_ReadWrite_To_ReadWrite",
+            "id": "02eVA000003aRkqYAE",
+            "success": true
+          },
+          {
+            "changed": true,
+            "componentType": "",
+            "created": false,
+            "createdDate": "2026-12-25T22:33:39.000Z",
+            "deleted": false,
+            "fileName": "package.xml",
+            "fullName": "package.xml",
+            "success": true
+          }
+        ],
+        "runTestResult": {
+          "numFailures": 0,
+          "numTestsRun": 0,
+          "totalTime": 0,
+          "codeCoverage": [],
+          "codeCoverageWarnings": [],
+          "failures": [],
+          "flowCoverage": [],
+          "flowCoverageWarnings": [],
+          "successes": []
+        },
+        "componentFailures": []
+      },
+      "done": true,
+      "id": "0AfVA00000OyYqb0AF",
+      "ignoreWarnings": false,
+      "lastModifiedDate": "2026-12-25T22:33:39.000Z",
+      "numberComponentErrors": 0,
+      "numberComponentsDeployed": 12,
+      "numberComponentsTotal": 12,
+      "numberFiles": "6",
+      "numberTestErrors": 0,
+      "numberTestsCompleted": 0,
+      "numberTestsTotal": 0,
+      "rollbackOnError": true,
+      "runTestsEnabled": false,
+      "startDate": "2026-12-25T22:33:38.000Z",
+      "status": "Succeeded",
+      "success": true,
+      "zipSize": 2249,
+      "files": [
+        {
+          "fullName": "wdn_Persona_Assignment__c.wdn_ReadWrite_To_ReadOnly",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona_Assignment__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Persona_Assignment__c.wdn_ReadWrite_To_ReadWrite",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona_Assignment__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Persona__c.wdn_ReadWrite_To_ReadOnly",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Persona__c.wdn_ReadWrite_To_ReadWrite",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Provisioned_Grant__c.wdn_ReadWrite_To_ReadOnly",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Provisioned_Grant__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Provisioned_Grant__c.wdn_ReadWrite_To_ReadWrite",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Provisioned_Grant__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Reconciliation_Run__c.wdn_ReadWrite_To_ReadOnly",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Reconciliation_Run__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Reconciliation_Run__c.wdn_ReadWrite_To_ReadWrite",
+          "type": "SharingOwnerRule",
+          "state": "Created",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Reconciliation_Run__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Persona_Assignment__c",
+          "type": "SharingRules",
+          "state": "Changed",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona_Assignment__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Persona__c",
+          "type": "SharingRules",
+          "state": "Changed",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Persona__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Provisioned_Grant__c",
+          "type": "SharingRules",
+          "state": "Changed",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Provisioned_Grant__c.sharingRules-meta.xml"
+        },
+        {
+          "fullName": "wdn_Reconciliation_Run__c",
+          "type": "SharingRules",
+          "state": "Changed",
+          "filePath": "sfdx-source/unpackaged/main/sharingRules/wdn_Reconciliation_Run__c.sharingRules-meta.xml"
+        }
+      ],
+      "zipFileCount": 5,
+      "deployUrl": "[REDACTED URL]"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "display",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "id": "[REDACTED]",
+      "devHubId": "[REDACTED]",
+      "apiVersion": "68.0",
+      "accessToken": "[REDACTED]",
+      "instanceUrl": "[REDACTED]",
+      "username": "[REDACTED]",
+      "clientId": "PlatformCLI",
+      "status": "Active",
+      "expirationDate": "2026-12-26",
+      "createdBy": "[REDACTED]",
+      "edition": "Developer",
+      "orgName": "warden-base scratch",
+      "createdDate": "2026-12-25T22:30:05.000+0000",
+      "signupUsername": "[REDACTED]",
+      "alias": "warden-base-evidence-14ee4d83"
+    },
+    "warnings": [
+      "Secrets are now hidden from 'sf org display' command output. Use the 'sf org auth' commands instead. As a temporary workaround, you can set SF_TEMP_SHOW_SECRETS=true to render these secrets. This workaround will be removed in an upcoming release."
+    ]
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "[REDACTED]",
+            "url": "/services/data/v68.0/sobjects/[REDACTED]/005VA00000sWa6fYAC"
+          },
+          "Id": "005VA00000sWa6fYAC"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Group",
+            "url": "/services/data/v68.0/sobjects/Group/00GVA00000ISzmA2AT"
+          },
+          "Id": "00GVA00000ISzmA2AT"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "create",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "011VA00000A442TYAR",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "assign",
+      "permset"
+    ],
+    "status": 0,
+    "result": {
+      "successes": [
+        {
+          "name": "[REDACTED]",
+          "value": "wdn_Integration"
+        }
+      ],
+      "failures": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "assign",
+      "permset"
+    ],
+    "status": 0,
+    "result": {
+      "successes": [
+        {
+          "name": "[REDACTED]",
+          "value": "wdn_Persona_Publisher"
+        }
+      ],
+      "failures": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "warden",
+      "persona",
+      "import"
+    ],
+    "status": 0,
+    "result": {
+      "personas": 4,
+      "components": 8
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "warden",
+      "provision",
+      "--users-def"
+    ],
+    "status": 0,
+    "result": {
+      "summary": {
+        "total": 2,
+        "created": 0,
+        "updated": 2,
+        "failed": 0,
+        "warnings": 0
+      },
+      "users": [
+        {
+          "key": "[REDACTED]",
+          "id": "005VA00000sYDmxYAG",
+          "userName": "[REDACTED]",
+          "username": "[REDACTED]",
+          "personas": [
+            "warden_operator"
+          ],
+          "matchedBy": "[REDACTED]name",
+          "matchValue": "[REDACTED]",
+          "matched": true,
+          "status": "updated",
+          "actions": [
+            "updated",
+            "assignedPermissionSet",
+            "addedPublicGroupMember"
+          ],
+          "errors": [],
+          "grants": [
+            {
+              "type": "Permission Set",
+              "targetId": "0PSVA00000AaDtq4AF",
+              "label": "Warden Integration",
+              "refs": [
+                "wdn_Integration"
+              ],
+              "assignmentId": "0PaVA00000fvaFF0AY"
+            },
+            {
+              "type": "Public Group",
+              "targetId": "00GVA00000ISzmA2AT",
+              "label": "Warden Read/Write",
+              "refs": [
+                "wdn_ReadWrite"
+              ],
+              "assignmentId": "011VA00000A447JYAR"
+            }
+          ]
+        },
+        {
+          "key": "[REDACTED]",
+          "id": "005VA00000sYEnpYAG",
+          "userName": "[REDACTED]",
+          "username": "[REDACTED]",
+          "personas": [
+            "warden_viewer"
+          ],
+          "matchedBy": "[REDACTED]name",
+          "matchValue": "[REDACTED]",
+          "matched": true,
+          "status": "updated",
+          "actions": [
+            "updated",
+            "assignedPermissionSet",
+            "addedPublicGroupMember"
+          ],
+          "errors": [],
+          "grants": [
+            {
+              "type": "Permission Set",
+              "targetId": "0PSVA00000AaDtp4AF",
+              "label": "Warden Base Viewer",
+              "refs": [
+                "wdn_Base_Viewer"
+              ],
+              "assignmentId": "0PaVA00000fvaIT0AY"
+            },
+            {
+              "type": "Public Group",
+              "targetId": "00GVA00000ISzm92AD",
+              "label": "Warden Read Only",
+              "refs": [
+                "wdn_ReadOnly"
+              ],
+              "assignmentId": "011VA00000A448vYAB"
+            }
+          ]
+        }
+      ],
+      "personaSource": "org (wdn_Persona__c, 4 personas)"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "PermissionSetAssignment",
+            "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaVA00000fvaIT0AY"
+          },
+          "Id": "0PaVA00000fvaIT0AY",
+          "Assignee": {
+            "attributes": {
+              "type": "[REDACTED]",
+              "url": "/services/data/v68.0/sobjects/[REDACTED]/005VA00000sYEnpYAG"
+            },
+            "Username": "[REDACTED]"
+          },
+          "PermissionSet": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSVA00000AaDtp4AF"
+            },
+            "Name": "wdn_Base_Viewer"
+          }
+        },
+        {
+          "attributes": {
+            "type": "PermissionSetAssignment",
+            "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaVA00000fvaFF0AY"
+          },
+          "Id": "0PaVA00000fvaFF0AY",
+          "Assignee": {
+            "attributes": {
+              "type": "[REDACTED]",
+              "url": "/services/data/v68.0/sobjects/[REDACTED]/005VA00000sYDmxYAG"
+            },
+            "Username": "[REDACTED]"
+          },
+          "PermissionSet": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSVA00000AaDtq4AF"
+            },
+            "Name": "wdn_Integration"
+          }
+        }
+      ],
+      "totalSize": 2,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "[REDACTED]",
+            "url": "/services/data/v68.0/sobjects/[REDACTED]/005VA00000sYDmxYAG"
+          },
+          "Id": "005VA00000sYDmxYAG"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Group",
+            "url": "/services/data/v68.0/sobjects/Group/00GVA00000ISzmA2AT"
+          },
+          "Id": "00GVA00000ISzmA2AT"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "GroupMember",
+            "url": "/services/data/v68.0/sobjects/GroupMember/011VA00000A447JYAR"
+          },
+          "Id": "011VA00000A447JYAR"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "[REDACTED]",
+            "url": "/services/data/v68.0/sobjects/[REDACTED]/005VA00000sYEnpYAG"
+          },
+          "Id": "005VA00000sYEnpYAG"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Group",
+            "url": "/services/data/v68.0/sobjects/Group/00GVA00000ISzm92AD"
+          },
+          "Id": "00GVA00000ISzm92AD"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "GroupMember",
+            "url": "/services/data/v68.0/sobjects/GroupMember/011VA00000A448vYAB"
+          },
+          "Id": "011VA00000A448vYAB"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "PermissionSetAssignment",
+            "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaVA00000fvaIT0AY"
+          },
+          "Id": "0PaVA00000fvaIT0AY",
+          "Assignee": {
+            "attributes": {
+              "type": "[REDACTED]",
+              "url": "/services/data/v68.0/sobjects/[REDACTED]/005VA00000sYEnpYAG"
+            },
+            "Username": "[REDACTED]"
+          },
+          "PermissionSet": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSVA00000AaDtp4AF"
+            },
+            "Name": "wdn_Base_Viewer"
+          }
+        },
+        {
+          "attributes": {
+            "type": "PermissionSetAssignment",
+            "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaVA00000fvaFF0AY"
+          },
+          "Id": "0PaVA00000fvaFF0AY",
+          "Assignee": {
+            "attributes": {
+              "type": "[REDACTED]",
+              "url": "/services/data/v68.0/sobjects/[REDACTED]/005VA00000sYDmxYAG"
+            },
+            "Username": "[REDACTED]"
+          },
+          "PermissionSet": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSVA00000AaDtq4AF"
+            },
+            "Name": "wdn_Integration"
+          }
+        }
+      ],
+      "totalSize": 2,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "0PaVA00000fvaIT0AY",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "0PaVA00000fvaFF0AY",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "assign",
+      "permset"
+    ],
+    "status": 0,
+    "result": {
+      "successes": [
+        {
+          "name": "[REDACTED]",
+          "value": "wdn_Integration"
+        }
+      ],
+      "failures": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "PermissionSetAssignment",
+            "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaVA00000fvaGy0AI"
+          },
+          "Id": "0PaVA00000fvaGy0AI",
+          "PermissionSet": {
+            "attributes": {
+              "type": "PermissionSet",
+              "url": "/services/data/v68.0/sobjects/PermissionSet/0PSVA00000AaDtq4AF"
+            },
+            "Name": "wdn_Integration"
+          }
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "[REDACTED]",
+            "url": "/services/data/v68.0/sobjects/[REDACTED]/005VA00000sYDmxYAG"
+          },
+          "Id": "005VA00000sYDmxYAG"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "[REDACTED]",
+            "url": "/services/data/v68.0/sobjects/[REDACTED]/005VA00000sYDmxYAG"
+          },
+          "Id": "005VA00000sYDmxYAG"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "apex",
+      "run",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "success": true,
+      "compiled": true,
+      "compileProblem": "",
+      "exceptionMessage": "",
+      "exceptionStackTrace": "",
+      "line": -1,
+      "column": -1,
+      "logs": "68.0 APEX_CODE,DEBUG;APEX_PROFILING,INFO\nExecute Anonymous: \nExecute Anonymous:     wdn_Reconciliation_Run__c run = new wdn_Reconciliation_Run__c(wdn_Mode__c='Apply', wdn_Source_System__c='CLI');\nExecute Anonymous:     Database.insert(run, true, AccessLevel.USER_MODE);\nExecute Anonymous:     wdn_Reconciliation_Item__c item = new wdn_Reconciliation_Item__c(wdn_Reconciliation_Run__c=run.Id, wdn_[REDACTED]_Key__c='uninstall-removal', wdn_Status__c='Planned');\nExecute Anonymous:     Database.insert(item, true, AccessLevel.USER_MODE);\nExecute Anonymous:     wdn_Provisioned_Grant__c grant = new wdn_Provisioned_Grant__c(\nExecute Anonymous:       wdn_Target_Id__c='uninstall-removal', wdn_Target_Label__c='Org evidence', wdn_Type__c='Permission Set',\nExecute Anonymous:       wdn_[REDACTED]__c='005VA00000sYDmxYAG', wdn_Granted_By_Run__c=run.Id, wdn_Granted_On__c=System.now(),\nExecute Anonymous:       wdn_Persona_Assignment__c=null,\nExecute Anonymous:       wdn_Persona__c=null);\nExecute Anonymous:     Database.insert(grant, true, AccessLevel.USER_MODE);\nExecute Anonymous:     System.debug('RUN=' + run.Id);\nExecute Anonymous:     System.debug('ITEM=' + item.Id);\nExecute Anonymous:     System.debug('GRANT=' + grant.Id);\nExecute Anonymous:   \n14:40:04.149 (149709383)|USER_INFO|[EXTERNAL]|005VA00000sYDmx|[REDACTED]|(GMT-08:00) Pacific Standard Time (America/Los_Angeles)|GMT-08:00\n14:40:04.149 (149737353)|EXECUTION_STARTED\n14:40:04.149 (149769563)|CODE_UNIT_STARTED|[EXTERNAL]|execute_anonymous_apex\n14:40:04.149 (179669032)|CODE_UNIT_STARTED|[EXTERNAL]|Validation:wdn_Reconciliation_Run:new\n14:40:04.149 (179747651)|CODE_UNIT_FINISHED|Validation:wdn_Reconciliation_Run:new\n14:40:04.149 (301388414)|CODE_UNIT_STARTED|[EXTERNAL]|Validation:wdn_Provisioned_Grant:new\n14:40:04.149 (301442584)|CODE_UNIT_FINISHED|Validation:wdn_Provisioned_Grant:new\n14:40:04.149 (318626122)|USER_DEBUG|[12]|DEBUG|RUN=a05VA00000sYGHlYAO\n14:40:04.149 (318701682)|USER_DEBUG|[13]|DEBUG|ITEM=a04VA00000BWdBBYA1\n14:40:04.149 (318716752)|USER_DEBUG|[14]|DEBUG|GRANT=a03VA000024WOjrYAG\n14:40:04.370 (370330464)|CUMULATIVE_LIMIT_USAGE\n14:40:04.370 (370330464)|LIMIT_USAGE_FOR_NS|(default)|\n  Number of SOQL queries: 0 out of 100\n  Number of query rows: 0 out of 50000\n  Number of SOSL queries: 0 out of 20\n  Number of DML statements: 3 out of 150\n  Number of Publish Immediate DML: 0 out of 150\n  Number of DML rows: 3 out of 10000\n  Maximum CPU time: 0 out of 10000\n  Maximum heap size: 0 out of 10000000\n  Number of callouts: 0 out of 100\n  Number of Email Invocations: 0 out of 10\n  Number of future calls: 0 out of 50\n  Number of queueable jobs added to the queue: 0 out of 50\n  Number of Mobile Apex push calls: 0 out of 10\n\n14:40:04.370 (370330464)|CUMULATIVE_LIMIT_USAGE_END\n\n14:40:04.149 (370399014)|CODE_UNIT_FINISHED|execute_anonymous_apex\n14:40:04.149 (370415254)|EXECUTION_FINISHED\n"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "0PaVA00000fvaGy0AI",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "PermissionSetAssignment",
+            "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaVA00000fvMVp0AM"
+          },
+          "Id": "0PaVA00000fvMVp0AM"
+        },
+        {
+          "attributes": {
+            "type": "PermissionSetAssignment",
+            "url": "/services/data/v68.0/sobjects/PermissionSetAssignment/0PaVA00000fvaAP0AY"
+          },
+          "Id": "0PaVA00000fvaAP0AY"
+        }
+      ],
+      "totalSize": 2,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "0PaVA00000fvMVp0AM",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "0PaVA00000fvaAP0AY",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Group",
+            "url": "/services/data/v68.0/sobjects/Group/00GVA00000ISzmA2AT"
+          },
+          "Id": "00GVA00000ISzmA2AT"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "GroupMember",
+            "url": "/services/data/v68.0/sobjects/GroupMember/011VA00000A442TYAR"
+          },
+          "Id": "011VA00000A442TYAR"
+        },
+        {
+          "attributes": {
+            "type": "GroupMember",
+            "url": "/services/data/v68.0/sobjects/GroupMember/011VA00000A447JYAR"
+          },
+          "Id": "011VA00000A447JYAR"
+        }
+      ],
+      "totalSize": 2,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "011VA00000A442TYAR",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "011VA00000A447JYAR",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "Group",
+            "url": "/services/data/v68.0/sobjects/Group/00GVA00000ISzm92AD"
+          },
+          "Id": "00GVA00000ISzm92AD"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "GroupMember",
+            "url": "/services/data/v68.0/sobjects/GroupMember/011VA00000A448vYAB"
+          },
+          "Id": "011VA00000A448vYAB"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "delete",
+      "record"
+    ],
+    "status": 0,
+    "result": {
+      "id": "011VA00000A448vYAB",
+      "success": true,
+      "errors": []
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "project",
+      "deploy",
+      "start"
+    ],
+    "status": 0,
+    "result": {
+      "checkOnly": false,
+      "completedDate": "2026-12-25T22:43:24.000Z",
+      "createdBy": "005VA00000sWa6f",
+      "createdByName": "[REDACTED] [REDACTED]",
+      "createdDate": "2026-12-25T22:43:22.000Z",
+      "details": {
+        "componentFailures": [],
+        "runTestResult": {
+          "numFailures": 0,
+          "numTestsRun": 0,
+          "totalTime": 0,
+          "codeCoverage": [],
+          "codeCoverageWarnings": [],
+          "failures": [],
+          "flowCoverage": [],
+          "flowCoverageWarnings": [],
+          "successes": []
+        }
+      },
+      "done": true,
+      "id": "0AfVA00000OyZY90AN",
+      "ignoreWarnings": false,
+      "lastModifiedDate": "2026-12-25T22:43:24.000Z",
+      "numberComponentErrors": 0,
+      "numberComponentsDeployed": 8,
+      "numberComponentsTotal": 8,
+      "numberFiles": "2",
+      "numberTestErrors": 0,
+      "numberTestsCompleted": 0,
+      "numberTestsTotal": 0,
+      "rollbackOnError": true,
+      "runTestsEnabled": false,
+      "startDate": "2026-12-25T22:43:22.000Z",
+      "status": "Succeeded",
+      "success": true,
+      "zipSize": 617,
+      "files": [],
+      "zipFileCount": 2,
+      "deployUrl": "[REDACTED URL]"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "wdn_Reconciliation_Run__c",
+            "url": "/services/data/v68.0/sobjects/wdn_Reconciliation_Run__c/a05VA00000sYGHlYAO"
+          },
+          "Id": "a05VA00000sYGHlYAO"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "wdn_Reconciliation_Item__c",
+            "url": "/services/data/v68.0/sobjects/wdn_Reconciliation_Item__c/a04VA00000BWdBBYA1"
+          },
+          "Id": "a04VA00000BWdBBYA1"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [
+        {
+          "attributes": {
+            "type": "wdn_Provisioned_Grant__c",
+            "url": "/services/data/v68.0/sobjects/wdn_Provisioned_Grant__c/a03VA000024WOjrYAG"
+          },
+          "Id": "a03VA000024WOjrYAG"
+        }
+      ],
+      "totalSize": 1,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "package",
+      "uninstall",
+      "--package"
+    ],
+    "status": 0,
+    "result": {
+      "attributes": {
+        "type": "SubscriberPackageVersionUninstallRequest",
+        "url": "/services/data/v68.0/tooling/sobjects/SubscriberPackageVersionUninstallRequest/06yVA0000011DM1YAM"
+      },
+      "Id": "06yVA0000011DM1YAM",
+      "IsDeleted": false,
+      "CreatedDate": "2026-12-25T22:44:16.000+0000",
+      "CreatedById": "005VA00000sWa6fYAC",
+      "LastModifiedDate": "2026-12-25T22:44:16.000+0000",
+      "LastModifiedById": "005VA00000sWa6fYAC",
+      "SystemModstamp": "2026-12-25T22:44:16.000+0000",
+      "SubscriberPackageVersionId": "04tfj000000uCzNAAU",
+      "Status": "Success"
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "data",
+      "query",
+      "--target-org"
+    ],
+    "status": 0,
+    "result": {
+      "records": [],
+      "totalSize": 0,
+      "done": true
+    },
+    "warnings": []
+  },
+  {
+    "command": [
+      "package",
+      "installed",
+      "list"
+    ],
+    "status": 0,
+    "result": [],
+    "warnings": []
+  },
+  {
+    "command": [
+      "org",
+      "delete",
+      "scratch"
+    ],
+    "status": 0,
+    "result": {
+      "username": "[REDACTED]",
+      "orgId": "[REDACTED]"
+    },
+    "warnings": []
+  }
+]

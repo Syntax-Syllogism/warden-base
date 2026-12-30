@@ -4,18 +4,19 @@ import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync,
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import test from 'node:test';
+import { readWorkflow, stepRun, workflowStep } from './workflows.mjs';
 
-const workflow = readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8');
+const ciWorkflowUrl = new URL('../../.github/workflows/ci.yml', import.meta.url);
+const publishWorkflowUrl = new URL('../../.github/workflows/publish.yml', import.meta.url);
+const workflow = readWorkflow(ciWorkflowUrl);
+const publishWorkflow = readWorkflow(publishWorkflowUrl);
+const toolVersions = JSON.parse(readFileSync(new URL('../../tool-versions.json', import.meta.url), 'utf8'));
 
 test(
   'scratch-org isolates Salesforce state and cleans up after success or failure',
   { skip: process.platform === 'win32' },
   (t) => {
-    const step = workflow.match(
-      /^ {6}- name: Deploy and test base in a scratch org\n(?: {8}[^\n]*\n)*? {8}run: \|\n((?: {10}[^\n]*\n)+)/m,
-    );
-    assert.ok(step);
-    const script = step[1].replace(/^ {10}/gm, '');
+    const script = stepRun(workflow, 'scratch-org', 'Deploy and test base in a scratch org');
     const root = mkdtempSync(join(tmpdir(), 'warden-ci-test-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const runnerTemp = join(root, 'runner temp');
@@ -91,12 +92,7 @@ esac
 );
 
 test('release assets require the tag to match the contract version', { skip: process.platform === 'win32' }, (t) => {
-  const publish = readFileSync(new URL('../../.github/workflows/publish.yml', import.meta.url), 'utf8');
-  const step = publish.match(
-    /^ {6}- name: Upload contract and setup bundle\n(?: {8}[^\n]*\n)*? {8}run: \|\n((?: {10}[^\n]*\n)+)/m,
-  );
-  assert.ok(step);
-  const script = step[1].replace(/^ {10}/gm, '');
+  const script = stepRun(publishWorkflow, 'attach-contract', 'Upload contract and setup bundle');
   const root = mkdtempSync(join(tmpdir(), 'warden-release-test-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'scripts'));
@@ -143,5 +139,116 @@ test('release assets require the tag to match the contract version', { skip: pro
     } finally {
       closeSync(output);
     }
+  }
+});
+
+test('workflows pin actions, restrict id-token writes, and gate scratch-org to same-repo pull requests', () => {
+  const workflows = [
+    ['ci.yml', workflow],
+    ['publish.yml', publishWorkflow],
+  ];
+  const idTokenJobs = [];
+  const pins = [];
+  for (const [file, parsed] of workflows) {
+    if (parsed.permissions?.['id-token'] === 'write') idTokenJobs.push(`${file}:root`);
+    for (const [jobName, job] of Object.entries(parsed.jobs)) {
+      if (job.permissions?.['id-token'] === 'write') idTokenJobs.push(`${file}:${jobName}`);
+      if (job.uses) pins.push([`${file}:${jobName}`, job.uses]);
+      for (const [index, step] of (job.steps ?? []).entries()) {
+        if (step.uses) pins.push([`${file}:${jobName}:${step.name ?? index}`, step.uses]);
+      }
+    }
+  }
+  assert.deepEqual(idTokenJobs, ['publish.yml:publish-contract-package']);
+  assert.ok(pins.length > 0);
+  for (const [location, uses] of pins) {
+    assert.match(uses, /^[^@\s]+@[0-9a-f]{40}$/, `${location} must pin a 40-character SHA: ${uses}`);
+  }
+  assert.equal(
+    workflow.jobs['scratch-org'].if,
+    "github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository",
+  );
+});
+
+test('tool version pins drive the workflows and match the documented versions', () => {
+  const development = readFileSync(new URL('../../docs/development.md', import.meta.url), 'utf8');
+  const escape = (value) => value.replaceAll('.', '\\.');
+  assert.match(development, new RegExp(`Node\\.js ${escape(toolVersions.node)}\\b`));
+  assert.match(development, new RegExp(`Node ${escape(toolVersions.nodePublish)}\\b`));
+  assert.ok(development.includes(`\`afmt\` ${toolVersions.afmt}`));
+  assert.ok(development.includes(`pins it to ${toolVersions.sfCli}`));
+  assert.ok(development.includes(`Code Analyzer v${toolVersions.codeAnalyzer}`));
+  assert.ok(development.includes(`Java ${toolVersions.java}`));
+  assert.ok(development.includes('tool-versions.json'));
+
+  const setupNode = (parsed, jobName) => {
+    const step = parsed.jobs[jobName].steps.find((entry) => entry.uses?.startsWith('actions/setup-node@'));
+    assert.ok(step, `${jobName} is missing a setup-node step`);
+    return step;
+  };
+
+  for (const [file, parsed] of [
+    ['ci.yml', workflow],
+    ['publish.yml', publishWorkflow],
+  ]) {
+    for (const [jobName, job] of Object.entries(parsed.jobs)) {
+      if (!job.steps?.some((step) => step.uses?.startsWith('actions/setup-node@'))) continue;
+      const readStep = workflowStep(parsed, jobName, 'Read tool versions');
+      assert.equal(readStep.id, 'tools', `${file}:${jobName}`);
+      assert.ok(readStep.run.includes('tool-versions.json'), `${file}:${jobName}`);
+      const readIndex = job.steps.indexOf(readStep);
+      const setupIndex = job.steps.indexOf(setupNode(parsed, jobName));
+      assert.ok(readIndex < setupIndex, `${file}:${jobName} must read tool versions before setup-node`);
+    }
+  }
+
+  for (const jobName of ['fast-gate', 'code-analyzer', 'scratch-org']) {
+    assert.equal(
+      setupNode(workflow, jobName).with['node-version'],
+      '${{ steps.tools.outputs.node }}',
+      `ci.yml:${jobName}`,
+    );
+  }
+  assert.equal(setupNode(publishWorkflow, 'attach-contract').with['node-version'], '${{ steps.tools.outputs.node }}');
+  assert.equal(
+    setupNode(publishWorkflow, 'publish-contract-package').with['node-version'],
+    '${{ steps.tools.outputs.nodePublish }}',
+  );
+  const setupJava = workflow.jobs['code-analyzer'].steps.find((entry) => entry.uses?.startsWith('actions/setup-java@'));
+  assert.equal(setupJava?.with['java-version'], '${{ steps.tools.outputs.java }}');
+
+  assert.deepEqual(workflowStep(workflow, 'fast-gate', 'Install afmt').env, {
+    AFMT_VERSION: '${{ steps.tools.outputs.afmt }}',
+    AFMT_SHA256: '${{ steps.tools.outputs.afmtSha256 }}',
+  });
+  assert.deepEqual(workflowStep(workflow, 'code-analyzer', 'Install Salesforce CLI and Code Analyzer').env, {
+    SF_CLI_VERSION: '${{ steps.tools.outputs.sfCli }}',
+    CODE_ANALYZER_VERSION: '${{ steps.tools.outputs.codeAnalyzer }}',
+  });
+  assert.deepEqual(workflowStep(workflow, 'scratch-org', 'Install Salesforce CLI').env, {
+    SF_CLI_VERSION: '${{ steps.tools.outputs.sfCli }}',
+  });
+  assert.match(stepRun(workflow, 'fast-gate', 'Install afmt'), /\$\{AFMT_VERSION\}[\s\S]*\$?\{?AFMT_SHA256\}?/);
+  assert.match(
+    stepRun(workflow, 'code-analyzer', 'Install Salesforce CLI and Code Analyzer'),
+    /\$\{SF_CLI_VERSION\}[\s\S]*\$\{CODE_ANALYZER_VERSION\}/,
+  );
+  assert.match(stepRun(workflow, 'scratch-org', 'Install Salesforce CLI'), /\$\{SF_CLI_VERSION\}/);
+
+  const rawCi = readFileSync(ciWorkflowUrl, 'utf8');
+  const rawPublish = readFileSync(publishWorkflowUrl, 'utf8');
+  for (const raw of [rawCi, rawPublish]) {
+    for (const match of raw.matchAll(/\$\{\{ steps\.tools\.outputs\.(\w+) \}\}/g)) {
+      assert.ok(Object.hasOwn(toolVersions, match[1]), `tool-versions.json is missing ${match[1]}`);
+    }
+  }
+  for (const [label, value] of [
+    ['Salesforce CLI', toolVersions.sfCli],
+    ['Code Analyzer', toolVersions.codeAnalyzer],
+    ['afmt', toolVersions.afmt],
+    ['afmt checksum', toolVersions.afmtSha256],
+  ]) {
+    assert.ok(!rawCi.includes(value), `ci.yml duplicates the ${label} pin`);
+    assert.ok(!rawPublish.includes(value), `publish.yml duplicates the ${label} pin`);
   }
 });

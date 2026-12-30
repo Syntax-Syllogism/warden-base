@@ -1,37 +1,55 @@
 {
   "package": "warden-base",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "objects": {
     "wdn_Persona_Assignment__c": {
       "fields": {
         "Name": {
-          "type": "AutoNumber"
+          "type": "AutoNumber",
+          "required": true,
+          "readOnly": true
         },
         "wdn_Assignment_Key__c": {
           "type": "Text",
-          "readOnly": true
+          "required": false,
+          "readOnly": false,
+          "length": 255,
+          "unique": true,
+          "externalId": true,
+          "caseSensitive": false,
+          "readOnlyByPermissionSet": true
         },
         "wdn_Persona__c": {
           "type": "Lookup",
           "required": true,
+          "readOnly": false,
           "referenceTo": "wdn_Persona__c",
           "relationshipName": "wdn_PersonaAssignments"
         },
         "wdn_Revoked_By_Run__c": {
           "type": "Lookup",
+          "required": false,
+          "readOnly": false,
           "referenceTo": "wdn_Reconciliation_Run__c",
           "relationshipName": "wdn_RevokedAssignments"
         },
         "wdn_Revoked_By__c": {
           "type": "Lookup",
+          "required": false,
+          "readOnly": false,
           "referenceTo": "User",
           "relationshipName": "wdn_RevokedAssignments"
         },
         "wdn_Revoked_On__c": {
-          "type": "DateTime"
+          "type": "DateTime",
+          "required": false,
+          "readOnly": false
         },
         "wdn_Status__c": {
           "type": "Picklist",
+          "required": false,
+          "readOnly": false,
+          "restrictedPicklist": false,
           "values": [
             "Active",
             "Inactive",
@@ -40,36 +58,60 @@
         },
         "wdn_User__c": {
           "type": "Lookup",
+          "required": false,
+          "readOnly": false,
           "referenceTo": "User",
           "relationshipName": "wdn_PersonaAssignments"
         }
       },
       "childRelationships": {
         "wdn_AssignmentProvisionedGrants__r": "wdn_Provisioned_Grant__c"
+      },
+      "validationRules": {
+        "wdn_Require_User": {
+          "active": true,
+          "fields": [
+            "wdn_User__c"
+          ],
+          "errorConditionFormula": "ISBLANK(wdn_User__c)"
+        }
       }
     },
     "wdn_Persona_Component__c": {
       "fields": {
         "Name": {
-          "type": "AutoNumber"
+          "type": "AutoNumber",
+          "required": true,
+          "readOnly": true
         },
         "wdn_Component_Key__c": {
           "type": "Text",
-          "readOnly": true
+          "required": false,
+          "readOnly": false,
+          "length": 255,
+          "unique": true,
+          "externalId": true,
+          "caseSensitive": false,
+          "readOnlyByPermissionSet": true
         },
         "wdn_Persona__c": {
           "type": "MasterDetail",
           "required": true,
+          "readOnly": true,
           "referenceTo": "wdn_Persona__c",
           "relationshipName": "wdn_PersonaComponents"
         },
         "wdn_Reference__c": {
           "type": "Text",
-          "required": true
+          "required": true,
+          "readOnly": false,
+          "length": 255
         },
         "wdn_Type__c": {
           "type": "Picklist",
           "required": true,
+          "readOnly": false,
+          "restrictedPicklist": true,
           "values": [
             "Permission Set",
             "Permission Set Group",
@@ -83,14 +125,22 @@
     "wdn_Persona__c": {
       "fields": {
         "Name": {
-          "type": "Text"
+          "type": "Text",
+          "required": false,
+          "readOnly": false
         },
         "wdn_Active__c": {
-          "type": "Checkbox"
+          "type": "Checkbox",
+          "required": false,
+          "readOnly": false
         },
         "wdn_Api_Name__c": {
           "type": "Text",
-          "required": true
+          "required": true,
+          "readOnly": false,
+          "length": 255,
+          "unique": true,
+          "externalId": true
         }
       },
       "childRelationships": {
@@ -102,44 +152,65 @@
     "wdn_Provisioned_Grant__c": {
       "fields": {
         "Name": {
-          "type": "AutoNumber"
+          "type": "AutoNumber",
+          "required": true,
+          "readOnly": true
         },
         "wdn_Granted_By_Run__c": {
           "type": "Lookup",
+          "required": false,
+          "readOnly": false,
           "referenceTo": "wdn_Reconciliation_Run__c",
           "relationshipName": "wdn_RunProvisionedGrants"
         },
         "wdn_Granted_On__c": {
-          "type": "DateTime"
+          "type": "DateTime",
+          "required": false,
+          "readOnly": false
         },
         "wdn_Persona_Assignment__c": {
           "type": "Lookup",
+          "required": false,
+          "readOnly": false,
           "referenceTo": "wdn_Persona_Assignment__c",
           "relationshipName": "wdn_AssignmentProvisionedGrants"
         },
         "wdn_Persona__c": {
           "type": "Lookup",
+          "required": false,
+          "readOnly": false,
           "referenceTo": "wdn_Persona__c",
           "relationshipName": "Provisioned_Grants"
         },
         "wdn_Revoked_By_Run__c": {
           "type": "Lookup",
+          "required": false,
+          "readOnly": false,
           "referenceTo": "wdn_Reconciliation_Run__c",
           "relationshipName": "wdn_RevokedGrants"
         },
         "wdn_Revoked_On__c": {
-          "type": "DateTime"
+          "type": "DateTime",
+          "required": false,
+          "readOnly": false
         },
         "wdn_Target_Id__c": {
           "type": "Text",
-          "required": true
+          "required": true,
+          "readOnly": false,
+          "length": 18
         },
         "wdn_Target_Label__c": {
-          "type": "Text"
+          "type": "Text",
+          "required": false,
+          "readOnly": false,
+          "length": 255
         },
         "wdn_Type__c": {
           "type": "Picklist",
           "required": true,
+          "readOnly": false,
+          "restrictedPicklist": true,
           "values": [
             "Permission Set",
             "Permission Set Group",
@@ -149,19 +220,35 @@
         },
         "wdn_User__c": {
           "type": "Lookup",
+          "required": false,
+          "readOnly": false,
           "referenceTo": "User",
           "relationshipName": "wdn_UserProvisionedGrants"
         }
       },
-      "childRelationships": {}
+      "childRelationships": {},
+      "validationRules": {
+        "wdn_Require_User": {
+          "active": true,
+          "fields": [
+            "wdn_User__c"
+          ],
+          "errorConditionFormula": "ISBLANK(wdn_User__c)"
+        }
+      }
     },
     "wdn_Reconciliation_Item__c": {
       "fields": {
         "Name": {
-          "type": "AutoNumber"
+          "type": "AutoNumber",
+          "required": true,
+          "readOnly": true
         },
         "wdn_Action__c": {
           "type": "Picklist",
+          "required": false,
+          "readOnly": false,
+          "restrictedPicklist": false,
           "values": [
             "activated",
             "addedPublicGroupMember",
@@ -202,6 +289,9 @@
         },
         "wdn_Category__c": {
           "type": "Picklist",
+          "required": false,
+          "readOnly": false,
+          "restrictedPicklist": true,
           "values": [
             "Permission Set",
             "Permission Set Group",
@@ -214,19 +304,29 @@
           ]
         },
         "wdn_Detail__c": {
-          "type": "LongTextArea"
+          "type": "LongTextArea",
+          "required": false,
+          "readOnly": false,
+          "length": 32768
         },
         "wdn_Error__c": {
-          "type": "LongTextArea"
+          "type": "LongTextArea",
+          "required": false,
+          "readOnly": false,
+          "length": 32768
         },
         "wdn_Reconciliation_Run__c": {
           "type": "MasterDetail",
           "required": true,
+          "readOnly": true,
           "referenceTo": "wdn_Reconciliation_Run__c",
           "relationshipName": "wdn_ReconciliationItems"
         },
         "wdn_Status__c": {
           "type": "Picklist",
+          "required": false,
+          "readOnly": false,
+          "restrictedPicklist": false,
           "values": [
             "Planned",
             "Applied",
@@ -237,11 +337,16 @@
           ]
         },
         "wdn_User_Id__c": {
-          "type": "Text"
+          "type": "Text",
+          "required": false,
+          "readOnly": false,
+          "length": 18
         },
         "wdn_User_Key__c": {
           "type": "Text",
-          "required": true
+          "required": true,
+          "readOnly": false,
+          "length": 255
         }
       },
       "childRelationships": {}
@@ -249,31 +354,55 @@
     "wdn_Reconciliation_Run__c": {
       "fields": {
         "Name": {
-          "type": "AutoNumber"
+          "type": "AutoNumber",
+          "required": true,
+          "readOnly": true
         },
         "wdn_Applied_Count__c": {
-          "type": "Number"
+          "type": "Number",
+          "required": false,
+          "readOnly": false
         },
         "wdn_Ci_Job__c": {
-          "type": "Text"
+          "type": "Text",
+          "required": false,
+          "readOnly": false,
+          "length": 255
         },
         "wdn_Cli_Version__c": {
-          "type": "Text"
+          "type": "Text",
+          "required": false,
+          "readOnly": false,
+          "length": 80
         },
         "wdn_Definition_Path__c": {
-          "type": "Text"
+          "type": "Text",
+          "required": false,
+          "readOnly": false,
+          "length": 255
         },
         "wdn_Definition_Sha__c": {
-          "type": "Text"
+          "type": "Text",
+          "required": false,
+          "readOnly": false,
+          "length": 64
         },
         "wdn_Error_Count__c": {
-          "type": "Number"
+          "type": "Number",
+          "required": false,
+          "readOnly": false
         },
         "wdn_Invoking_User__c": {
-          "type": "Text"
+          "type": "Text",
+          "required": false,
+          "readOnly": false,
+          "length": 255
         },
         "wdn_Mode__c": {
           "type": "Picklist",
+          "required": false,
+          "readOnly": false,
+          "restrictedPicklist": false,
           "values": [
             "Preview",
             "Apply",
@@ -283,16 +412,36 @@
           ]
         },
         "wdn_Planned_Count__c": {
-          "type": "Number"
+          "type": "Number",
+          "required": false,
+          "readOnly": false
         },
         "wdn_Scope__c": {
-          "type": "LongTextArea"
+          "type": "LongTextArea",
+          "required": false,
+          "readOnly": false,
+          "length": 32768
         },
         "wdn_Source_System__c": {
-          "type": "Text"
+          "type": "Text",
+          "required": false,
+          "readOnly": false,
+          "length": 80
+        },
+        "wdn_Status__c": {
+          "type": "Picklist",
+          "required": false,
+          "readOnly": false,
+          "restrictedPicklist": false,
+          "values": [
+            "Applied",
+            "Aborted"
+          ]
         },
         "wdn_Unmanaged_Count__c": {
-          "type": "Number"
+          "type": "Number",
+          "required": false,
+          "readOnly": false
         }
       },
       "childRelationships": {
@@ -300,6 +449,18 @@
         "wdn_RunProvisionedGrants__r": "wdn_Provisioned_Grant__c",
         "wdn_RevokedGrants__r": "wdn_Provisioned_Grant__c",
         "wdn_ReconciliationItems__r": "wdn_Reconciliation_Item__c"
+      },
+      "validationRules": {
+        "wdn_Counts_Non_Negative": {
+          "active": true,
+          "fields": [
+            "wdn_Planned_Count__c",
+            "wdn_Applied_Count__c",
+            "wdn_Error_Count__c",
+            "wdn_Unmanaged_Count__c"
+          ],
+          "errorConditionFormula": "OR(AND(NOT(ISBLANK(wdn_Planned_Count__c)),wdn_Planned_Count__c<0),AND(NOT(ISBLANK(wdn_Applied_Count__c)),wdn_Applied_Count__c<0),AND(NOT(ISBLANK(wdn_Error_Count__c)),wdn_Error_Count__c<0),AND(NOT(ISBLANK(wdn_Unmanaged_Count__c)),wdn_Unmanaged_Count__c<0))"
+        }
       }
     }
   },

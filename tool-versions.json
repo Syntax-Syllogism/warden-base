@@ -1,0 +1,9 @@
+{
+  "node": "22",
+  "nodePublish": "24",
+  "java": "17",
+  "afmt": "v1.1.0",
+  "afmtSha256": "f30c84a0f9c7cbf9a83e973dcd7f1632e4579e0fd1dc0c248dae577dce8df604",
+  "sfCli": "2.158.7",
+  "codeAnalyzer": "5.13.0"
+}

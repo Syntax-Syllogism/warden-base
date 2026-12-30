@@ -99,7 +99,7 @@ async function checkSharing(ctx) {
 export default {
   name: 'install-security',
   description: 'Profile grants and object access',
-  requires: { package: true, scratch: true, exclusive: true },
+  requires: { package: true, scratch: true },
   identities: [],
   setup: (ctx) => ctx.checkVersion(),
   async run(ctx) {

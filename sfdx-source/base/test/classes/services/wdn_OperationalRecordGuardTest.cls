@@ -215,6 +215,32 @@ private class wdn_OperationalRecordGuardTest {
       row.wdn_Revoked_On__c = System.now();
       row.wdn_Revoked_By_Run__c = null;
       denied(Database.update(row, false, AccessLevel.SYSTEM_MODE));
+
+      wdn_Provisioned_Grant__c cased = grant('original');
+      cased.wdn_Target_Label__c = 'Mixed Case';
+      insert as system cased;
+      cased.wdn_Revoked_On__c = System.now();
+      cased.wdn_Revoked_By_Run__c = parent.Id;
+      cased.wdn_Target_Label__c = 'mixed case';
+      denied(Database.update(cased, false, AccessLevel.SYSTEM_MODE));
+      cased.wdn_Target_Label__c = 'Mixed Case';
+      cased.wdn_Target_Id__c = 'ORIGINAL';
+      denied(Database.update(cased, false, AccessLevel.SYSTEM_MODE));
+      cased.wdn_Target_Id__c = 'original';
+      Database.update(cased, AccessLevel.USER_MODE);
+      wdn_Provisioned_Grant__c casedRevoked = [
+        SELECT
+          wdn_Revoked_On__c,
+          wdn_Revoked_By_Run__c,
+          wdn_Target_Label__c,
+          wdn_Target_Id__c
+        FROM wdn_Provisioned_Grant__c
+        WHERE Id = :cased.Id
+      ];
+      System.assertNotEquals(null, casedRevoked.wdn_Revoked_On__c);
+      System.assertEquals(parent.Id, casedRevoked.wdn_Revoked_By_Run__c);
+      System.assertEquals('Mixed Case', casedRevoked.wdn_Target_Label__c);
+      System.assertEquals('original', casedRevoked.wdn_Target_Id__c);
     }
   }
   @IsTest

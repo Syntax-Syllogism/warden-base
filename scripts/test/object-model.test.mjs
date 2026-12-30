@@ -2,7 +2,14 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { generateContract, metadataRoot, objectRoot, permissionRoot, readMetadata } from '../contract.mjs';
+import {
+  assertUnpromotedVersion,
+  generateContract,
+  metadataRoot,
+  objectRoot,
+  permissionRoot,
+  readMetadata,
+} from '../contract.mjs';
 
 const expectedFields = {
   wdn_Persona__c: 'Api_Name Active',
@@ -11,7 +18,7 @@ const expectedFields = {
   wdn_Provisioned_Grant__c:
     'User Type Target_Id Target_Label Granted_On Granted_By_Run Revoked_On Revoked_By_Run Persona_Assignment Persona',
   wdn_Reconciliation_Run__c:
-    'Mode Scope Planned_Count Applied_Count Error_Count Unmanaged_Count Source_System Cli_Version Invoking_User Ci_Job Definition_Path Definition_Sha',
+    'Mode Scope Planned_Count Applied_Count Error_Count Unmanaged_Count Status Source_System Cli_Version Invoking_User Ci_Job Definition_Path Definition_Sha',
   wdn_Reconciliation_Item__c: 'Reconciliation_Run User_Key User_Id Category Action Status Detail Error',
 };
 
@@ -63,9 +70,34 @@ test('the checked-in contract describes the six base objects and their fields', 
   const runModes = contract.objects.wdn_Reconciliation_Run__c.fields.wdn_Mode__c.values;
   assert.equal(runModes.length, 5);
   assert(runModes.includes('Drift') && runModes.includes('Revoke Preview'));
+  assert.deepEqual(contract.objects.wdn_Reconciliation_Run__c.fields.wdn_Status__c, {
+    type: 'Picklist',
+    required: false,
+    readOnly: false,
+    restrictedPicklist: false,
+    values: ['Applied', 'Aborted'],
+  });
   const itemStatuses = contract.objects.wdn_Reconciliation_Item__c.fields.wdn_Status__c.values;
   assert.equal(itemStatuses.length, 6);
   assert(itemStatuses.includes('Kept') && itemStatuses.includes('Skipped'));
+});
+
+test('the package version is not already promoted', () => {
+  const project = JSON.parse(readFileSync(new URL('../../sfdx-project.json', import.meta.url), 'utf8'));
+  const { versionNumber } = project.packageDirectories.find((dir) => dir.default);
+  const version = versionNumber.split('.').slice(0, 3).join('.');
+  const releases = readFileSync(new URL('../../docs/releases.md', import.meta.url), 'utf8');
+  assertUnpromotedVersion(version, releases);
+  assert.throws(
+    () => assertUnpromotedVersion('0.3.0', releases),
+    /Package version 0\.3\.0 is already promoted in docs\/releases\.md/,
+  );
+  const fixture = '| 0.9.0 (build 0.9.0.1) | `04t` | 2026-12-26 | [v0.9.0] | [Catalog] |\n';
+  assert.throws(
+    () => assertUnpromotedVersion('0.9.0', fixture),
+    /Package version 0\.9\.0 is already promoted in docs\/releases\.md/,
+  );
+  assertUnpromotedVersion('0.4.0', fixture);
 });
 
 test('Component and Grant have the same restricted target types', async () => {
@@ -77,7 +109,11 @@ test('Component and Grant have the same restricted target types', async () => {
       'CustomField',
     );
     assert.deepEqual(metadata.valueSet[0].restricted, ['true'], object);
-    assert.deepEqual(objects[object].fields.wdn_Type__c, { type: 'Picklist', required: true, values: types }, object);
+    assert.deepEqual(
+      objects[object].fields.wdn_Type__c,
+      { type: 'Picklist', required: true, readOnly: false, restrictedPicklist: true, values: types },
+      object,
+    );
   }
 });
 
@@ -155,6 +191,7 @@ test('Item Category is restricted and Action is unrestricted, with documented va
     const metadata = await readMetadata(join(objectRoot, object, 'fields', field + '.field-meta.xml'), 'CustomField');
     assert.deepEqual(metadata.valueSet[0].restricted, [restricted], field);
     assert.equal(fields[field].type, 'Picklist', field);
+    assert.equal(fields[field].restrictedPicklist, restricted === 'true');
   }
   const categories = [
     'Permission Set',
@@ -180,6 +217,81 @@ test('Item Category is restricted and Action is unrestricted, with documented va
   }
 });
 
+test('the contract records writer constraints from fields and validation rules', async () => {
+  const { objects } = await generateContract();
+  for (const [object, field] of [
+    ['wdn_Persona_Assignment__c', 'wdn_User__c'],
+    ['wdn_Persona_Component__c', 'wdn_Reference__c'],
+    ['wdn_Provisioned_Grant__c', 'wdn_Target_Id__c'],
+    ['wdn_Reconciliation_Run__c', 'wdn_Applied_Count__c'],
+  ]) {
+    const { required, readOnly } = objects[object].fields[field];
+    assert.equal(typeof required, 'boolean', `${object}.${field}.required`);
+    assert.equal(typeof readOnly, 'boolean', `${object}.${field}.readOnly`);
+  }
+  assert.deepEqual(objects.wdn_Persona_Component__c.fields.wdn_Reference__c, {
+    type: 'Text',
+    required: true,
+    readOnly: false,
+    length: 255,
+  });
+  assert.deepEqual(objects.wdn_Provisioned_Grant__c.fields.wdn_Target_Id__c, {
+    type: 'Text',
+    required: true,
+    readOnly: false,
+    length: 18,
+  });
+  for (const [object, field] of [
+    ['wdn_Persona__c', 'wdn_Api_Name__c'],
+    ['wdn_Persona_Assignment__c', 'wdn_Assignment_Key__c'],
+    ['wdn_Persona_Component__c', 'wdn_Component_Key__c'],
+  ]) {
+    assert.equal(objects[object].fields[field].length, 255);
+    assert.equal(objects[object].fields[field].unique, true, `${object}.${field}`);
+  }
+  for (const [object, field] of [
+    ['wdn_Persona_Assignment__c', 'wdn_Assignment_Key__c'],
+    ['wdn_Persona_Component__c', 'wdn_Component_Key__c'],
+  ]) {
+    assert.equal(objects[object].fields[field].caseSensitive, false);
+  }
+  const restricted = [];
+  for (const [object, fields] of Object.entries(objects)) {
+    for (const [field, info] of Object.entries(fields.fields)) {
+      if (info.type !== 'Picklist') continue;
+      assert.equal(typeof info.restrictedPicklist, 'boolean', `${object}.${field}`);
+      if (info.restrictedPicklist) restricted.push(`${object}.${field}`);
+    }
+  }
+  assert.deepEqual(restricted.sort(), [
+    'wdn_Persona_Component__c.wdn_Type__c',
+    'wdn_Provisioned_Grant__c.wdn_Type__c',
+    'wdn_Reconciliation_Item__c.wdn_Category__c',
+  ]);
+  assert.deepEqual(objects.wdn_Reconciliation_Run__c.validationRules.wdn_Counts_Non_Negative, {
+    active: true,
+    fields: ['wdn_Planned_Count__c', 'wdn_Applied_Count__c', 'wdn_Error_Count__c', 'wdn_Unmanaged_Count__c'],
+    errorConditionFormula:
+      'OR(AND(NOT(ISBLANK(wdn_Planned_Count__c)),wdn_Planned_Count__c<0),' +
+      'AND(NOT(ISBLANK(wdn_Applied_Count__c)),wdn_Applied_Count__c<0),' +
+      'AND(NOT(ISBLANK(wdn_Error_Count__c)),wdn_Error_Count__c<0),' +
+      'AND(NOT(ISBLANK(wdn_Unmanaged_Count__c)),wdn_Unmanaged_Count__c<0))',
+  });
+});
+
+test('the contract marks the writer constraints Salesforce applies to parents and names', async () => {
+  const { objects } = await generateContract();
+  for (const [object, field] of [
+    ['wdn_Persona_Component__c', 'wdn_Persona__c'],
+    ['wdn_Reconciliation_Item__c', 'wdn_Reconciliation_Run__c'],
+  ]) {
+    const { required, readOnly } = objects[object].fields[field];
+    assert.deepEqual({ required, readOnly }, { required: true, readOnly: true }, `${object}.${field}`);
+  }
+  assert.deepEqual(objects.wdn_Persona__c.fields.Name, { type: 'Text', required: false, readOnly: false });
+  assert.equal(objects.wdn_Persona__c.fields.wdn_Active__c.required, false);
+});
+
 test('the Run count validation is active for each snapshot field', async () => {
   const path = join(
     objectRoot,
@@ -193,7 +305,14 @@ test('the Run count validation is active for each snapshot field', async () => {
     const field = `wdn_${count}_Count__c`;
     return `AND(NOT(ISBLANK(${field})),${field}<0)`;
   });
-  assert.equal(rule.errorConditionFormula[0].replace(/\s+/g, ''), `OR(${conditions.join(',')})`);
+  const formula = `OR(${conditions.join(',')})`;
+  assert.equal(rule.errorConditionFormula[0].replace(/\s+/g, ''), formula);
+  const { objects } = await generateContract();
+  assert.deepEqual(objects.wdn_Reconciliation_Run__c.validationRules.wdn_Counts_Non_Negative, {
+    active: true,
+    fields: ['wdn_Planned_Count__c', 'wdn_Applied_Count__c', 'wdn_Error_Count__c', 'wdn_Unmanaged_Count__c'],
+    errorConditionFormula: formula,
+  });
 });
 
 test('base source contains no extension-only names', () => {
@@ -242,7 +361,9 @@ test('persona business keys are case-insensitive unique external IDs exposed rea
     assert.deepEqual(metadata.externalId, ['true']);
     assert.deepEqual(metadata.caseSensitive, ['false']);
     assert.deepEqual(metadata.required, ['false']);
-    assert.equal(objects[object].fields[field].readOnly, true);
+    assert.equal(objects[object].fields[field].readOnly, false);
+    assert.equal(objects[object].fields[field].externalId, true);
+    assert.equal(objects[object].fields[field].readOnlyByPermissionSet, true);
 
     for (const [name, access] of Object.entries(permissionSets)) {
       const permissions = await readMetadata(join(permissionRoot, name + '.permissionset-meta.xml'), 'PermissionSet');
@@ -265,6 +386,17 @@ test('persona business keys are case-insensitive unique external IDs exposed rea
     );
     assert.deepEqual(items.find((item) => item.field?.[0] === field)?.behavior, ['Readonly']);
   }
+  assert.equal(objects.wdn_Persona__c.fields.wdn_Api_Name__c.readOnlyByPermissionSet, undefined);
+  const marked = Object.entries(objects).flatMap(([object, { fields }]) =>
+    Object.entries(fields)
+      .filter(([, info]) => info.readOnlyByPermissionSet)
+      .map(([field]) => `${object}.${field}`)
+      .sort(),
+  );
+  assert.deepEqual(marked.sort(), [
+    'wdn_Persona_Assignment__c.wdn_Assignment_Key__c',
+    'wdn_Persona_Component__c.wdn_Component_Key__c',
+  ]);
 });
 
 test('the four permission sets grant valid fields and the expected object access', async () => {
@@ -306,6 +438,29 @@ test('the four permission sets grant valid fields and the expected object access
       assert(access[object]?.includes('R'));
       if (fieldPermission.editable[0] === 'true') assert(access[object].includes('E'));
     }
+  }
+});
+
+test('Run status has no default and each Run reader or writer can access it', async () => {
+  const field = await readMetadata(
+    join(objectRoot, 'wdn_Reconciliation_Run__c', 'fields/wdn_Status__c.field-meta.xml'),
+    'CustomField',
+  );
+  const values = field.valueSet[0].valueSetDefinition[0].value;
+  assert(values.every((value) => value.default[0] === 'false'));
+
+  for (const [name, editable] of [
+    ['wdn_Base_Viewer', 'false'],
+    ['wdn_Integration', 'true'],
+    ['wdn_Ledger_Maintenance', 'true'],
+  ]) {
+    const permissions = await readMetadata(join(permissionRoot, name + '.permissionset-meta.xml'), 'PermissionSet');
+    const grants = permissions.fieldPermissions.filter(
+      ({ field: [path] }) => path === 'wdn_Reconciliation_Run__c.wdn_Status__c',
+    );
+    assert.equal(grants.length, 1, name);
+    assert.deepEqual(grants[0].readable, ['true'], name);
+    assert.deepEqual(grants[0].editable, [editable], name);
   }
 });
 

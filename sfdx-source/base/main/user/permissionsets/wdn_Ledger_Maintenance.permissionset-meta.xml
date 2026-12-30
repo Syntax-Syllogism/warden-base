@@ -132,6 +132,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>wdn_Reconciliation_Run__c.wdn_Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>wdn_Reconciliation_Run__c.wdn_Unmanaged_Count__c</field>
         <readable>true</readable>
     </fieldPermissions>

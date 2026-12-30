@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "scenario": "uninstall-removal",
+  "startedAt": "2026-12-25T22:29:56.681Z",
+  "finishedAt": "2026-12-25T22:45:55.791Z",
+  "commit": "37d092035346efc7d31afac5c3af50606e4a45de",
+  "dirty": true,
+  "outcome": "passed",
+  "checks": [
+    {
+      "name": "Installed warden-base version is 04tfj000000uCzNAAU",
+      "outcome": "passed",
+      "detail": "0.3.0.1 (04tfj000000uCzNAAU)"
+    },
+    {
+      "name": "Bootstrap assigned warden_operator",
+      "outcome": "passed"
+    },
+    {
+      "name": "Bootstrap assigned warden_viewer",
+      "outcome": "passed"
+    },
+    {
+      "name": "Populated Run, Item and Grant remain before uninstall",
+      "outcome": "passed"
+    },
+    {
+      "name": "Uninstall removed the package and populated ledger objects",
+      "outcome": "passed"
+    }
+  ],
+  "artifacts": [
+    "scenario/installed.json",
+    "scenario/teardown.json",
+    "scenario/uninstall.json",
+    "scenario/sf-calls.json"
+  ],
+  "project": "warden-base",
+  "packageId": "04tfj000000uCzNAAU",
+  "package": {
+    "name": "warden-base",
+    "version": "0.3.0.1"
+  },
+  "securityType": "AdminsOnly",
+  "org": {
+    "type": "scratch",
+    "edition": "Developer Edition",
+    "apiVersion": "67.0",
+    "instanceUrl": "[REDACTED]"
+  },
+  "identities": [
+    {
+      "key": "base-integration",
+      "profile": "Standard Platform [REDACTED]",
+      "license": "Salesforce Platform",
+      "permissionSets": []
+    },
+    {
+      "key": "base-viewer",
+      "profile": "Standard Platform [REDACTED]",
+      "license": "Salesforce Platform",
+      "permissionSets": []
+    }
+  ],
+  "metrics": {
+    "userLicenses": [
+      {
+        "Name": "Salesforce",
+        "TotalLicenses": 2,
+        "UsedLicenses": 1
+      },
+      {
+        "Name": "Salesforce Platform",
+        "TotalLicenses": 3,
+        "UsedLicenses": 0
+      }
+    ],
+    "publisherIdentity": null
+  },
+  "kind": "harness"
+}

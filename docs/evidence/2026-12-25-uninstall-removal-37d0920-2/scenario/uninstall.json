@@ -1,0 +1,25 @@
+{
+  "outcome": "uninstalled",
+  "result": {
+    "attributes": {
+      "type": "SubscriberPackageVersionUninstallRequest",
+      "url": "/services/data/v68.0/tooling/sobjects/SubscriberPackageVersionUninstallRequest/06yVA0000011DM1YAM"
+    },
+    "Id": "06yVA0000011DM1YAM",
+    "IsDeleted": false,
+    "CreatedDate": "2026-12-25T22:44:16.000+0000",
+    "CreatedById": "005VA00000sWa6fYAC",
+    "LastModifiedDate": "2026-12-25T22:44:16.000+0000",
+    "LastModifiedById": "005VA00000sWa6fYAC",
+    "SystemModstamp": "2026-12-25T22:44:16.000+0000",
+    "SubscriberPackageVersionId": "04tfj000000uCzNAAU",
+    "Status": "Success"
+  },
+  "records": {
+    "runId": "a05VA00000sYGHlYAO",
+    "itemId": "a04VA00000BWdBBYA1",
+    "grantId": "a03VA000024WOjrYAG"
+  },
+  "installed": null,
+  "objects": []
+}

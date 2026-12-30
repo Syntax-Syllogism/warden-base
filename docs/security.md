@@ -32,8 +32,9 @@ Use `AdminsOnly` and assign Warden Base permission sets by job. See the
 
 The guard blocks grant deletion and protects every stored Grant field, including
 standard fields such as the owner, except the revocation date and revoking run.
-Formula and auto-number fields are not compared.
-A caller can set those two fields together once. Run and item updates are
+Formula and auto-number fields are not compared. String fields are compared
+case-sensitively, so a case-only edit is a protected change. A caller can set
+those two fields together once. Run and item updates are
 allowed so callers can fill in the audit outcome. Run and item deletion requires
 Ledger Maintenance. The custom permission bypasses the guard, while Salesforce
 lookup restrictions still apply.
