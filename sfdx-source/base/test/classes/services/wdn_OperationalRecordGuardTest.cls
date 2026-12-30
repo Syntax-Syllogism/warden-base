@@ -76,6 +76,11 @@ private class wdn_OperationalRecordGuardTest {
       )) {
         denied(result);
       }
+      wdn_Provisioned_Grant__c apiRow = grant('api-original');
+      apiRow.wdn_Target_Api_Name__c = 'Original_Perm';
+      insert as system apiRow;
+      apiRow.wdn_Target_Api_Name__c = 'Changed_Perm';
+      denied(Database.update(apiRow, false, AccessLevel.SYSTEM_MODE));
       for (Database.DeleteResult result : Database.delete(
         grants,
         false,

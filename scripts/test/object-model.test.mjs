@@ -16,7 +16,7 @@ const expectedFields = {
   wdn_Persona_Component__c: 'Persona Type Reference Component_Key',
   wdn_Persona_Assignment__c: 'User Persona Status Revoked_On Revoked_By Revoked_By_Run Assignment_Key',
   wdn_Provisioned_Grant__c:
-    'User Type Target_Id Target_Label Granted_On Granted_By_Run Revoked_On Revoked_By_Run Persona_Assignment Persona',
+    'User Type Target_Id Target_Label Target_Api_Name Granted_On Granted_By_Run Revoked_On Revoked_By_Run Persona_Assignment Persona',
   wdn_Reconciliation_Run__c:
     'Mode Scope Planned_Count Applied_Count Error_Count Unmanaged_Count Status Source_System Cli_Version Invoking_User Ci_Job Definition_Path Definition_Sha',
   wdn_Reconciliation_Item__c: 'Reconciliation_Run User_Key User_Id Category Action Status Detail Error',

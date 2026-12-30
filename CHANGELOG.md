@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-30
+
+### Added
+
+- Promote package version 0.5.0 (`warden-base@0.5.0-1`)
+  Subscriber package version: `04tfj000000wBMTAA2` with 94% code coverage.
+  Install link: <https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000wBMTAA2> (use `test.salesforce.com` for a sandbox)
+- Add optional `wdn_Target_Api_Name__c` (Text 255, history tracked) to `wdn_Provisioned_Grant__c`, its permission sets, layouts, list view, and `contract.json`
+
 ## [0.4.0] - 2026-12-30
 
 ### Added

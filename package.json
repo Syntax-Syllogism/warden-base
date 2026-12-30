@@ -1,6 +1,6 @@
 {
   "name": "warden-base",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "scripts": {
     "prepare": "husky",
     "test": "npm run format:check && npm run lint:md && npm run test:metadata && npm run test:analyzer && npm run test:ci && npm run contract:check && npm run test:org",

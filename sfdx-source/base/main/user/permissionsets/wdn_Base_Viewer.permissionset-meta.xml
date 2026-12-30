@@ -76,6 +76,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
+        <field>wdn_Provisioned_Grant__c.wdn_Target_Api_Name__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>wdn_Provisioned_Grant__c.wdn_Target_Label__c</field>
         <readable>true</readable>
     </fieldPermissions>

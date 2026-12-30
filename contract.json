@@ -1,6 +1,6 @@
 {
   "package": "warden-base",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "objects": {
     "wdn_Persona_Assignment__c": {
       "fields": {
@@ -193,6 +193,12 @@
           "type": "DateTime",
           "required": false,
           "readOnly": false
+        },
+        "wdn_Target_Api_Name__c": {
+          "type": "Text",
+          "required": false,
+          "readOnly": false,
+          "length": 255
         },
         "wdn_Target_Id__c": {
           "type": "Text",

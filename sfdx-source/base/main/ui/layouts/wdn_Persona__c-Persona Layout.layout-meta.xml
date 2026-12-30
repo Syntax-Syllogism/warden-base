@@ -59,6 +59,7 @@
         <fields>wdn_User__c</fields>
         <fields>wdn_Type__c</fields>
         <fields>wdn_Target_Label__c</fields>
+        <fields>wdn_Target_Api_Name__c</fields>
         <fields>wdn_Revoked_On__c</fields>
         <relatedList>wdn_Provisioned_Grant__c.wdn_Persona__c</relatedList>
     </relatedLists>

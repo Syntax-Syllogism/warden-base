@@ -5,6 +5,7 @@
     <columns>wdn_User__c</columns>
     <columns>wdn_Type__c</columns>
     <columns>wdn_Target_Label__c</columns>
+    <columns>wdn_Target_Api_Name__c</columns>
     <columns>wdn_Granted_On__c</columns>
     <filterScope>Everything</filterScope>
     <label>Recent Grants</label>

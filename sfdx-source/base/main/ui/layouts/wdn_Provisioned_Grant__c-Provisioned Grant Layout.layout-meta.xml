@@ -42,6 +42,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+                <field>wdn_Target_Api_Name__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
                 <field>wdn_Granted_On__c</field>
             </layoutItems>
         </layoutColumns>

@@ -110,6 +110,7 @@
         <fields>wdn_User__c</fields>
         <fields>wdn_Type__c</fields>
         <fields>wdn_Target_Label__c</fields>
+        <fields>wdn_Target_Api_Name__c</fields>
         <relatedList>wdn_Provisioned_Grant__c.wdn_Granted_By_Run__c</relatedList>
     </relatedLists>
     <relatedLists>
@@ -117,6 +118,7 @@
         <fields>wdn_User__c</fields>
         <fields>wdn_Type__c</fields>
         <fields>wdn_Target_Label__c</fields>
+        <fields>wdn_Target_Api_Name__c</fields>
         <relatedList>wdn_Provisioned_Grant__c.wdn_Revoked_By_Run__c</relatedList>
     </relatedLists>
     <relatedLists>
